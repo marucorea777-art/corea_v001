@@ -29,17 +29,7 @@
 
 ---
 
-### 3. 환경 변수 설정
-프로젝트 루트 폴더에 `.env` 파일을 생성하고 `.env.example`의 내용을 복사하여 필요한 환경 변수를 설정합니다.
-```bash
-cp .env.example .env
-```
-* `GEMINI_API_KEY`: 만약 AI 기능이 필요할 경우 본인의 Google AI Studio API 키를 입력합니다.
-* `APP_URL`: 로컬 개발 시에는 기본값(`http://localhost:3000`)을 사용하면 됩니다.
-
----
-
-### 4. 개발 서버 실행 (Development)
+### 3. 개발 서버 실행 (Development)
 로컬 개발 서버를 구동하여 소스 코드 수정 시 실시간으로 화면을 확인할 수 있습니다.
 ```bash
 npm run dev
@@ -50,14 +40,11 @@ bun run dev
 
 ---
 
-### 5. 빌드 및 프로덕션 실행 (Production)
-실제 배포용 코드로 빌드하고 최적화된 상태로 서버를 실행합니다.
+### 4. 빌드 및 확인
+서버 없이 올릴 수 있는 정적 파일을 `dist`에 만듭니다. 번역이 빠진 문장이 있으면 `missing-translations.json`에 적고 빌드가 실패합니다.
 ```bash
-# 1. 빌드 (클라이언트 빌드 및 Express 서버 번들링)
 npm run build
-
-# 2. 프로덕션 서버 시작
-npm run start
+npm run preview
 ```
 
 ---
@@ -65,10 +52,11 @@ npm run start
 ## 📂 프로젝트 주요 구조 (Project Structure)
 
 * `/src/components`: UI를 이루는 다양한 섹션 및 컴포넌트들
-  * `HomeView.tsx` - 메인 대시보드 및 독도 특별 스포트라이트 섹션
+  * `HomeView.tsx` - 월 선택, 다가오는 축제, 첫 방문 안내
   * `HeritageView.tsx` - 무형/유형/자연유산 타임라인 및 필터 뷰
   * `Navbar.tsx` - 다국어 지원 내비게이션 바
   * `KoreaLogoIcon.tsx` - 태극 문양의 인터랙티브 로고 아이콘
-* `/src/context`: 다국어 지원을 위한 `LanguageContext.tsx` (한국어, 영어, 일본어 등 실시간 번역 제공)
-* `/src/data.ts`: 한국의 유산, 음식(불고기, 게장, 떡볶이 등), 궁궐, 축제 등의 데이터 소스
-* `/server.ts`: 클라이언트 정적 에셋 및 API를 서빙하는 Express + Vite 개발용 서버 엔트리포인트
+* `/src/i18n/*.json`: 언어별 번역 (영어 원문이 키)
+* `/src/data.ts`: 유산, 음식, 궁궐, 축제 소개
+* `/src/schedule.ts`: 축제 날짜, 출처, 서울에서 걸리는 시간 (**해마다 여기만 고치면 됩니다**)
+* `/public/og`: 축제별 공유 이미지

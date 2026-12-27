@@ -1,27 +1,15 @@
 import { useState } from "react";
-import {
-  ArrowLeft,
-  Calendar,
-  MapPin,
-  Train,
-  Bus,
-  Navigation,
-  Clock,
-  Ticket,
-  Utensils,
-  Sparkles,
-  Heart,
-  CheckCircle2,
-  Copy,
-  Check,
-  ExternalLink,
-  Info,
-  Compass,
-  Edit3,
-} from "lucide-react";
-import { Festival } from "../types";
+import { ArrowLeft, Bus, Calendar, Check, CheckCircle2, Clock, Compass, Copy, ExternalLink, Info, MapPin, Navigation, Sparkles, Ticket, Train, Utensils } from "lucide-react";
+import type { Festival } from "../types";
 import { FESTIVALS } from "../data";
+import { SCHEDULE } from "../schedule";
+import { byUpcoming, getStatus, koreaToday } from "../lib/season";
+import { imageLabel } from "../lib/images";
 import { Translate, useTranslation } from "../context/LanguageContext";
+import { PageLink } from "../context/NavContext";
+import FestivalCard, { StatusBadge, useFestivalDates } from "./FestivalCard";
+import Photo from "./Photo";
+import ShareButton from "./ShareButton";
 
 export interface FestivalTransitAndDetailInfo {
   admissionFee: string;
@@ -216,7 +204,7 @@ export const FESTIVAL_DETAILED_GUIDES: Record<string, FestivalTransitAndDetailIn
     admissionFee: "무료 입장",
     bestTimeOfDay: "오후 14:00 ~ 밤 21:00 (해 질 무렵 횃불 대행진과 야간 공연이 하이라이트)",
     detailedStory:
-      "제주들불축제는 옛 제주 목축민들이 해묵은 풀을 없애고 해충을 구제하기 위해 늦겨울에서 초봄 사이 들판에 불을 놓았던 전통 풍습인 '방애'를 현대적으로 재현한 제주의 대표 문화관광축제입니다. 애월읍 새별오름 일대에서 액운을 태우고 무사안녕과 풍년을 기원하는 웅장한 연출과 제주 전통 민속놀이, 미디어아트 쇼가 펼쳐집니다.",
+      "Jeju farmers once burned old grass on the fields in late winter to clear pests, a custom called bangae. The festival at Saebyeol Oreum recalls it. The hill itself is no longer set on fire: recent editions use light, media art and small controlled fires instead, with folk games and music.",
     localFood: "제주 흑돼지 구이, 고기국수, 빙떡(메밀전병), 한라봉 주스 및 오메기떡",
     visitorTip: "새별오름 일대는 해 질 무렵 바람이 강하고 기온이 내려가므로 방풍 재킷과 따뜻한 외투를 꼭 챙기세요.",
     mapSearchKeyword: "제주특별자치도 제주시 애월읍 봉성리 새별오름 (제주들불축제장)",
@@ -233,7 +221,7 @@ export const FESTIVAL_DETAILED_GUIDES: Record<string, FestivalTransitAndDetailIn
     itinerary: {
       step1: "오후: 새별오름 능선 산책로 등반(왕복 약 40분) 및 억새밭 포토존 촬영",
       step2: "초저녁: 제주 전통 집줄놓기·민속놀이 관람 및 향토 먹거리 장터 방문",
-      step3: "야간: 소원 기원 달집·오름 야간 퍼포먼스 및 레이저·불꽃쇼 감상",
+      step3: "Evening: light and media art show at the hill, with music",
     },
   },
   boryeong: {
@@ -574,19 +562,19 @@ export const FESTIVAL_DETAILED_GUIDES: Record<string, FestivalTransitAndDetailIn
   },
   "seoul-lantern": {
     admissionFee: "무료 관람",
-    bestTimeOfDay: "오후 17:30 ~ 밤 22:00 (점등 시간: 매일 17:30 ~ 22:00)",
+    bestTimeOfDay: "18:00 to 23:00 every day",
     detailedStory:
-      "매년 12월 중순부터 1월 사이 서울 도심의 중심인 광화문광장과 청계광장, 청계천 물길을 따라 펼쳐지는 서울 대표 겨울 야간 빛 축제입니다. 전통 한지(Korean Paper)로 정교하게 제작한 대형 등(燈)과 현대적인 LED 미디어아트 조형물 수백 점이 겨울 밤하늘과 청계천 수면을 화려하게 수놓으며, 광화문광장 크리스마스 마켓과 어우러져 낭만적인 연말연시 분위기를 선사합니다.",
+      "Every winter, giant lanterns made of hanji (traditional Korean paper) and LED light sculptures line the Cheonggyecheon stream in central Seoul. The 2026-27 edition runs along the water from Cheonggye Plaza to Samilgyo bridge. It is free and needs no booking.",
     localFood: "광화문 크리스마스 마켓 뱅쇼(따뜻한 와인) & 수제 소시지, 종로 광장시장 빈대떡·마약김밥, 무교동 낙지볶음",
-    visitorTip: "광화문광장에서 먼저 대형 트리 등불과 마켓을 구경한 뒤, 청계광장 소라탑에서 계단을 내려가 청계천 물길을 따라 종각·을지로 방면으로 걷는 코스가 일방통행 동선과 잘 맞습니다.",
-    mapSearchKeyword: "서울 종로구 세종대로 172 광화문광장 및 청계광장",
+    visitorTip: "Go down the steps at Cheonggye Plaza and walk east along the stream. Weekday evenings after 21:00 are usually quieter than weekends.",
+    mapSearchKeyword: "청계광장",
     transit: {
       trainOrSubway:
         "지하철 5호선 [광화문역] 5번·9번 출구 (광화문광장·청계광장 직결) / 지하철 1호선·2호선 [시청역] 4번·5번 출구 도보 3분 / 지하철 1호선 [종각역] 5번 출구 도보 3분.",
       expressBus:
         "서울역(KTX)에서 지하철 1호선으로 1정거장([시청역]) 이동 후 도보 3분.",
       localConnection:
-        "광화문광장부터 청계광장, 모전교, 광통교, 장통교까지 약 1km 구간이 모두 도보 전용 산책로로 연결되어 있어 지하철역 출구에서 나오자마자 바로 관람을 시작할 수 있습니다.",
+        "From exit 5 of Gwanghwamun Station (Line 5), Cheonggye Plaza is a few minutes on foot. The lanterns follow the stream from there to Samilgyo bridge.",
       transitTip:
         "청계천 아래 산책로는 바람이 차가우므로 장갑과 목도리를 착용하시고, 관람이 끝나는 장통교(종각역/을지로입구역 인근)에서 지하철 1호선이나 2호선을 타시면 편하게 이동할 수 있습니다.",
     },
@@ -597,7 +585,7 @@ export const FESTIVAL_DETAILED_GUIDES: Record<string, FestivalTransitAndDetailIn
     },
   },
   "hwacheon-ice": {
-    admissionFee: "얼음낚시 체험권 성인 기준 약 15,000원 (외국인 관광객 특별 할인 및 농특산물 교환권 5,000원 제공)",
+    admissionFee: "Ice fishing is about 25,000 won for adults, and part of it comes back as local vouchers",
     bestTimeOfDay: "오전 9:00 ~ 오후 18:00 (얼음낚시는 오전 시간대 입질이 가장 활발함)",
     detailedStory:
       "미국 CNN이 선정한 '세계 겨울의 7대 불가사의'이자 문화체육관광부 지정 글로벌 육성 축제인 화천산천어축제는 매년 1월 강원도 화천천이 두께 40cm 이상으로 꽁꽁 얼어붙는 광활한 얼음판 위에서 열립니다. 1급수 계곡에만 서식하는 연어과의 토종 민물고기 '산천어'를 얼음 구멍을 통해 직접 낚시하거나 차가운 물속에서 맨손으로 잡아 올린 뒤, 현장에서 바로 고소한 소금구이와 신선한 회로 맛볼 수 있는 세계 최대 규모의 겨울 얼음 축제입니다.",
@@ -621,7 +609,7 @@ export const FESTIVAL_DETAILED_GUIDES: Record<string, FestivalTransitAndDetailIn
     },
   },
   "pyeongchang-trout": {
-    admissionFee: "얼음낚시/텐트낚시/맨손잡기 체험권 별도 (약 20,000~30,000원대)",
+    admissionFee: "Ice fishing is about 25,000 won for adults. Other activities are priced separately",
     bestTimeOfDay: "오전 9:00 ~ 오후 17:00",
     detailedStory:
       "2018 평창 동계올림픽 개최지이자 국내 최대의 송어 양식 발상지인 강원도 평창군 진부면 오대천 일원에서 열리는 겨울 대표 축제입니다. 오대산에서 흘러내리는 맑고 차가운 강물에서 자라 육질이 탱탱하고 붉은 선홍빛을 띠는 평창 송어를 얼음 위에서 낚아 올리며, 바람을 막아주는 아늑한 텐트 낚시존과 어린이 실내 낚시터, 스노우 래프팅·얼음 카트 등 다채로운 설원 액티비티가 마련되어 있습니다.",
@@ -645,7 +633,7 @@ export const FESTIVAL_DETAILED_GUIDES: Record<string, FestivalTransitAndDetailIn
     },
   },
   "cheongyang-ice": {
-    admissionFee: "입장권 약 8,000~10,000원 (썰매 이용권 등 패키지 선택 가능)",
+    admissionFee: "Entry 12,000 won, or 34,000 won with sledding",
     bestTimeOfDay: "오전 9:30 ~ 밤 20:00 (주말 야간 개장 시 조명 켜진 얼음분수 감상 가능)",
     detailedStory:
       "충남의 알프스라 불리는 칠갑산 자락 청양군 정산면 천장호 인근 마을에서 열리는 청양 알프스마을 얼음분수축제는 하늘을 향해 솟구치다 그대로 얼어붙은 수십 미터 높이의 거대한 얼음분수(Ice Fountain) 기둥들과 정교한 얼음성, 눈 조각이 겨울 왕국 같은 풍경을 만들어내는 이색 겨울 축제입니다. 긴 얼음 봅슬레이 슬라이드와 눈썰매, 군밤·군고구마 구워 먹기, 빙어낚시 등 정겨운 시골 겨울 놀이를 한자리에서 즐길 수 있습니다.",
@@ -694,95 +682,28 @@ export const FESTIVAL_DETAILED_GUIDES: Record<string, FestivalTransitAndDetailIn
   },
 };
 
-function getRegionalFallbackGuide(fest: Festival): FestivalTransitAndDetailInfo {
-  const region = fest.region || "Seoul/Capital";
-  const loc = fest.location || "South Korea";
-
-  if (region === "Seoul/Capital") {
-    return {
-      admissionFee: "무료 입장 (일부 체험 프로그램 별도)",
-      bestTimeOfDay: "오전 10:00 ~ 밤 21:00",
-      detailedStory: `${fest.koreanName || fest.name}은(는) 수도권(${loc})에서 개최되는 대표 계절 문화 축제입니다. ${fest.description} 편리한 수도권 전철 및 시내버스망을 이용해 내·외국인 누구나 부담 없이 당일치기로 방문하여 한국 사계절의 정취와 다채로운 공연, 먹거리 장터를 만끽할 수 있습니다.`,
-      localFood: "축제 푸드트럭 별미, 전통 파전 및 수제 간식, 한강·도심 길거리 음식",
-      visitorTip: "축제 기간 주말에는 주차장이 혼잡하므로 수도권 지하철 및 시내버스를 이용하시고 T-Money 교통카드를 미리 충전해 두세요.",
-      mapSearchKeyword: `${fest.koreanName || fest.name} (${loc})`,
-      transit: {
-        trainOrSubway:
-          "서울 지하철 및 수도권 광역전철 노선을 이용하여 축제장 인근 지하철역 하차 후 도보 또는 지선버스 환승.",
-        expressBus:
-          "지방에서 방문 시 서울역·용산역·수서역(KTX/SRT) 또는 서울고속버스터미널 하차 후 수도권 지하철로 직통 연결됩니다.",
-        localConnection:
-          "인근 지하철역 출구에서 도보 5~15분 또는 마을버스로 축제장 입구까지 바로 이동 가능합니다.",
-        transitTip:
-          "네이버 지도(Naver Map) 또는 카카오맵에 축제 명칭을 검색하시면 실시간 지하철 출구 번호와 버스 도착 시간을 정확히 확인할 수 있습니다.",
-      },
-      itinerary: {
-        step1: `오전~오후: ${fest.koreanName || fest.name} 주행사장 입장 및 대표 포토존(${fest.highlight}) 관람`,
-        step2: "오후: 전통 문화 체험 부스 및 지역 특산물·푸드트럭 미식 투어",
-        step3: "야간: 메인 무대 축하 공연 및 야간 조명 산책",
-      },
-    };
-  }
-
-  return {
-    admissionFee: "무료 입장 (일부 특화 체험 프로그램 유료)",
-    bestTimeOfDay: "오전 10:00 ~ 오후 20:00",
-    detailedStory: `${fest.koreanName || fest.name}은(는) ${loc} 일원에서 펼쳐지는 대한민국 대표 지역 문화관광축제입니다. ${fest.description} 지역의 고유한 자연환경과 전통 역사, 제철 향토 별미가 어우러져 사계절 특별한 여행의 추억을 선사합니다.`,
-    localFood: `${loc} 산지 직송 제철 향토 음식, 전통 시장 별미 및 축제 장터 먹거리`,
-    visitorTip: "KTX 기차표와 고속버스 승차권은 축제 주말에 매진될 수 있으므로 방문 1~2주 전 사전 예매를 권장합니다.",
-    mapSearchKeyword: `${fest.koreanName || fest.name} (${loc})`,
-    transit: {
-      trainOrSubway: `서울역·용산역·청량리역 등에서 KTX 또는 ITX-새마을 열차를 이용하여 ${loc} 인근 주요 기차역 하차.`,
-      expressBus: `서울고속버스터미널, 센트럴시티, 동서울터미널 또는 남부터미널에서 ${loc} 관할 시외/고속버스터미널행 직통 버스 탑승.`,
-      localConnection:
-        "기차역 및 시외버스터미널 앞 정류장에서 축제장 방면 시내버스 또는 축제 기간 운영되는 임시 무료 순환 셔틀버스를 이용해 약 10~20분 내 도착.",
-      transitTip:
-        "터미널 및 기차역 관광안내소(또는 1330 관광통역안내전화)에서 축제 셔틀버스 시간표와 한국어/다국어 안내 지도를 무료로 받으실 수 있습니다.",
-    },
-    itinerary: {
-      step1: `오전: 대중교통으로 ${loc} 축제장 도착 및 메인 전시·하이라이트(${fest.highlight}) 관람`,
-      step2: "오후: 현장 참여형 전통·생태 체험 프로그램 및 지역 특산품 장터 방문",
-      step3: "저녁: 지역 대표 향토 음식점에서 저녁 식사 후 야간 공연 감상",
-    },
-  };
-}
-
-interface FestivalDetailViewProps {
-  festival: Festival;
-  allFestivals: Festival[];
-  isWishlisted: boolean;
-  onToggleWishlist: (id: string) => void;
-  onBack: () => void;
-  onSelectFestival: (fest: Festival) => void;
-  isAdmin?: boolean;
-  onEditFestival?: (fest: Festival) => void;
-}
-
-export default function FestivalDetailView({
-  festival,
-  allFestivals,
-  isWishlisted,
-  onToggleWishlist,
-  onBack,
-  onSelectFestival,
-  isAdmin,
-  onEditFestival,
-}: FestivalDetailViewProps) {
-  const { language } = useTranslation();
+export default function FestivalDetailView({ festival }: { festival: Festival }) {
+  const { language, t } = useTranslation();
   const [copiedAddress, setCopiedAddress] = useState(false);
+  const today = koreaToday();
+  const dates = useFestivalDates()(festival, today);
+  const plan = SCHEDULE[festival.id];
+  const isAnnounced = getStatus(plan, today) !== "usual";
+  const guide = FESTIVAL_DETAILED_GUIDES[festival.id];
 
-  const guide = FESTIVAL_DETAILED_GUIDES[festival.id] || getRegionalFallbackGuide(festival);
-
-  const relatedFestivals = allFestivals
+  const relatedFestivals = FESTIVALS
     .filter((f) => f.id !== festival.id && (f.season === festival.season || f.region === festival.region))
+    .sort((a, b) => byUpcoming(today)(SCHEDULE[a.id], SCHEDULE[b.id]))
     .slice(0, 3);
 
-  const handleCopyKeyword = () => {
+  const handleCopyKeyword = async () => {
     try {
-      navigator.clipboard.writeText(guide.mapSearchKeyword);
+      await navigator.clipboard.writeText(guide.mapSearchKeyword);
       setCopiedAddress(true);
       setTimeout(() => setCopiedAddress(false), 2000);
-    } catch {}
+    } catch {
+      // Clipboard blocked: the text stays visible to copy by hand.
+    }
   };
 
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -794,61 +715,17 @@ export default function FestivalDetailView({
 
   return (
     <div className="space-y-8 pb-16">
-      {/* Top Navigation Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
-        <button
-          onClick={onBack}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-stone-700 hover:text-stone-950 transition-colors cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span><Translate>전체 축제 목록으로 돌아가기</Translate></span>
-        </button>
-
-        <div className="flex items-center gap-2">
-          {isAdmin && onEditFestival && (
-            <button
-              onClick={() => onEditFestival(festival)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition-colors cursor-pointer"
-            >
-              <Edit3 className="w-3.5 h-3.5" />
-              <span><Translate>축제 정보 수정</Translate></span>
-            </button>
-          )}
-
-          <button
-            onClick={() => onToggleWishlist(festival.id)}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
-              isWishlisted
-                ? "bg-rose-500 text-white border-rose-500 shadow-xs"
-                : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
-            }`}
-          >
-            <Heart className={`w-3.5 h-3.5 ${isWishlisted ? "fill-current" : ""}`} />
-            <span>
-              {isWishlisted ? (
-                <Translate>내 관심 축제에 저장됨</Translate>
-              ) : (
-                <Translate>관심 축제 저장하기</Translate>
-              )}
-            </span>
-          </button>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <PageLink page="festivals" className="inline-flex min-h-11 items-center gap-2 font-semibold text-stone-800 hover:underline">
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          {t("All festivals")}
+        </PageLink>
+        <ShareButton title={language === "ko" ? festival.koreanName : t(festival.name)} />
       </div>
 
-      {/* Hero Banner with Real Photorealistic Festival Photography */}
+      {/* Hero */}
       <div className="relative rounded-3xl overflow-hidden bg-stone-900 border border-stone-200/80 shadow-lg min-h-[340px] md:min-h-[420px] flex items-end">
-        <img
-          src={festival.image}
-          alt={festival.name}
-          className="absolute inset-0 w-full h-full object-cover"
-          referrerPolicy="no-referrer"
-          onError={(e) => {
-            const fallback = FESTIVALS.find((d) => d.id === festival.id)?.image || FESTIVALS[0]?.image;
-            if (fallback && e.currentTarget.src !== fallback) {
-              e.currentTarget.src = fallback;
-            }
-          }}
-        />
+        <Photo src={festival.image} alt={t(festival.name)} sizes="100vw" eager className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/55 to-stone-950/15" />
 
         <div className="relative z-10 p-6 sm:p-8 md:p-10 w-full space-y-4 text-white">
@@ -896,10 +773,10 @@ export default function FestivalDetailView({
             </p>
           </div>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-stone-200 font-sans">
+          <div className="pt-2 flex flex-wrap items-center gap-4 text-sm text-stone-200 font-sans">
             <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-white/10">
               <Calendar className="w-4 h-4 text-amber-400 shrink-0" />
-              <span><Translate>개최 시기:</Translate> <strong><Translate>{festival.dateRange}</Translate></strong></span>
+              <span><Translate>개최 시기:</Translate> <strong>{dates}</strong></span>
             </div>
             <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-white/10">
               <MapPin className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -909,6 +786,17 @@ export default function FestivalDetailView({
         </div>
       </div>
 
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-stone-600">
+        <StatusBadge festivalId={festival.id} today={today} />
+        <span>{isAnnounced ? t("Dates checked on 27 December 2026.") : t("Next dates are not announced yet. This is the usual season.")}</span>
+        {isAnnounced && plan.source && (
+          <a href={plan.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-teal-800 underline underline-offset-4">
+            {t("Organiser's page")}<ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        )}
+        {festival.image && <span>{t(imageLabel(festival.image))}: {t("the picture does not show the actual event.")}</span>}
+      </div>
+
       {/* Quick Info Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs flex items-start gap-3.5">
@@ -916,10 +804,10 @@ export default function FestivalDetailView({
             <Ticket className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-stone-400 font-bold">
+            <span className="text-xs font-mono uppercase tracking-wider text-stone-400 font-bold">
               <Translate>입장료 및 이용 요금</Translate>
             </span>
-            <p className="text-xs sm:text-sm font-semibold text-stone-900 leading-snug">
+            <p className="text-sm font-semibold text-stone-900 leading-snug">
               <Translate>{guide.admissionFee}</Translate>
             </p>
           </div>
@@ -930,10 +818,10 @@ export default function FestivalDetailView({
             <Clock className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-stone-400 font-bold">
+            <span className="text-xs font-mono uppercase tracking-wider text-stone-400 font-bold">
               <Translate>추천 방문 시간대</Translate>
             </span>
-            <p className="text-xs sm:text-sm font-semibold text-stone-900 leading-snug">
+            <p className="text-sm font-semibold text-stone-900 leading-snug">
               <Translate>{guide.bestTimeOfDay}</Translate>
             </p>
           </div>
@@ -944,10 +832,10 @@ export default function FestivalDetailView({
             <Utensils className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-stone-400 font-bold">
+            <span className="text-xs font-mono uppercase tracking-wider text-stone-400 font-bold">
               <Translate>꼭 맛봐야 할 지역 별미</Translate>
             </span>
-            <p className="text-xs sm:text-sm font-semibold text-stone-900 leading-snug">
+            <p className="text-sm font-semibold text-stone-900 leading-snug">
               <Translate>{guide.localFood}</Translate>
             </p>
           </div>
@@ -1007,7 +895,7 @@ export default function FestivalDetailView({
                   <div className="w-7 h-7 rounded-full bg-stone-900 text-amber-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                     0{idx + 1}
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-800 font-medium leading-relaxed">
+                  <p className="text-sm text-stone-800 font-medium leading-relaxed">
                     <Translate>{stepText}</Translate>
                   </p>
                 </div>
@@ -1031,57 +919,57 @@ export default function FestivalDetailView({
         <div className="lg:col-span-5 space-y-6">
           <section className="bg-stone-900 text-white p-6 sm:p-8 rounded-3xl border border-stone-800 shadow-xl space-y-6">
             <div className="space-y-1.5 border-b border-stone-800 pb-4">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold border border-emerald-500/30">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold border border-emerald-500/30">
                 <Train className="w-3 h-3" />
-                <span>PUBLIC TRANSIT GUIDE</span>
+                <span>KTX · BUS · METRO</span>
               </div>
               <h2 className="font-display text-xl font-bold text-white">
                 <Translate>대중교통을 이용한 방문 방법</Translate>
               </h2>
-              <p className="text-xs text-stone-400">
+              <p className="text-sm text-stone-400">
                 <Translate>렌터카 없이 기차(KTX)·지하철·고속버스·시내버스로 축제장까지 찾아가는 상세 경로입니다.</Translate>
               </p>
             </div>
 
             {/* Step 1: KTX / Train / Subway */}
             <div className="space-y-2 bg-stone-800/70 p-4 rounded-2xl border border-stone-700/70">
-              <div className="flex items-center gap-2 text-amber-300 font-bold text-xs sm:text-sm">
+              <div className="flex items-center gap-2 text-amber-300 font-bold text-sm">
                 <Train className="w-4 h-4 shrink-0" />
                 <span><Translate>1. 기차(KTX·새마을호) / 지하철 이용 시</Translate></span>
               </div>
-              <p className="text-xs text-stone-200 leading-relaxed">
+              <p className="text-sm text-stone-200 leading-relaxed">
                 <Translate>{guide.transit.trainOrSubway}</Translate>
               </p>
             </div>
 
             {/* Step 2: Express / Intercity Bus */}
             <div className="space-y-2 bg-stone-800/70 p-4 rounded-2xl border border-stone-700/70">
-              <div className="flex items-center gap-2 text-emerald-300 font-bold text-xs sm:text-sm">
+              <div className="flex items-center gap-2 text-emerald-300 font-bold text-sm">
                 <Bus className="w-4 h-4 shrink-0" />
                 <span><Translate>2. 고속·시외버스 이용 시</Translate></span>
               </div>
-              <p className="text-xs text-stone-200 leading-relaxed">
+              <p className="text-sm text-stone-200 leading-relaxed">
                 <Translate>{guide.transit.expressBus}</Translate>
               </p>
             </div>
 
             {/* Step 3: Local Bus / Shuttle */}
             <div className="space-y-2 bg-stone-800/70 p-4 rounded-2xl border border-stone-700/70">
-              <div className="flex items-center gap-2 text-sky-300 font-bold text-xs sm:text-sm">
+              <div className="flex items-center gap-2 text-sky-300 font-bold text-sm">
                 <Navigation className="w-4 h-4 shrink-0" />
                 <span><Translate>3. 역·터미널 → 축제장 시내버스 &amp; 셔틀버스</Translate></span>
               </div>
-              <p className="text-xs text-stone-200 leading-relaxed">
+              <p className="text-sm text-stone-200 leading-relaxed">
                 <Translate>{guide.transit.localConnection}</Translate>
               </p>
             </div>
 
             {/* Step 4: Transit Tip */}
             <div className="p-4 rounded-2xl bg-amber-400/10 border border-amber-400/30 space-y-1.5">
-              <span className="text-[11px] font-mono font-bold text-amber-300 uppercase tracking-wider block">
+              <span className="text-xs font-mono font-bold text-amber-300 uppercase tracking-wider block">
                 💡 <Translate>대중교통 이용 핵심 팁</Translate>
               </span>
-              <p className="text-xs text-stone-200 leading-relaxed">
+              <p className="text-sm text-stone-200 leading-relaxed">
                 <Translate>{guide.transit.transitTip}</Translate>
               </p>
             </div>
@@ -1090,10 +978,10 @@ export default function FestivalDetailView({
             <div className="pt-2 border-t border-stone-800 space-y-3">
               <div className="flex items-center justify-between gap-2 bg-stone-950 p-3 rounded-xl border border-stone-800">
                 <div className="min-w-0">
-                  <span className="text-[10px] font-mono text-stone-400 block">
+                  <span className="text-xs font-mono text-stone-400 block">
                     <Translate>지도 앱 목적지 검색어 (클릭하여 복사)</Translate>
                   </span>
-                  <p className="text-xs font-mono text-amber-300 truncate mt-0.5">
+                  <p className="text-sm font-mono text-amber-300 truncate mt-0.5">
                     {guide.mapSearchKeyword}
                   </p>
                 </div>
@@ -1140,76 +1028,12 @@ export default function FestivalDetailView({
         </div>
       </div>
 
-      {/* Related Seasonal / Regional Festivals */}
-      {relatedFestivals.length > 0 && (
-        <section className="space-y-4 pt-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-amber-700 font-bold">
-                DISCOVER MORE FESTIVALS
-              </span>
-              <h3 className="font-display text-lg sm:text-xl font-bold text-stone-900">
-                <Translate>함께 둘러보면 좋은 추천 축제</Translate>
-              </h3>
-            </div>
-            <button
-              onClick={onBack}
-              className="text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer"
-            >
-              <Translate>전체 축제 보기 →</Translate>
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {relatedFestivals.map((rel) => (
-              <div
-                key={rel.id}
-                onClick={() => {
-                  onSelectFestival(rel);
-                  if (typeof window !== "undefined") {
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }
-                }}
-                className="bg-white rounded-2xl border border-stone-200/80 overflow-hidden shadow-2xs hover:shadow-md hover:border-amber-400 transition-all cursor-pointer group flex flex-col justify-between"
-              >
-                <div className="relative h-36 bg-stone-900 overflow-hidden">
-                  <img
-                    src={rel.image}
-                    alt={rel.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      const fallback = FESTIVALS.find((d) => d.id === rel.id)?.image || FESTIVALS[0]?.image;
-                      if (fallback && e.currentTarget.src !== fallback) {
-                        e.currentTarget.src = fallback;
-                      }
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent" />
-                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[10px] font-mono font-bold">
-                    <Translate>{rel.season}</Translate>
-                  </span>
-                  <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                    <p className="text-[10px] font-mono text-amber-300"><Translate>{rel.dateRange}</Translate></p>
-                    <h4 className="font-display font-bold text-sm truncate">
-                      {language === "ko" ? rel.koreanName || rel.name : <Translate>{rel.name}</Translate>}
-                    </h4>
-                  </div>
-                </div>
-                <div className="p-3.5 flex items-center justify-between text-xs text-stone-600">
-                  <span className="truncate flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-                    <Translate>{rel.location}</Translate>
-                  </span>
-                  <span className="text-amber-700 font-bold shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">
-                    <Translate>상세 보기 →</Translate>
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      <section className="space-y-4 pt-4">
+        <h2 className="font-display text-2xl font-bold text-stone-900">{t("You may also like")}</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedFestivals.map((f) => <FestivalCard key={f.id} festival={f} today={today} />)}
+        </div>
+      </section>
     </div>
   );
 }

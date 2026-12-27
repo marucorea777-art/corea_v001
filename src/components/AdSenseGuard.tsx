@@ -2,7 +2,6 @@ import { useEffect } from "react";
 
 interface AdSenseGuardProps {
   activeTab: string;
-  isModalOpen: boolean;
 }
 
 const CONTENT_RICH_TABS = new Set([
@@ -23,11 +22,11 @@ const CONTENT_RICH_TABS = new Set([
  * 2. Loading/activating adsbygoogle ONLY after substantive publisher <article> content (>1,500 chars)
  *    is verified to be mounted and visible in the DOM.
  */
-export default function AdSenseGuard({ activeTab, isModalOpen }: AdSenseGuardProps) {
+export default function AdSenseGuard({ activeTab }: AdSenseGuardProps) {
   useEffect(() => {
     if (typeof document === "undefined" || typeof window === "undefined") return;
 
-    const isEligibleContentScreen = CONTENT_RICH_TABS.has(activeTab) && !isModalOpen;
+    const isEligibleContentScreen = CONTENT_RICH_TABS.has(activeTab);
     const robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
 
     if (!isEligibleContentScreen) {
@@ -83,7 +82,7 @@ export default function AdSenseGuard({ activeTab, isModalOpen }: AdSenseGuardPro
     return () => {
       window.clearTimeout(timer);
     };
-  }, [activeTab, isModalOpen]);
+  }, [activeTab]);
 
   return null;
 }

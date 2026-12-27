@@ -1,4 +1,4 @@
-import { Shield, FileText, Compass, ArrowLeft, Globe, CheckCircle2, ExternalLink, Lock, Cookie, Scale, Sparkles, BookOpen, MapPin, CalendarDays, PlaneLanding, Mail } from "lucide-react";
+import { Shield, FileText, Compass, ArrowLeft, Globe, CheckCircle2, ExternalLink, Lock, Cookie, Scale, Mail } from "lucide-react";
 import { Translate } from "../context/LanguageContext";
 import KoreaLogoIcon from "./KoreaLogoIcon";
 
@@ -68,14 +68,12 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
           <Translate>개인정보처리방침 (Privacy Policy)</Translate>
         </h1>
         <p className="text-stone-300 text-sm md:text-base mt-3 max-w-3xl leading-relaxed">
-          <Translate>
-            대한민국 연구소 | Corea Labs (이하 &quot;사이트&quot;, https://corea-labs.com)는 이용자의 개인정보와 프라이버시를 소중하게 보호하며, 대한민국 개인정보보호법 및 글로벌 데이터 보호 규정(GDPR, CCPA), Google AdSense 게시자 정책을 준수합니다.
-          </Translate>
+          <Translate>Corea Labs needs no account. This page explains what data the site and its advertising partner handle, and how to say no.</Translate>
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-stone-400 font-mono">
           <span><Translate>시행일자: 2025년 1월 1일</Translate></span>
           <span>•</span>
-          <span><Translate>최종 개정일: 2026년 11월 4일</Translate></span>
+          <span><Translate>Last updated: 27 December 2026</Translate></span>
           <span>•</span>
           <span><Translate>적용 도메인: https://corea-labs.com</Translate></span>
         </div>
@@ -97,15 +95,15 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
           <ul className="list-disc pl-5 space-y-1.5 text-stone-600">
             <li>
               <strong><Translate>자동 수집 항목:</Translate></strong>{" "}
-              <Translate>접속 브라우저 언어 설정(Locale), 시간대(Timezone) 기반 국가 코드, 기기 유형(모바일/데스크톱/태블릿), 방문 페이지 경로, 유입 경로(Referrer/UTM), 쿠키(Cookie) 및 익명 세션 식별자</Translate>
+              <Translate>Browser language, pages viewed and advertising cookies. Hangul cards you make stay on your screen and are not sent or saved.</Translate>
             </li>
             <li>
               <strong><Translate>수집 목적:</Translate></strong>{" "}
               <Translate>11개국 다국어 자동 번역 최적화, 국가별 인기 관광지·축제 수요 분석, 보안 유지 및 서비스 개선, 맞춤형 광고(Google AdSense) 제공</Translate>
             </li>
             <li>
-              <strong><Translate>사용자 참여 콘텐츠(엽서/방명록 등):</Translate></strong>{" "}
-              <Translate>이용자가 자발적으로 디지털 엽서 등에 입력한 닉네임 및 메시지는 서비스 화면 표출 목적으로만 이용됩니다.</Translate>
+              <strong><Translate>Visit count:</Translate></strong>{" "}
+              <Translate>We count one visit per browser session with abacus.jasoncameron.dev. We send no name, message or identifier, but that service receives your IP address as any website does.</Translate>
             </li>
           </ul>
         </section>
@@ -222,7 +220,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
 
         <div className="pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-4">
           <span className="text-xs text-stone-500">
-            <Translate>본 개인정보처리방침은 2025년 1월 1일부터 시행되며, 2026년 11월 4일 최신화되었습니다.</Translate>
+            <Translate>Last updated: 27 December 2026</Translate>
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -270,9 +268,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
             <Translate>제1조 (목적 및 약관의 효력)</Translate>
           </h2>
           <p>
-            <Translate>
-              본 약관은 대한민국 연구소 | Corea Labs (이하 &quot;사이트&quot;)가 운영하는 웹 플랫폼(https://corea-labs.com)에서 제공하는 모든 디지털 아카이브, 다국어 여행 가이드, 축제 일정, 인터랙티브 문화 콘텐츠의 이용 조건 및 절차를 규정함을 목적으로 합니다. 본 사이트에 접속하여 서비스를 이용함으로써 귀하는 본 이용약관에 동의한 것으로 간주됩니다.
-            </Translate>
+            <Translate>These terms cover your use of corea-labs.com and everything on it. By using the site, you agree to them.</Translate>
           </p>
         </section>
 
@@ -329,12 +325,10 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
 
         <section className="space-y-3">
           <h2 className="text-lg font-display font-bold text-stone-900">
-            <Translate>제6조 (이용자의 의무 및 건전한 커뮤니티 이용)</Translate>
+            <Translate>Using the site fairly</Translate>
           </h2>
           <p>
-            <Translate>
-              이용자는 디지털 엽서 등 참여형 기능 이용 시 타인의 명예를 훼손하거나 불법·음란·스팸성 문구를 게시해서는 안 되며, 사이트의 정상적인 운영을 방해하는 자동화 공격을 해서는 안 됩니다. 부적절한 게시물은 관리자에 의해 사전 통보 없이 삭제될 수 있습니다.
-            </Translate>
+            <Translate>Please do not attack the site or overload it with automated requests.</Translate>
           </p>
         </section>
 
@@ -374,39 +368,6 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
 }
 
 function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => void }) {
-  const pillars = [
-    {
-      id: "heritage",
-      icon: BookOpen,
-      title: "왕실 문화유산 (Royal Heritage)",
-      desc: "경복궁, 창덕궁, 덕수궁, 창경궁, 경희궁 등 조선 5대 궁궐과 종묘·유네스코 세계유산의 건축 미학과 역사적 가치를 고화질 실사 사진과 함께 깊이 있게 해설합니다.",
-    },
-    {
-      id: "culture",
-      icon: Sparkles,
-      title: "전통과 현대 문화 (Living Culture)",
-      desc: "한복(Hanbok)의 선과 색채, 발효 과학이 담긴 한식(Hansik)과 김장 문화, 자연과 조화를 이루는 한옥(Hanok) 등 한국인의 삶 속에 살아 숨 쉬는 문화를 조명합니다.",
-    },
-    {
-      id: "places",
-      icon: MapPin,
-      title: "엄선된 추천 명소 (Curated Places)",
-      desc: "서울, 부산, 경주, 제주도, 전주 한옥마을, 강릉 등 한국을 대표하는 도시별 필수 여행지와 숨은 명소를 위치·핵심 포인트와 함께 큐레이션합니다.",
-    },
-    {
-      id: "festivals",
-      icon: CalendarDays,
-      title: "전국 4계절 대표 축제 (Seasonal Festivals)",
-      desc: "진해군항제, 보령머드축제, 안동국제탈춤페스티벌, 진주남강유등축제, 화천산천어축제 등 사계절 내내 펼쳐지는 대한민국 대표 축제의 일정과 현장을 안내합니다.",
-    },
-    {
-      id: "travel",
-      icon: PlaneLanding,
-      title: "외국인 실전 입국·환전 가이드 (Traveler Guide)",
-      desc: "K-ETA 전자여행허가, WOWPASS 및 환전 팁, T-Money 대중교통 이용법, 공항 eSIM 개통, 1330 24시간 다국어 관광안내까지 외국인 여행자에게 꼭 필요한 실용 정보를 총망라합니다.",
-    },
-  ];
-
   return (
     <div className="space-y-8">
       {/* Hero Card */}
@@ -448,9 +409,9 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
             <Globe className="w-5 h-5" />
           </div>
           <h3 className="font-display font-bold text-base text-stone-900">
-            <Translate>11개 국어 실시간 현지화</Translate>
+            <Translate>Available in 11 languages</Translate>
           </h3>
-          <p className="text-xs text-stone-600 leading-relaxed">
+          <p className="text-sm text-stone-600 leading-relaxed">
             <Translate>
               한국어, 영어, 일본어, 중국어, 태국어, 프랑스어, 스페인어, 포르투갈어, 조지아어, 러시아어, 우크라이나어 등 11개 언어를 지원하여 언어 장벽 없는 한국 여행 준비를 돕습니다.
             </Translate>
@@ -462,11 +423,11 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
             <CheckCircle2 className="w-5 h-5" />
           </div>
           <h3 className="font-display font-bold text-base text-stone-900">
-            <Translate>고화질 실사 아카이브 &amp; 검증된 정보</Translate>
+            <Translate>How we handle facts and pictures</Translate>
           </h3>
-          <p className="text-xs text-stone-600 leading-relaxed">
+          <p className="text-sm text-stone-600 leading-relaxed">
             <Translate>
-              단순한 일러스트가 아닌 실제 궁궐과 명소, 축제 현장의 생생한 실사 사진만을 엄선하며, 관람 시간·주소·대중교통·입장료 등 검증된 실용 데이터를 제공합니다.
+              We check festival dates and entry rules against official pages and show when we last checked. Many pictures are AI-generated illustrations and are labelled as such. They do not show the actual place or event.
             </Translate>
           </p>
         </div>
@@ -478,53 +439,11 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
           <h3 className="font-display font-bold text-base text-stone-900">
             <Translate>문화유산부터 입국 실무까지 원스톱</Translate>
           </h3>
-          <p className="text-xs text-stone-600 leading-relaxed">
+          <p className="text-sm text-stone-600 leading-relaxed">
             <Translate>
               한국의 역사와 미학을 이해하는 인문학적 깊이부터, 당장 공항에서 필요한 K-ETA·환전·교통카드·eSIM 안내까지 한곳에서 해결할 수 있도록 설계되었습니다.
             </Translate>
           </p>
-        </div>
-      </div>
-
-      {/* 5 Core Content Pillars */}
-      <div className="bg-white rounded-3xl border border-stone-200/80 p-6 md:p-10 space-y-6 shadow-2xs">
-        <div>
-          <span className="text-[11px] font-mono uppercase tracking-widest text-amber-700 font-bold">
-            CORE CURATION ARCHIVE
-          </span>
-          <h2 className="font-display text-xl md:text-2xl font-bold text-stone-900 mt-1">
-            <Translate>Corea Labs 5대 핵심 큐레이션 섹션</Translate>
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {pillars.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className="p-5 rounded-2xl border border-stone-200/80 hover:border-amber-400 hover:bg-amber-50/30 transition-all cursor-pointer group space-y-2"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-stone-900 text-amber-400 flex items-center justify-center">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <h3 className="font-display font-bold text-sm text-stone-900 group-hover:text-amber-900">
-                      <Translate>{item.title}</Translate>
-                    </h3>
-                  </div>
-                  <span className="text-xs font-semibold text-amber-700 group-hover:translate-x-0.5 transition-transform">
-                    →
-                  </span>
-                </div>
-                <p className="text-xs text-stone-600 leading-relaxed">
-                  <Translate>{item.desc}</Translate>
-                </p>
-              </div>
-            );
-          })}
         </div>
       </div>
 
@@ -533,7 +452,7 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
         <h2 className="font-display text-lg md:text-xl font-bold text-stone-900">
           <Translate>콘텐츠 편집 원칙 및 문의 안내 (Editorial Policy &amp; Contact)</Translate>
         </h2>
-        <p className="text-xs md:text-sm text-stone-600 leading-relaxed">
+        <p className="text-sm md:text-base text-stone-600 leading-relaxed">
           <Translate>
             대한민국 연구소(Corea Labs)는 외국인 여행자와 한국 문화 애호가들에게 정확하고 신뢰할 수 있는 정보를 전달하기 위해 국가유산청(구 문화재청), 한국관광공사(VisitKorea), 각 지방자치단체의 공식 축제 공고 데이터를 정기적으로 대조·검수합니다. 정보 수정 제안, 지자체 축제 홍보 협력, 또는 광고·제휴 문의는 언제든 환영합니다.
           </Translate>

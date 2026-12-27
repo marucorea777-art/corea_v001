@@ -2,17 +2,18 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { BookOpen, MapPin, Landmark, Calendar, Sparkles, ChevronRight, X, Clock, HelpCircle } from "lucide-react";
 import { PALACES, HERITAGE_ITEMS, TIMELINE } from "../data";
-import { Palace } from "../types";
 import { useTranslatedData, useTranslation, Translate } from "../context/LanguageContext";
+import EditorialArticles from "./EditorialArticles";
+import Photo from "./Photo";
 
 export default function HeritageView() {
-  const { language, t } = useTranslation();
+  const { t } = useTranslation();
   const [selectedPalaceId, setSelectedPalaceId] = useState<string | null>(null);
   const [activeTimeline, setActiveTimeline] = useState<string>("joseon-dynasty");
   const [heritageCategory, setHeritageCategory] = useState<"All" | "Artifact" | "Architecture" | "Living Heritage" | "Natural Heritage">("All");
 
   // Translate static arrays on the fly
-  const { translatedData: translatedPalaces, loading: loadingPalaces } = useTranslatedData(PALACES, [
+  const { translatedData: translatedPalaces } = useTranslatedData(PALACES, [
     "name",
     "description",
     "keyHighlight",
@@ -20,7 +21,7 @@ export default function HeritageView() {
     "location"
   ]);
 
-  const { translatedData: translatedHeritage, loading: loadingHeritage } = useTranslatedData(HERITAGE_ITEMS, [
+  const { translatedData: translatedHeritage } = useTranslatedData(HERITAGE_ITEMS, [
     "name",
     "description",
     "keyHighlight",
@@ -28,7 +29,7 @@ export default function HeritageView() {
     "category"
   ]);
 
-  const { translatedData: translatedTimeline, loading: loadingTimeline } = useTranslatedData(TIMELINE, [
+  const { translatedData: translatedTimeline } = useTranslatedData(TIMELINE, [
     "title",
     "summary",
     "details"
@@ -51,7 +52,7 @@ export default function HeritageView() {
         <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-stone-900">
           <Translate>Echoes of Time: Korea's Eternal Heritage</Translate>
         </h1>
-        <p className="text-xs md:text-sm text-stone-500 font-sans leading-relaxed">
+        <p className="text-sm md:text-base text-stone-500 font-sans leading-relaxed">
           <Translate>Traverse thousands of years of royal grandeur, mystical philosophy, and scientific masterpieces that define Korea's eternal legacy.</Translate>
         </p>
       </section>
@@ -64,9 +65,9 @@ export default function HeritageView() {
               <Landmark className="w-5 h-5 text-stone-800" />
               <Translate>The Five Grand Palaces</Translate>
             </h2>
-            <p className="text-xs text-stone-500"><Translate>The royal residential complexes of the Joseon Dynasty in Seoul.</Translate></p>
+            <p className="text-sm text-stone-500"><Translate>The royal residential complexes of the Joseon Dynasty in Seoul.</Translate></p>
           </div>
-          <span className="text-[10px] font-mono tracking-widest text-stone-400 uppercase hidden md:inline">
+          <span className="text-xs font-mono tracking-widest text-stone-400 uppercase hidden md:inline">
             <Translate>Seoul, South Korea</Translate>
           </span>
         </div>
@@ -76,18 +77,17 @@ export default function HeritageView() {
           {translatedPalaces.map((palace) => (
             <motion.div
               key={palace.id}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedPalaceId(palace.id); } }}
               whileHover={{ y: -4 }}
               onClick={() => setSelectedPalaceId(palace.id)}
               className="bg-white rounded-2xl overflow-hidden border border-stone-200/60 shadow-2xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between h-72 group"
             >
               <div className="relative h-36 overflow-hidden">
-                <img
-                  src={palace.image}
-                  alt={palace.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+                <Photo src={palace.image} alt={palace.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/60 via-transparent to-transparent" />
-                <span className="absolute bottom-2.5 left-2.5 text-[9px] font-mono text-white bg-stone-900/40 px-2 py-0.5 rounded-sm">
+                <span className="absolute bottom-2.5 left-2.5 text-xs font-mono text-white bg-stone-900/40 px-2 py-0.5 rounded-sm">
                   <Translate>Founded</Translate> {palace.founded}
                 </span>
               </div>
@@ -98,13 +98,13 @@ export default function HeritageView() {
                     <h3 className="font-display font-bold text-stone-900 text-sm">{t(palace.name)}</h3>
                     <span className="text-xs text-stone-400 font-medium font-sans">{palace.koreanName}</span>
                   </div>
-                  <p className="text-[11px] text-stone-500 font-sans mt-1 line-clamp-3 leading-relaxed">
+                  <p className="text-sm text-stone-500 font-sans mt-1 line-clamp-3 leading-relaxed">
                     {t(palace.description)}
                   </p>
                 </div>
                 
                 <div className="flex items-center justify-between pt-2 border-t border-stone-100">
-                  <span className="text-[10px] font-mono text-amber-700 font-semibold uppercase"><Translate>View Details</Translate></span>
+                  <span className="text-xs font-mono text-amber-700 font-semibold uppercase"><Translate>View Details</Translate></span>
                   <ChevronRight className="w-4 h-4 text-stone-400 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
@@ -121,7 +121,7 @@ export default function HeritageView() {
               <Sparkles className="w-5 h-5 text-amber-600" />
               <Translate>Treasures of the Kingdom</Translate>
             </h2>
-            <p className="text-xs text-stone-500"><Translate>Designated masterpieces of artifact, architecture, and living history.</Translate></p>
+            <p className="text-sm text-stone-500"><Translate>Designated masterpieces of artifact, architecture, and living history.</Translate></p>
           </div>
 
           {/* Categories Tab selector */}
@@ -130,7 +130,7 @@ export default function HeritageView() {
               <button
                 key={cat}
                 onClick={() => setHeritageCategory(cat)}
-                className={`px-3 py-1 rounded-md text-[10px] font-mono tracking-wider uppercase font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-md text-xs font-mono tracking-wider uppercase font-semibold transition-all cursor-pointer ${
                   heritageCategory === cat
                     ? "bg-white text-stone-950 shadow-2xs border border-stone-200/20"
                     : "text-stone-500 hover:text-stone-900"
@@ -156,25 +156,21 @@ export default function HeritageView() {
                 className="bg-white rounded-3xl border border-stone-200/60 overflow-hidden shadow-2xs flex flex-col md:flex-row"
               >
                 <div className="md:w-2/5 h-48 md:h-auto relative min-h-[180px]">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full h-full object-cover"
-                  />
+                  <Photo src={item.image} alt={item.name} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 text-[9px] font-mono tracking-widest uppercase bg-stone-950 text-stone-100 px-2 py-0.5 rounded-sm">
+                  <span className="absolute top-3 left-3 text-xs font-mono tracking-widest uppercase bg-stone-950 text-stone-100 px-2 py-0.5 rounded-sm">
                     <Translate>{item.category}</Translate>
                   </span>
                 </div>
                 
                 <div className="p-5 md:w-3/5 flex flex-col justify-between space-y-4">
                   <div className="space-y-1">
-                    <span className="text-[10px] text-stone-400 font-mono tracking-wide">{item.period}</span>
+                    <span className="text-xs text-stone-400 font-mono tracking-wide">{item.period}</span>
                     <h3 className="font-display font-bold text-stone-900 text-base">{t(item.name)}</h3>
-                    <p className="text-xs text-stone-500 leading-relaxed font-sans">{t(item.description)}</p>
+                    <p className="text-sm text-stone-500 leading-relaxed font-sans">{t(item.description)}</p>
                   </div>
                   
-                  <div className="pt-3 border-t border-stone-100/80 flex items-center justify-between text-[10px] font-mono text-stone-600 bg-stone-50 p-2.5 rounded-lg border border-stone-100">
+                  <div className="pt-3 border-t border-stone-100/80 flex items-center justify-between text-xs font-mono text-stone-600 bg-stone-50 p-2.5 rounded-lg border border-stone-100">
                     <span className="font-semibold text-stone-900 uppercase"><Translate>Core Highlight</Translate>:</span>
                     <span className="font-medium text-right text-stone-700">{t(item.keyHighlight)}</span>
                   </div>
@@ -191,12 +187,12 @@ export default function HeritageView() {
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-teal-500/5 rounded-full blur-3xl" />
 
         <div className="space-y-1 relative z-10">
-          <span className="text-[10px] font-mono tracking-widest text-amber-400 uppercase"><Translate>Interactive Chronicle</Translate></span>
+          <span className="text-xs font-mono tracking-widest text-amber-400 uppercase"><Translate>Interactive Chronicle</Translate></span>
           <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight text-white flex items-center gap-2">
             <Calendar className="w-5 h-5 text-amber-400" />
             <Translate>Timeline of Kingdoms & Dynasties</Translate>
           </h2>
-          <p className="text-xs text-stone-400"><Translate>Expand the major epochs of Korean history, art evolution, and cultural breakthroughs.</Translate></p>
+          <p className="text-sm text-stone-400"><Translate>Expand the major epochs of Korean history, art evolution, and cultural breakthroughs.</Translate></p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative z-10">
@@ -213,10 +209,10 @@ export default function HeritageView() {
                 }`}
               >
                 <div>
-                  <span className={`text-[9px] font-mono ${activeTimeline === item.id ? "text-amber-700" : "text-stone-500"}`}>
+                  <span className={`text-xs font-mono ${activeTimeline === item.id ? "text-amber-700" : "text-stone-500"}`}>
                     {item.period}
                   </span>
-                  <h4 className="font-display font-bold text-xs md:text-sm mt-0.5">{item.title}</h4>
+                  <h4 className="font-display font-bold text-sm md:text-base mt-0.5">{item.title}</h4>
                 </div>
                 <ChevronRight className={`w-4 h-4 transition-transform ${activeTimeline === item.id ? "translate-x-1 text-stone-950" : "text-stone-600"}`} />
               </button>
@@ -238,30 +234,26 @@ export default function HeritageView() {
                     className="bg-stone-900/55 rounded-2xl border border-stone-800/80 overflow-hidden flex flex-col md:flex-row h-full min-h-[280px]"
                   >
                     <div className="md:w-2/5 h-44 md:h-auto relative">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="w-full h-full object-cover"
-                      />
+                      <Photo src={item.image} alt={item.title} className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-transparent" />
-                      <span className="absolute bottom-3 left-3 text-[9px] font-mono bg-amber-500 text-stone-950 font-bold px-2.5 py-0.5 rounded-full">
+                      <span className="absolute bottom-3 left-3 text-xs font-mono bg-amber-500 text-stone-950 font-bold px-2.5 py-0.5 rounded-full">
                         {item.period}
                       </span>
                     </div>
 
                     <div className="p-6 md:w-3/5 flex flex-col justify-between space-y-4">
                       <div className="space-y-2">
-                        <span className="text-[10px] text-amber-400 font-mono tracking-wider"><Translate>Dynasty Profile</Translate></span>
+                        <span className="text-xs text-amber-400 font-mono tracking-wider"><Translate>Dynasty Profile</Translate></span>
                         <h3 className="font-display font-bold text-lg md:text-xl text-white">{t(item.title)}</h3>
-                        <p className="text-xs text-amber-200/90 font-medium font-sans leading-relaxed">
+                        <p className="text-sm text-amber-200/90 font-medium font-sans leading-relaxed">
                           "{t(item.summary)}"
                         </p>
-                        <p className="text-xs text-stone-300 font-sans leading-relaxed mt-2">
+                        <p className="text-sm text-stone-300 font-sans leading-relaxed mt-2">
                           {t(item.details)}
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-stone-800 flex items-center justify-between text-[10px] font-mono text-stone-400">
+                      <div className="pt-3 border-t border-stone-800 flex items-center justify-between text-xs font-mono text-stone-400">
                         <span><Translate>Aesthetics</Translate></span>
                         <span className="text-white"><Translate>Celadon, Porcelain, Royal Art</Translate></span>
                       </div>
@@ -274,10 +266,12 @@ export default function HeritageView() {
         </div>
       </section>
 
+      <EditorialArticles category="heritage" />
+
       {/* Palace Details Drawer (Modal popup) */}
       <AnimatePresence>
         {selectedPalace && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div role="dialog" aria-modal="true" aria-label={selectedPalace.name} onKeyDown={(e) => { if (e.key === "Escape") setSelectedPalaceId(null); }} className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -293,6 +287,9 @@ export default function HeritageView() {
               className="bg-white rounded-3xl overflow-hidden shadow-2xl border border-stone-200/60 max-w-lg w-full relative z-10 flex flex-col"
             >
               <button
+                type="button"
+                autoFocus
+                aria-label={t("Close")}
                 onClick={() => setSelectedPalaceId(null)}
                 className="absolute top-4 right-4 bg-black/40 backdrop-blur-md p-1.5 rounded-full text-white hover:bg-black/60 transition-colors z-20 cursor-pointer"
               >
@@ -300,14 +297,10 @@ export default function HeritageView() {
               </button>
 
               <div className="relative h-48 overflow-hidden">
-                <img
-                  src={selectedPalace.image}
-                  alt={selectedPalace.name}
-                  className="w-full h-full object-cover"
-                />
+                <Photo src={selectedPalace.image} alt={selectedPalace.name} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/10 to-transparent" />
                 <div className="absolute bottom-4 left-4 text-white">
-                  <span className="text-[10px] font-mono bg-amber-500 text-stone-950 px-2.5 py-0.5 rounded-sm font-bold uppercase tracking-wider">
+                  <span className="text-xs font-mono bg-amber-500 text-stone-950 px-2.5 py-0.5 rounded-sm font-bold uppercase tracking-wider">
                     <Translate>Grand Palace</Translate>
                   </span>
                   <h3 className="text-xl font-display font-bold mt-1.5 flex items-baseline gap-2">
@@ -320,14 +313,14 @@ export default function HeritageView() {
               <div className="p-6 space-y-4">
                 <div className="grid grid-cols-2 gap-4 border-b border-stone-100 pb-4 text-xs font-sans">
                   <div>
-                    <span className="text-[10px] text-stone-400 font-mono uppercase tracking-wider block"><Translate>Founded Year</Translate></span>
+                    <span className="text-xs text-stone-400 font-mono uppercase tracking-wider block"><Translate>Founded Year</Translate></span>
                     <span className="font-semibold text-stone-900 mt-1 block flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5 text-stone-500" />
                       {selectedPalace.founded} AD
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-stone-400 font-mono uppercase tracking-wider block"><Translate>Location Address</Translate></span>
+                    <span className="text-xs text-stone-400 font-mono uppercase tracking-wider block"><Translate>Location Address</Translate></span>
                     <span className="font-semibold text-stone-900 mt-1 block flex items-center gap-1 truncate" title={selectedPalace.location}>
                       <MapPin className="w-3.5 h-3.5 text-stone-500" />
                       {selectedPalace.location}
@@ -336,12 +329,12 @@ export default function HeritageView() {
                 </div>
 
                 <div className="space-y-1 text-xs">
-                  <span className="text-[10px] text-stone-400 font-mono uppercase tracking-wider block"><Translate>Description</Translate></span>
+                  <span className="text-xs text-stone-400 font-mono uppercase tracking-wider block"><Translate>Description</Translate></span>
                   <p className="text-stone-600 leading-relaxed font-sans">{selectedPalace.description}</p>
                 </div>
 
                 <div className="space-y-1 text-xs">
-                  <span className="text-[10px] text-stone-400 font-mono uppercase tracking-wider block"><Translate>Key Highlights</Translate></span>
+                  <span className="text-xs text-stone-400 font-mono uppercase tracking-wider block"><Translate>Key Highlights</Translate></span>
                   <p className="text-stone-800 font-medium font-sans bg-amber-50/50 border border-amber-100 p-2.5 rounded-lg flex items-center gap-2">
                     <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                     {selectedPalace.keyHighlight}
@@ -349,7 +342,7 @@ export default function HeritageView() {
                 </div>
 
                 <div className="space-y-1 text-xs bg-stone-50 border border-stone-200/50 p-3 rounded-lg">
-                  <span className="text-[10px] text-stone-500 font-mono uppercase tracking-wider block flex items-center gap-1">
+                  <span className="text-xs text-stone-500 font-mono uppercase tracking-wider block flex items-center gap-1">
                     <HelpCircle className="w-3.5 h-3.5 text-stone-400" />
                     <Translate>Culture & Travel Tip</Translate>
                   </span>

@@ -70,7 +70,6 @@ export interface Destination {
     hiddenGem: string;
   };
   attractions: Attraction[];
-  isCustom?: boolean;
   region?: string;
 }
 
@@ -84,11 +83,11 @@ export interface Festival {
   location: string;
   dateRange: string;
   description: string;
-  image: string;
+  /** Left out when we have no usable picture. */
+  image?: string;
   highlight: string;
   features: string[];
   month: number; // 1-12
-  isCustom?: boolean;
 }
 
 export interface HangulConcept {
@@ -122,28 +121,5 @@ export interface PostcardLog {
   bgGradient: string;
   textColor: string;
   fontStyle: string;
-}
-
-export interface QnaReply {
-  id: string;
-  author: string;
-  countryFlag: string;
-  content: string;
-  createdAt: string;
-  isOfficial?: boolean;
-}
-
-export interface QnaPost {
-  id: string;
-  category: "visa" | "festival" | "finance" | "places" | "general";
-  title: string;
-  content: string;
-  author: string;
-  countryFlag: string;
-  createdAt: string;
-  likes: number;
-  views: number;
-  isPinned?: boolean;
-  replies: QnaReply[];
 }
 
