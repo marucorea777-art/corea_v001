@@ -1,36 +1,32 @@
-/* Look: Korean station signs. Exit-sign yellow, black type, one route line. Sea blue belongs to Dokdo only. */
+/* Look: a photo-led travel guide. White page, one type family, night blue from the Wolji photograph; the pictures bring the colour. */
 @import "tailwindcss";
 
-/* Overpass draws the middle dot with zero width, which glues Korean lists together. */
-@font-face { font-family: "Middle Dot"; src: local("Arial"), local("Roboto"), local("Noto Sans"), local("DejaVu Sans"); unicode-range: U+B7; }
-
 @theme {
-  --font-sans: "Middle Dot", "Overpass", "Gothic A1", "Apple SD Gothic Neo", "Hiragino Sans", "Yu Gothic", "PingFang SC", "Microsoft YaHei", "Noto Sans Thai", "Leelawadee UI", "Noto Sans Georgian", "Sylfaen", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans KR", "IBM Plex Sans Thai", "Apple SD Gothic Neo", "Hiragino Sans", "Yu Gothic", "PingFang SC", "Microsoft YaHei", "Noto Sans Thai", "Leelawadee UI", "Noto Sans Georgian", "Sylfaen", system-ui, sans-serif;
   --font-display: var(--font-sans);
 
-  --color-signal: #ffcd00;
-  --color-ink: #000000;
-  --color-soft: #4a4d52;
-  --color-line: #c9ccd0;
-  --color-mist: #f1f2f4;
-  --color-sea: #004c97;
+  --color-ink: #14181f;
+  --color-soft: #555d69;
+  --color-line: #dde1e6;
+  --color-mist: #f3f5f8;
+  --color-sea: #0f3d82;
 }
 
 html, body { overflow-x: clip; }
 body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); }
 p, li, a { overflow-wrap: break-word; }
 h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-/* Gothic A1 has kana but not every kanji: keep Japanese and Chinese in one face. */
+/* Plex Sans KR has kana but not every kanji: keep Japanese and Chinese in one face. */
 html:lang(ja) body { font-family: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif; }
 html:lang(zh) body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
 :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 :focus-visible { outline: 3px solid var(--color-sea); outline-offset: 2px; }
-.bg-sea :focus-visible, .bg-ink :focus-visible { outline-color: var(--color-signal); }
+.bg-sea :focus-visible, .bg-ink :focus-visible { outline-color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
 /* Colour field to the window edge, content still on the page grid. */
-.full-bleed { margin-inline: calc(50% - 50vw); padding-inline: max(1rem, calc(50vw - 36.5rem)); }
-@media (min-width: 40rem) { .full-bleed { padding-inline: max(1.5rem, calc(50vw - 36.5rem)); } }
+.full-bleed { margin-inline: calc(50% - 50vw); padding-inline: max(1rem, calc(50vw - 38.5rem)); }
+@media (min-width: 40rem) { .full-bleed { padding-inline: max(1.5rem, calc(50vw - 38.5rem)); } }

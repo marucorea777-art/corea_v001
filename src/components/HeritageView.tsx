@@ -19,13 +19,13 @@ export default function HeritageView() {
       <PageHead title={t("Palaces and heritage")}><p>{t("Seoul's five royal palaces, and the objects and places behind the history.")}</p></PageHead>
 
       <Block title={t("The Five Grand Palaces")}>
-        <ul className="border-t-2 border-ink">
+        <ul className="border-t border-line">
           {palaces.map((palace) => {
             const photo = realPhoto(palace.image);
             return (
               <li key={palace.id} className="grid gap-x-12 gap-y-3 border-b border-line py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
                 <div>
-                  <h3 className="text-2xl font-black md:text-3xl">{palace.name}</h3>
+                  <h3 className="text-2xl font-bold md:text-3xl">{palace.name}</h3>
                   {language !== "ko" && <p lang="ko" className="text-xl">{palace.koreanName}</p>}
                   <p className="mt-2 text-soft">{t("Founded")} {palace.founded}</p>
                   <p className="text-soft">{palace.location}</p>
@@ -34,7 +34,7 @@ export default function HeritageView() {
                   {photo && <PhotoFigure src={photo} alt={palace.name} sizes="(min-width: 1024px) 42rem, 100vw" />}
                   <p className="text-lg">{palace.description}</p>
                   <p><strong>{t("Key Highlights")}:</strong> {palace.keyHighlight}</p>
-                  <p className="border-l-8 border-signal pl-4">{palace.detailedTips}</p>
+                  <p className="bg-mist p-4">{palace.detailedTips}</p>
                 </div>
               </li>
             );
@@ -48,7 +48,7 @@ export default function HeritageView() {
             <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={choiceClass(category === c)}>{t(c)}</button>
           ))}
         </div>
-        <ul className="mt-6 border-t-2 border-ink">
+        <ul className="mt-6 border-t border-line">
           {HERITAGE_ITEMS.filter((item) => category === "All" || item.category === category).map((item) => (
             <li key={item.id} className="grid gap-x-12 gap-y-2 border-b border-line py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
               <div>
@@ -65,7 +65,7 @@ export default function HeritageView() {
       </Block>
 
       <Block title={t("Timeline of Kingdoms & Dynasties")}>
-        <div className="border-t-2 border-ink">
+        <div className="border-t border-line">
           {TIMELINE.map((era) => (
             <details key={era.id} className="border-b border-line py-5">
               <summary className="cursor-pointer text-xl font-bold md:text-2xl">{t(era.title)} <span className="text-base font-normal text-soft">{t(era.period)}</span></summary>

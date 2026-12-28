@@ -51,7 +51,7 @@ function Converter() {
   const won = rates?.[currency] ? Number(amount) / rates[currency] : NaN;
 
   return (
-    <div className="space-y-4 bg-signal p-6">
+    <div className="space-y-4 bg-mist p-6">
       <h3 className="text-xl font-bold">{t("How much is that in won?")}</h3>
       <div className="flex gap-3">
         <input type="number" min="0" inputMode="decimal" aria-label={t("Amount")} value={amount} onChange={(e) => setAmount(e.target.value)} className={`${field} w-32`} />
@@ -80,7 +80,7 @@ function OfficialLink({ href, children }: { href: string; children: string }) {
 
 export default function TravelView() {
   const { t } = useTranslation();
-  const card = "border-t-2 border-ink pt-4 pb-2 space-y-2";
+  const card = "border-t border-line pt-4 pb-2 space-y-2";
   const sections = [["entry", "Can I enter?"], ["arrival", "At the airport"], ["money", "Money and cards"], ["transport", "Getting around"], ["help", "If you need help"]];
 
   return (
@@ -93,11 +93,11 @@ export default function TravelView() {
         {sections.map(([id, label]) => <a key={id} href={`#${id}`} className={linkClass}>{t(label)}</a>)}
       </nav>
 
-      <section className="!mt-8 bg-signal p-6 md:p-10">
-        <h2 className="text-2xl font-black md:text-4xl">{t("Before you leave home")}</h2>
+      <section className="!mt-8 bg-mist p-6 md:p-10">
+        <h2 className="text-2xl font-bold tracking-tight md:text-3xl">{t("Before you leave home")}</h2>
         <ul className="mt-5 grid gap-x-10 md:grid-cols-2">
           {CHECKLIST.map((item) => (
-            <li key={item} className="border-t border-ink">
+            <li key={item} className="border-t border-line">
               <label className="flex min-h-14 cursor-pointer items-center gap-4 py-2 text-lg">
                 <input type="checkbox" className="h-6 w-6 shrink-0 accent-black" />
                 <span>{t(item)}</span>
@@ -187,8 +187,8 @@ export default function TravelView() {
             ["112", "Police", "Call for crime, threats or a lost passport."],
             ["119", "Fire and ambulance", "Call for fire, injury or sudden illness."],
           ].map(([number, title, text]) => (
-            <a key={number} href={`tel:${number}`} className={`${card} block hover:bg-signal`}>
-              <span className="block text-6xl font-black">{number}</span>
+            <a key={number} href={`tel:${number}`} className={`${card} block hover:bg-mist`}>
+              <span className="block text-6xl font-bold">{number}</span>
               <h3 className="font-semibold">{t(title)}</h3>
               <p>{t(text)}</p>
             </a>

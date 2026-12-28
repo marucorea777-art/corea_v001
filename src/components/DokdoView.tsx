@@ -15,22 +15,21 @@ export default function DokdoView() {
   const { t } = useTranslation();
   return (
     <div className="space-y-16 md:space-y-24">
-      <header className="full-bleed -mt-8 bg-sea py-14 text-white md:-mt-12 md:py-20">
-        <p lang="ko" className="text-8xl font-black leading-none md:text-[14rem]">독도</p>
-        <h1 className="mt-6 text-3xl font-black md:text-5xl">{t("Dokdo: The Beautiful Island of Korea")}</h1>
+      <header>
+        <PhotoFigure src={photo("dokdo")} alt={t("Dokdo Island")} sizes="(min-width: 1280px) 77rem, 100vw" wide eager />
+        <h1 className="mt-8 text-4xl font-bold leading-tight tracking-tight md:text-6xl">{t("Dokdo: The Beautiful Island of Korea")}</h1>
       </header>
-      <p className="!mt-12 max-w-3xl text-xl leading-relaxed">{t(DOKDO_STORY)}</p>
-      <PhotoFigure src={photo("dokdo")} alt={t("Dokdo Island")} sizes="(min-width: 1024px) 56rem, 100vw" className="max-w-4xl" eager />
+      <p className="!mt-6 max-w-3xl text-xl leading-relaxed">{t(DOKDO_STORY)}</p>
       <Facts rows={[
         [t("Where"), t("In the East Sea, 87.4 km from Ulleungdo island")],
         [t("Islands"), t("Two main islands, Dongdo and Seodo, and 89 smaller rocks")],
         [t("Protected"), t("Natural Monument No. 336 since 1982")],
       ]} />
       <Block title={t("How to visit Dokdo")}>
-        <ol className="border-t-2 border-ink">
+        <ol className="border-t border-line">
           {STEPS.map(([title, text], i) => (
             <li key={title} className="grid grid-cols-[3rem_minmax(0,1fr)] border-b border-line py-5">
-              <span className="text-3xl font-black leading-none">{i + 1}</span>
+              <span className="text-3xl font-bold leading-none">{i + 1}</span>
               <div className="max-w-2xl">
                 <h3 className="text-xl font-bold">{t(title)}</h3>
                 <p className="mt-1 leading-relaxed">{t(text)}</p>

@@ -47,24 +47,24 @@ export default function CultureView() {
         </div>
         {activeCategoryData && (
           <>
-            <h2 className="mt-10 text-2xl font-black md:text-4xl">{activeCategoryData.title}</h2>
+            <h2 className="mt-10 text-2xl font-bold tracking-tight md:text-3xl">{activeCategoryData.title}</h2>
             <p className="mt-3 max-w-3xl text-lg leading-relaxed">{activeCategoryData.intro}</p>
           </>
         )}
-        <ul className="mt-6 border-t-2 border-ink">
+        <ul className="mt-6 border-t border-line">
           {filteredItems.map((item) => {
             const photo = realPhoto(item.image);
             return (
               <li key={item.id} className="grid gap-x-12 gap-y-3 border-b border-line py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
                 <div>
-                  <h3 className="text-2xl font-black md:text-3xl">{item.title}</h3>
+                  <h3 className="text-2xl font-bold md:text-3xl">{item.title}</h3>
                   {language !== "ko" && <p lang="ko" className="text-xl">{item.koreanName}</p>}
                 </div>
                 <div className="max-w-2xl space-y-3 leading-relaxed">
                   {photo && <PhotoFigure src={photo} alt={item.title} sizes="(min-width: 1024px) 42rem, 100vw" />}
                   <p className="text-lg">{item.details}</p>
                   <ul className="list-disc pl-5">{item.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
-                  {item.tips && <p className="border-l-8 border-signal pl-4">{item.tips}</p>}
+                  {item.tips && <p className="bg-mist p-4">{item.tips}</p>}
                 </div>
               </li>
             );
@@ -79,7 +79,7 @@ export default function CultureView() {
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 {translatedConcepts.map((concept, i) => (
                   <button key={concept.hangul} type="button" aria-pressed={selectedConceptIndex === i} onClick={() => { setSelectedConceptIndex(i); setCardGenerated(false); }} className={`${choiceClass(selectedConceptIndex === i)} py-2`}>
-                    <span lang="ko" className="block text-2xl font-black">{concept.hangul}</span>
+                    <span lang="ko" className="block text-2xl font-bold">{concept.hangul}</span>
                     <span className="block text-sm font-normal">{concept.romanization}</span>
                   </button>
                 ))}
@@ -110,7 +110,7 @@ export default function CultureView() {
                 </div>
                 <button type="button" onClick={handleResetCard} className={`${linkClass} mt-3 cursor-pointer`}>{t("새로 만들기")}</button>
               </div>
-            ) : <p lang="ko" className="text-9xl font-black">{selectedConcept.hangul}</p>}
+            ) : <p lang="ko" className="text-9xl font-bold">{selectedConcept.hangul}</p>}
           </div>
         </div>
       </Block>

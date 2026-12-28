@@ -23,7 +23,7 @@ export default function ShareButton({ title, className = "" }: { title: string; 
   };
 
   return (
-    <button type="button" onClick={share} className={`inline-flex min-h-11 cursor-pointer items-center border-2 border-ink px-4 font-bold hover:bg-signal ${className}`}>
+    <button type="button" onClick={share} className={`inline-flex min-h-11 cursor-pointer items-center rounded border border-line px-4 font-semibold hover:bg-mist ${className}`}>
       <span aria-live="polite">{copied ? t("Link copied") : t("Share")}</span>
     </button>
   );

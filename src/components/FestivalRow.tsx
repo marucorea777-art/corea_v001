@@ -1,8 +1,10 @@
 import type { Festival } from "../types";
 import { SCHEDULE } from "../schedule";
 import { formatDates, getStatus } from "../lib/season";
+import { creditFor } from "../lib/images";
 import { useTranslation } from "../context/LanguageContext";
 import { PageLink } from "../context/NavContext";
+import Photo from "./Photo";
 
 /** Announced dates when they are still ahead, otherwise the usual season. */
 export function useFestivalDates() {
@@ -13,46 +15,64 @@ export function useFestivalDates() {
   };
 }
 
-const grid = "md:grid-cols-[17rem_minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-6";
-
-function Row({ festival, today }: { festival: Festival; today: string }) {
+function Facts({ festival, today, large }: { festival: Festival; today: string; large?: boolean }) {
   const { language, t } = useTranslation();
+  const dates = useFestivalDates();
   const plan = SCHEDULE[festival.id];
   const status = getStatus(plan, today);
-  const day = (iso: string) =>
-    new Intl.DateTimeFormat([language === "zh" ? "zh-CN" : language, "en"], { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
   return (
-    <li className="border-b border-line">
-      <PageLink page="festivals" festivalId={festival.id} className={`group grid gap-x-4 gap-y-1 py-5 hover:bg-signal md:items-baseline ${grid}`}>
-        {status === "usual" ? (
-          <span className="text-lg font-bold leading-snug">{t(festival.dateRange)}<span className="block text-sm font-normal text-soft group-hover:text-ink">{t("Usual season")}</span></span>
-        ) : (
-          <span className="text-2xl font-black leading-tight md:text-3xl">
-            <span className="whitespace-nowrap">{day(plan.start!)} –</span> <span className="whitespace-nowrap">{day(plan.end!)}</span>
-            {status === "now" && <span className="block text-sm font-bold">{t("On now")}</span>}
-          </span>
-        )}
-        <span className="min-w-0">
-          <span className="block text-xl font-bold leading-snug group-hover:underline">{language === "ko" ? festival.koreanName : t(festival.name)}</span>
-          {language !== "ko" && <span lang="ko" className="block text-soft group-hover:text-ink">{festival.koreanName}</span>}
-        </span>
-        <span>{t(festival.location)}</span>
-        <span className="font-bold">{t(plan.fromSeoul)}</span>
-      </PageLink>
-    </li>
+    <>
+      <span className={`block font-bold leading-snug group-hover:underline ${large ? "text-2xl md:text-3xl" : "text-xl"}`}>{language === "ko" ? festival.koreanName : t(festival.name)}</span>
+      <span className="mt-1 block font-semibold text-sea">
+        {status === "now" && `${t("On now")}, `}{dates(festival, today)}
+        {status === "usual" && <span className="font-normal text-soft"> ({t("Usual season")})</span>}
+      </span>
+      <span className="block text-soft">{t(festival.location)}</span>
+      <span className="block text-soft">{t("From Seoul")}: {t(plan.fromSeoul)}</span>
+    </>
   );
 }
 
-export default function Timetable({ festivals, today }: { festivals: Festival[]; today: string }) {
-  const { t } = useTranslation();
+function Tile({ festival, today, large }: { festival: Festival; today: string; large?: boolean }) {
+  const { language, t } = useTranslation();
   return (
-    <div>
-      <div aria-hidden="true" className={`hidden border-b-2 border-ink pb-2 text-soft md:grid ${grid}`}>
-        <span>{t("When")}</span><span>{t("Festival")}</span><span>{t("Where")}</span><span>{t("From Seoul")}</span>
-      </div>
-      <ul className="border-t-2 border-ink md:border-t-0">
-        {festivals.map((f) => <Row key={f.id} festival={f} today={today} />)}
-      </ul>
+    <PageLink page="festivals" festivalId={festival.id} className="group block">
+      <Photo
+        src={festival.image}
+        alt={language === "ko" ? festival.koreanName : t(festival.name)}
+        sizes={large ? "(min-width: 1024px) 50rem, 100vw" : "(min-width: 768px) 26rem, 100vw"}
+        className="mb-4 aspect-[3/2] w-full object-cover"
+      />
+      <Facts festival={festival} today={today} large={large} />
+    </PageLink>
+  );
+}
+
+/** Festivals with a credited photo of the event or place as pictures, the others as text. The first picture is large. */
+export default function FestivalGallery({ festivals, today }: { festivals: Festival[]; today: string }) {
+  const pictured = festivals.filter((f) => creditFor(f.image ?? ""));
+  const listed = festivals.filter((f) => !creditFor(f.image ?? ""));
+  const isPair = pictured.length === 2;
+  // Beside the large picture: two smaller ones, or up to four text entries when there is only one picture.
+  const beside = isPair ? [] : pictured.slice(1, 3);
+  const text = pictured.length === 1 ? listed.slice(0, listed.length === 5 ? 5 : 4) : [];
+  const more = pictured.slice(3);
+  const below = listed.slice(text.length);
+  const entry = (f: Festival) => <PageLink key={f.id} page="festivals" festivalId={f.id} className="group block"><Facts festival={f} today={today} /></PageLink>;
+  return (
+    <div className="space-y-12">
+      {isPair && <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">{pictured.map((f) => <Tile key={f.id} festival={f} today={today} />)}</div>}
+      {pictured.length > 0 && !isPair && (
+        <div className="grid gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,2.12fr)_minmax(0,1fr)]">
+          <Tile festival={pictured[0]} today={today} large />
+          <div className="grid content-start gap-8 sm:grid-cols-2 lg:grid-cols-1">
+            {beside.map((f) => <Tile key={f.id} festival={f} today={today} />)}
+            {text.map(entry)}
+          </div>
+        </div>
+      )}
+      {more.length > 0 && <div className="grid gap-x-8 gap-y-10 md:grid-cols-3">{more.map((f) => <Tile key={f.id} festival={f} today={today} />)}</div>}
+      {below.length > 0 && <div className={`grid gap-8 sm:grid-cols-2 lg:grid-cols-3 ${pictured.length ? "border-t border-line pt-8" : ""}`}>{below.map(entry)}</div>}
     </div>
   );
 }

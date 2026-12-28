@@ -6,7 +6,7 @@ import { byUpcoming, getStatus, koreaToday } from "../lib/season";
 import { realPhoto } from "../lib/images";
 import { useTranslation } from "../context/LanguageContext";
 import { PageLink } from "../context/NavContext";
-import Timetable, { useFestivalDates } from "./FestivalRow";
+import FestivalGallery, { useFestivalDates } from "./FestivalRow";
 import { PhotoFigure } from "./Photo";
 import ShareButton from "./ShareButton";
 import { Block, buttonClass, Facts, linkClass } from "./ui";
@@ -725,10 +725,11 @@ export default function FestivalDetailView({ festival }: { festival: Festival })
           <PageLink page="festivals" className={linkClass}>{t("All festivals")}</PageLink>
           <ShareButton title={language === "ko" ? festival.koreanName : t(festival.name)} />
         </div>
-        <div className="full-bleed mt-4 bg-signal py-10 md:py-14">
-          <h1 className="max-w-5xl text-4xl font-black leading-tight md:text-6xl">{language === "ko" ? festival.koreanName : t(festival.name)}</h1>
+        {photo && <PhotoFigure src={photo} alt={t(festival.name)} sizes="(min-width: 1280px) 77rem, 100vw" wide eager className="mt-4" stockNote={t("the picture does not show the actual event.")} />}
+        <div className="mt-8">
+          <h1 className="max-w-5xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">{language === "ko" ? festival.koreanName : t(festival.name)}</h1>
           {language !== "ko" && <p lang="ko" className="mt-2 text-2xl font-bold md:text-3xl">{festival.koreanName}</p>}
-          <p className="mt-8 text-2xl font-black md:text-4xl">{dates}</p>
+          <p className="mt-8 text-2xl font-bold tracking-tight md:text-3xl">{dates}</p>
           <p className="mt-2 max-w-2xl">
             {isAnnounced ? t("Dates checked on 27 December 2026.") : t("Next dates are not announced yet. This is the usual season.")}{" "}
             {isAnnounced && plan.source && <a href={plan.source} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">{t("Organiser's page")}</a>}
@@ -770,23 +771,22 @@ export default function FestivalDetailView({ festival }: { festival: Festival })
 
       <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Block title={t("About the festival")}>
-          {photo && <PhotoFigure src={photo} alt={t(festival.name)} sizes="(min-width: 1024px) 60vw, 100vw" className="mb-6" stockNote={t("the picture does not show the actual event.")} />}
           <p className="whitespace-pre-line text-lg leading-relaxed">{t(guide.detailedStory)}</p>
           <ul className="mt-6 list-disc space-y-1 pl-5">
             {festival.features.map((feature) => <li key={feature}>{t(feature)}</li>)}
           </ul>
         </Block>
         <Block title={t("Plan a day")}>
-          <ol className="border-t-2 border-ink">
+          <ol className="border-t border-line">
             {[guide.itinerary.step1, guide.itinerary.step2, guide.itinerary.step3].map((step) => (
               <li key={step} className="border-b border-line py-4 leading-relaxed">{t(step)}</li>
             ))}
           </ol>
-          <p className="mt-6 border-l-8 border-signal pl-4 leading-relaxed">{t(guide.visitorTip)}</p>
+          <p className="mt-6 bg-mist p-4 leading-relaxed">{t(guide.visitorTip)}</p>
         </Block>
       </div>
 
-      <Block title={t("You may also like")}><Timetable festivals={relatedFestivals} today={today} /></Block>
+      <Block title={t("You may also like")}><FestivalGallery festivals={relatedFestivals} today={today} /></Block>
     </article>
   );
 }

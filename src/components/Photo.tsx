@@ -1,5 +1,5 @@
 import { useTranslation } from "../context/LanguageContext";
-import { creditFor, srcSetFor } from "../lib/images";
+import { creditFor, photo, srcSetFor } from "../lib/images";
 
 interface PhotoProps {
   src?: string;
@@ -35,12 +35,12 @@ export default function Photo({ src, alt, koreanName, className = "w-full h-full
 }
 
 /** A 3:2 photo with the credit its licence asks for, or a stock photo label. */
-export function PhotoFigure({ src, alt, sizes, className, stockNote, eager }: { src: string; alt: string; sizes?: string; className?: string; stockNote?: string; eager?: boolean }) {
+export function PhotoFigure({ src, alt, sizes, className, stockNote, eager, wide }: { src: string; wide?: boolean; alt: string; sizes?: string; className?: string; stockNote?: string; eager?: boolean }) {
   const { t } = useTranslation();
   const credit = creditFor(src);
   return (
     <figure className={className}>
-      <Photo src={src} alt={alt} sizes={sizes} eager={eager} className="aspect-[3/2] w-full object-cover" />
+      <Photo src={src} alt={alt} sizes={sizes} eager={eager} className={`w-full object-cover ${wide ? `aspect-[3/2] md:aspect-[21/9] ${src === photo("dokdo") ? "object-[50%_22%]" : "object-[50%_65%]"}` : "aspect-[3/2]"}`} />
       <figcaption className="mt-1 text-sm text-soft">
         {credit ? (
           <>
@@ -52,5 +52,24 @@ export function PhotoFigure({ src, alt, sizes, className, stockNote, eager }: { 
         )}
       </figcaption>
     </figure>
+  );
+}
+
+/** One credit line for a page of pictures that cannot carry a caption each. */
+export function PhotoCredits({ photos }: { photos: [label: string, src: string][] }) {
+  const { t } = useTranslation();
+  return (
+    <p className="text-sm leading-relaxed text-soft">
+      {t("Photo")} ({t("resized")}):{" "}
+      {photos.map(([label, src], i) => {
+        const credit = creditFor(src);
+        return credit && (
+          <span key={src}>
+            {i > 0 && "; "}{label}, <a className="underline" href={credit.page} target="_blank" rel="noopener noreferrer">{credit.by}</a>{credit.year && `, ${credit.year}`},{" "}
+            <a className="underline" href={credit.deed} target="_blank" rel="noopener noreferrer">{credit.license}</a>
+          </span>
+        );
+      })}
+    </p>
   );
 }

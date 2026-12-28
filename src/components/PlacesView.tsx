@@ -107,28 +107,26 @@ export default function PlacesView() {
       <div className="!mt-8 grid grid-cols-2 gap-2 md:grid-cols-4">
         {translatedDestinations.map((city) => (
           <button key={city.id} type="button" aria-pressed={selectedCityId === city.id} onClick={() => setSelectedCityId(city.id)} className={`${choiceClass(selectedCityId === city.id)} py-3`}>
-            <span className="block text-xl font-black md:text-2xl">{nameOf(city)}</span>
+            <span className="block text-xl font-bold md:text-2xl">{nameOf(city)}</span>
             {language !== "ko" && <span lang="ko" className="block font-normal">{city.koreanName}</span>}
           </button>
         ))}
       </div>
 
       <section className="!mt-10">
-        <h2 className="text-4xl font-black md:text-6xl">{nameOf(currentCity)}</h2>
+        <h2 className="text-4xl font-bold md:text-6xl">{nameOf(currentCity)}</h2>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed">{currentCity.description}</p>
       </section>
 
       <Block title={t("What to see")}>
-        <ul className="border-t-2 border-ink">
-          {currentCity.attractions.map((place) => {
+        <ul className="grid gap-x-8 gap-y-10 md:grid-cols-2">
+          {[...currentCity.attractions].sort((x, y) => Number(!!realPhoto(y.image)) - Number(!!realPhoto(x.image))).map((place) => {
             const photo = realPhoto(place.image);
             return (
-              <li key={place.name} className="grid gap-x-8 gap-y-3 border-b border-line py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+              <li key={place.name}>
+                {photo && <PhotoFigure src={photo} alt={place.name} sizes="(min-width: 768px) 38rem, 100vw" className="mb-3" />}
                 <h3 className="text-xl font-bold md:text-2xl">{place.name}</h3>
-                <div className="max-w-2xl">
-                  <p className="leading-relaxed">{place.desc}</p>
-                  {photo && <PhotoFigure src={photo} alt={place.name} sizes="(min-width: 768px) 42rem, 100vw" className="mt-4" />}
-                </div>
+                <p className="mt-1 max-w-2xl leading-relaxed">{place.desc}</p>
               </li>
             );
           })}
@@ -141,10 +139,10 @@ export default function PlacesView() {
             <button key={style} type="button" aria-pressed={itineraryStyle === style} onClick={() => setItineraryStyle(style)} className={choiceClass(itineraryStyle === style)}>{t(style)}</button>
           ))}
         </div>
-        <ol className="mt-6 border-t-2 border-ink">
+        <ol className="mt-6 border-t border-line">
           {activeItinerary.map((step) => (
             <li key={step.time} className="grid gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[10rem_minmax(0,1fr)]">
-              <span className="text-2xl font-black">{step.time}</span>
+              <span className="text-2xl font-bold">{step.time}</span>
               <div className="max-w-2xl"><h3 className="text-xl font-bold">{step.activity}</h3><p className="mt-1 leading-relaxed">{step.desc}</p></div>
             </li>
           ))}

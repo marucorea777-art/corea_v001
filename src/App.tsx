@@ -113,11 +113,11 @@ function Layout({ route, navigate }: { route: Route; navigate: (route: Route) =>
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar activePage={page} />
-      <main id="main" className="mx-auto w-full max-w-[76rem] flex-grow px-4 py-8 sm:px-6 md:py-12">{view()}</main>
+      <main id="main" className="mx-auto w-full max-w-[80rem] flex-grow px-4 py-8 sm:px-6 md:py-12">{view()}</main>
       <footer className="mt-20 bg-ink py-12 text-white">
-        <div className="mx-auto grid max-w-[76rem] grid-cols-[minmax(0,1fr)] gap-10 px-4 sm:px-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="mx-auto grid max-w-[80rem] grid-cols-[minmax(0,1fr)] gap-10 px-4 sm:px-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div>
-            <p className="text-3xl font-black">Corea Labs</p>
+            <p className="text-2xl font-bold">Corea Labs</p>
             <p className="mt-3 max-w-xl leading-relaxed">{t("Corea Labs is an independent travel guide, not a government website. Check dates with the organiser before you book.")}</p>
           </div>
           <nav aria-label={t("Site information")} className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-8">

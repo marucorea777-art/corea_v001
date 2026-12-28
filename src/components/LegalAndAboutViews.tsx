@@ -14,7 +14,7 @@ export default function LegalAndAboutViews({ activePage, setActiveTab }: LegalAn
     <div className="max-w-3xl">
       <nav aria-label={t("Site information")} className="mb-10 flex flex-wrap gap-x-6">
         {TABS.map(([page, label]) => (
-          <PageLink key={page} page={page} aria-current={activePage === page ? "page" : undefined} className={`flex min-h-11 items-center border-b-4 font-bold ${activePage === page ? "border-ink" : "border-transparent hover:border-signal"}`}>{t(label)}</PageLink>
+          <PageLink key={page} page={page} aria-current={activePage === page ? "page" : undefined} className={`flex min-h-11 items-center border-b-2 font-semibold ${activePage === page ? "border-sea text-sea" : "border-transparent hover:border-line"}`}>{t(label)}</PageLink>
         ))}
       </nav>
       {activePage === "privacy" && <PrivacyPolicyContent setActiveTab={setActiveTab} />}
@@ -29,7 +29,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
     <article className="space-y-10 leading-relaxed">
       {/* Header Banner */}
       <div >
-        <h1 className="text-4xl font-black leading-tight md:text-6xl">
+        <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl">
           <Translate>개인정보처리방침 (Privacy Policy)</Translate>
         </h1>
         <p className="mt-3 leading-relaxed">
@@ -46,7 +46,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
       <div className="space-y-8 leading-relaxed">
         {/* Section 1 */}
         <section className="space-y-3">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <span><Translate>제1조 (개인정보의 처리 목적 및 수집 항목)</Translate></span>
           </h2>
           <p>
@@ -72,7 +72,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
 
         {/* Section 2: Google AdSense & Cookies (Crucial for AdSense Review) */}
         <section className="space-y-3">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <span><Translate>제2조 (Google AdSense 및 제3자 광고 쿠키에 관한 고지)</Translate></span>
           </h2>
           <p>
@@ -124,7 +124,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
 
         {/* Section 3 */}
         <section className="space-y-3">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <Translate>제3조 (쿠키 및 로컬 스토리지의 운용과 거부 방법)</Translate>
           </h2>
           <p>
@@ -136,7 +136,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
 
         {/* Section 4 */}
         <section className="space-y-3">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <Translate>제4조 (개인정보의 보유 및 제3자 제공)</Translate>
           </h2>
           <p>
@@ -148,7 +148,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
 
         {/* Section 5 */}
         <section className="space-y-3">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <Translate>제5조 (글로벌 이용자의 권리 보장 — GDPR 및 CCPA)</Translate>
           </h2>
           <p>
@@ -160,7 +160,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
 
         {/* Section 6 */}
         <section className="space-y-2">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <span><Translate>제6조 (개인정보 보호책임자 및 문의처)</Translate></span>
           </h2>
           <p >
@@ -182,13 +182,13 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
           <div >
             <button
               onClick={() => setActiveTab("terms")}
-              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline underline-offset-4 hover:bg-mist"
             >
               <Translate>Terms</Translate>
             </button>
             <button
               onClick={() => setActiveTab("about")}
-              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline underline-offset-4 hover:bg-mist"
             >
               <Translate>About</Translate>
             </button>
@@ -204,7 +204,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
     <article className="space-y-10 leading-relaxed">
       {/* Header Banner */}
       <div >
-        <h1 className="text-4xl font-black leading-tight md:text-6xl">
+        <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl">
           <Translate>이용약관 (Terms of Service)</Translate>
         </h1>
         <p className="mt-3 leading-relaxed">
@@ -217,7 +217,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
       {/* Terms Body */}
       <div className="space-y-8 leading-relaxed">
         <section className="space-y-3">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <Translate>제1조 (목적 및 약관의 효력)</Translate>
           </h2>
           <p>
@@ -226,7 +226,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <Translate>제2조 (제공 서비스의 내용)</Translate>
           </h2>
           <p>
@@ -244,7 +244,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <Translate>제3조 (지식재산권 및 콘텐츠 이용 범위)</Translate>
           </h2>
           <p>
@@ -255,7 +255,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
         </section>
 
         <section className="space-y-2.5">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <Translate>제4조 (여행·축제·출입국 정보의 면책조항)</Translate>
           </h2>
           <p>
@@ -266,7 +266,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <Translate>제5조 (광고 게재 및 외부 사이트 연결)</Translate>
           </h2>
           <p>
@@ -277,7 +277,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <Translate>Using the site fairly</Translate>
           </h2>
           <p>
@@ -286,7 +286,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-bold">
             <Translate>제7조 (준거법 및 개정)</Translate>
           </h2>
           <p>
@@ -303,13 +303,13 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
           <div >
             <button
               onClick={() => setActiveTab("privacy")}
-              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline underline-offset-4 hover:bg-mist"
             >
               <Translate>Privacy</Translate>
             </button>
             <button
               onClick={() => setActiveTab("about")}
-              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline underline-offset-4 hover:bg-mist"
             >
               <Translate>About</Translate>
             </button>
@@ -326,7 +326,7 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
       {/* Hero Card */}
       <div >
         <div className="space-y-5">
-          <h1 className="text-4xl font-black leading-tight md:text-6xl">
+          <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl">
             <Translate>대한민국 연구소(Corea Labs) 소개</Translate>
           </h1>
           <p className="leading-relaxed">
@@ -337,13 +337,13 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
           <div className="pt-2 flex-wrap">
             <button
               onClick={() => setActiveTab("heritage")}
-              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline underline-offset-4 hover:bg-mist"
             >
               <Translate>궁궐과 문화유산 보기</Translate>
             </button>
             <button
               onClick={() => setActiveTab("festivals")}
-              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline underline-offset-4 hover:bg-mist"
             >
               <Translate>축제 보기</Translate>
             </button>
@@ -389,7 +389,7 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
 
       {/* Editorial Standards & Contact Info */}
       <div className="space-y-4">
-        <h2 className="text-2xl font-black">
+        <h2 className="text-2xl font-bold">
           <Translate>콘텐츠 편집 원칙 및 문의 안내 (Editorial Policy &amp; Contact)</Translate>
         </h2>
         <p className="leading-relaxed">

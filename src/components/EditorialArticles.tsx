@@ -46,8 +46,8 @@ export default function EditorialArticles({ category }: { category: string }) {
   const article = ARTICLES.find((a) => a.category === category);
   if (!article) return null;
   return (
-    <article className="grid gap-x-16 gap-y-6 border-t-4 border-ink pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-      <h2 className="text-2xl font-black md:text-4xl">{t(article.title)}</h2>
+    <article className="grid gap-x-16 gap-y-6 border-t border-line pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <h2 className="text-2xl font-bold tracking-tight md:text-3xl">{t(article.title)}</h2>
       <div className="max-w-2xl space-y-4 text-lg leading-relaxed">{article.paragraphs.map((p) => <p key={p}>{t(p)}</p>)}</div>
     </article>
   );

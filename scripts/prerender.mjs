@@ -25,7 +25,7 @@ for (const lang of LANG_CODES) {
     }
 
     const noindex = route.page === "privacy" || route.page === "terms";
-    const card = route.festivalId && existsSync(`dist/og/${route.festivalId}.jpg`) ? `${SITE}/og/${route.festivalId}.jpg` : `${SITE}/og-image.jpg`;
+    const card = existsSync(`dist/og/${route.festivalId ?? route.page}.jpg`) ? `${SITE}/og/${route.festivalId ?? route.page}.jpg` : `${SITE}/og-image.jpg`;
     const head = [
       `<title>${esc(page.seo.title)}</title>`,
       `<meta name="description" content="${esc(page.seo.description)}" />`,

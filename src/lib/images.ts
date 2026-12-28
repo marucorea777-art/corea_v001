@@ -9,18 +9,21 @@ export function img(name: string): string {
 
 const photoFiles = import.meta.glob<string>("../assets/photos/*.webp", { eager: true, query: "?url", import: "default" });
 
-const pairs = (all: Record<string, string>) => new Map(
+const pairs = (all: Record<string, string>, size = 640) => new Map(
   Object.entries(all)
-    .filter(([path]) => !path.endsWith("-640.webp"))
-    .map(([path, url]) => [url, all[path.replace(".webp", "-640.webp")]])
+    .filter(([path]) => !/-(640|1920)\.webp$/.test(path))
+    .map(([path, url]) => [url, all[path.replace(".webp", `-${size}.webp`)]])
 );
 const smallByLarge = pairs(files);
 const smallPhotos = pairs(photoFiles);
+const widePhotos = pairs(photoFiles, 1920);
 
 /** srcset for our own pictures; undefined for external ones. */
 export const srcSetFor = (url: string) => {
   const small = smallByLarge.get(url) ?? smallPhotos.get(url);
-  return small ? `${small} 640w, ${url} 1200w` : undefined;
+  if (!small) return undefined;
+  const wide = widePhotos.get(url);
+  return `${small} 640w, ${url} 1200w${wide ? `, ${wide} 1920w` : ""}`;
 };
 
 export interface Credit { by: string; license: string; deed: string; page: string; year?: number }
@@ -49,7 +52,8 @@ const CREDITS = {
 } satisfies Record<string, Credit>;
 
 /** URL of a credited photo, e.g. photo("dokdo"). */
-export function photo(id: keyof typeof CREDITS): string {
+export type PhotoId = keyof typeof CREDITS;
+export function photo(id: PhotoId): string {
   const url = photoFiles[`../assets/photos/${id}.webp`];
   if (!url) throw new Error(`Missing photo: ${id}`);
   return url;
