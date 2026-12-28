@@ -327,11 +327,11 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
       <div >
         <div className="space-y-5">
           <h1 className="text-4xl font-black leading-tight md:text-6xl">
-            <Translate>대한민국 연구소 | Corea Labs 소개</Translate>
+            <Translate>대한민국 연구소(Corea Labs) 소개</Translate>
           </h1>
           <p className="leading-relaxed">
             <Translate>
-              대한민국 연구소(Corea Labs, https://corea-labs.com)는 반만년 역사를 간직한 대한민국의 찬란한 문화유산과 역동적인 사계절 축제, 그리고 외국인 여행자를 위한 실전 가이드를 전 세계 11개 언어로 연결하는 글로벌 디지털 아카이브 스튜디오입니다.
+              한국을 여행하는 외국인을 위한 무료 안내 사이트입니다. 축제 날짜와 가는 법, 입국 준비, 궁궐과 음식 이야기를 11개 언어로 정리합니다.
             </Translate>
           </p>
           <div className="pt-2 flex-wrap">
@@ -339,13 +339,13 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
               onClick={() => setActiveTab("heritage")}
               className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
             >
-              <Translate>문화유산 아카이브 탐험하기</Translate>
+              <Translate>궁궐과 문화유산 보기</Translate>
             </button>
             <button
               onClick={() => setActiveTab("festivals")}
               className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
             >
-              <Translate>전국 4계절 축제 보기</Translate>
+              <Translate>축제 보기</Translate>
             </button>
           </div>
         </div>
@@ -359,7 +359,7 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
           </h3>
           <p className="leading-relaxed">
             <Translate>
-              한국어, 영어, 일본어, 중국어, 태국어, 프랑스어, 스페인어, 포르투갈어, 조지아어, 러시아어, 우크라이나어 등 11개 언어를 지원하여 언어 장벽 없는 한국 여행 준비를 돕습니다.
+              한국어, 영어, 일본어, 중국어, 태국어, 프랑스어, 스페인어, 포르투갈어, 조지아어, 러시아어, 우크라이나어로 볼 수 있습니다. 번역에 틀린 곳이 있으면 알려 주세요.
             </Translate>
           </p>
         </div>
@@ -377,11 +377,11 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
 
         <div className="space-y-2">
           <h3 className="text-xl font-bold">
-            <Translate>문화유산부터 입국 실무까지 원스톱</Translate>
+            <Translate>무엇을 다루나요</Translate>
           </h3>
           <p className="leading-relaxed">
             <Translate>
-              한국의 역사와 미학을 이해하는 인문학적 깊이부터, 당장 공항에서 필요한 K-ETA·환전·교통카드·eSIM 안내까지 한곳에서 해결할 수 있도록 설계되었습니다.
+              궁궐과 유물 이야기부터 K-ETA, 환전, 교통카드, eSIM처럼 공항에서 바로 필요한 내용까지 다룹니다.
             </Translate>
           </p>
         </div>

@@ -47,7 +47,7 @@ export default function HeritageView() {
         </ul>
       </Block>
 
-      <Block title={t("Treasures of the Kingdom")}>
+      <Block title={t("Heritage to know")}>
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={choiceClass(category === c)}>{t(c)}</button>

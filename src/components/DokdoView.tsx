@@ -1,7 +1,7 @@
 import { useTranslation } from "../context/LanguageContext";
 import { Block, Facts, linkClass } from "./ui";
 
-export const DOKDO_STORY = "First integrated into Korean territory in 512 AD by Silla Dynasty General Isabu, Dokdo has stood as an integral part of the Korean nation for over 1,500 years. This majestic volcanic island in the East Sea (Natural Monument No. 336) is renowned for its incredible marine biodiversity, towering basalt structures, and its timeless significance as a symbol of Korean sovereignty and natural majesty.";
+export const DOKDO_STORY = "Dokdo is a group of volcanic islands in the East Sea and the easternmost land of Korea. It became part of Korea in 512 AD, when General Isabu of the Silla kingdom brought Usan-guk under its rule, and it has been Korean land for more than 1,500 years. The islands are protected as Natural Monument No. 336.";
 
 const STEPS = [
   ["Take a ferry to Ulleungdo", "Ferries leave from Pohang and other ports on the east coast. In winter, bad weather and repairs often stop them, so check before you go to the port."],

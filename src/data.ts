@@ -7,55 +7,55 @@ export const PALACES: Palace[] = [
     name: "Gyeongbokgung",
     koreanName: "경복궁",
     founded: "1395",
-    description: "The primary and grandest royal palace of the Joseon Dynasty. Located in northern Seoul, its majestic throne hall, Geunjeongjeon, and the floating pavilion, Gyeonghoeru, standing over a serene lotus pond, epitomize traditional Korean royal architecture.",
-    keyHighlight: "The Royal Guard Changing Ceremony & Gyeonghoeru Pavilion",
+    description: "The main palace of the Joseon dynasty, built in 1395 in the north of old Seoul. See the throne hall, Geunjeongjeon, and Gyeonghoeru, a pavilion that stands in a pond.",
+    keyHighlight: "Guard-changing ceremony and Gyeonghoeru pavilion",
     image: img("gyeongbokgung"),
     location: "Sajik-ro, Jongno-gu, Seoul",
-    detailedTips: "Rent a Hanbok (traditional Korean dress) nearby to gain free admission! Visit in the morning to catch the guard ceremony at 10:00 AM or 2:00 PM."
+    detailedTips: "Entry is free if you wear hanbok, and there are rental shops nearby. The guard-changing ceremony is at 10:00 and 14:00, every day except Tuesday."
   },
   {
     id: "changdeokgung",
     name: "Changdeokgung",
     koreanName: "창덕궁",
     founded: "1405",
-    description: "Renowned as a UNESCO World Heritage site, this palace was favored by many Joseon kings because it blends seamlessly with the surrounding natural topography instead of imposing upon it.",
-    keyHighlight: "The Secret Garden (Huwon) - A masterpiece of nature harmony",
+    description: "A UNESCO World Heritage site. Many Joseon kings chose to live here. The buildings follow the slope of the hill instead of a straight line.",
+    keyHighlight: "The Secret Garden (Huwon)",
     image: img("changdeokgung"),
     location: "Yulgok-ro, Jongno-gu, Seoul",
-    detailedTips: "The Secret Garden requires a separate, guided-only ticket which sells out quickly. Reserve online weeks in advance to secure your spot."
+    detailedTips: "The Secret Garden needs a separate ticket. Tickets sell out, so book online before you go."
   },
   {
     id: "deoksugung",
     name: "Deoksugung",
     koreanName: "덕수궁",
     founded: "1593",
-    description: "Unique among Seoul's palaces, Deoksugung is famous for its eclectic architectural elements, incorporating neoclassical Western-style stone buildings alongside traditional Korean wooden structures.",
-    keyHighlight: "Seokjojeon (Western Stone Hall) & beautiful stonewall walkways",
+    description: "The palace where wooden halls stand next to Western-style stone buildings. It is a short walk from City Hall station.",
+    keyHighlight: "Seokjojeon, the stone hall, and the path along the palace wall",
     image: img("deoksugung"),
     location: "Sejong-daero, Jung-gu, Seoul",
-    detailedTips: "Stroll down the Deoksugung Stonewall Path (Doldam-gil) during autumn when the ginkgo leaves turn brilliant golden yellow. It's open until 9:00 PM for stunning night views."
+    detailedTips: "Walk the path along the stone wall in autumn, when the ginkgo trees turn yellow. The palace stays open until 21:00."
   },
   {
     id: "changgyeonggung",
     name: "Changgyeonggung",
     koreanName: "창경궁",
     founded: "1483",
-    description: "Originally built by King Seongjong of the Joseon Dynasty as a residence for queens and dowagers, Changgyeonggung features elegant, authentic Korean wooden halls like Myeongjeongjeon (the oldest remaining main hall among Seoul's palaces) and is celebrated for its harmonious blending of stone, water, and ancient pine trees.",
-    keyHighlight: "Myeongjeongjeon Hall & the serene Chundangji Pond",
+    description: "King Seongjong built it as a home for the older queens of the family. Its main hall, Myeongjeongjeon, is the oldest one left in Seoul's palaces.",
+    keyHighlight: "Myeongjeongjeon hall and Chundangji pond",
     image: img("changgyeonggung_palace_traditional"),
     location: "Changgyeonggung-ro, Jongno-gu, Seoul",
-    detailedTips: "Excellent for escaping crowds and enjoying quiet contemplation. The traditional wooden eaves look majestic against seasonal trees, and the evening lit-up paths around Chundangji Pond offer an unforgettable experience of peace."
+    detailedTips: "It is quieter than the other palaces. In the evening the path around Chundangji pond is lit."
   },
   {
     id: "gyeonghuigung",
     name: "Gyeonghuigung",
     koreanName: "경희궁",
     founded: "1623",
-    description: "Known as the Western Palace of the secondary royal residences, it served as a shelter during emergencies. It is nestled quietly beside the Seoul Museum of History and offers a peaceful sanctuary of raw traditional lines.",
-    keyHighlight: "Sungjeongjeon (Throne Chamber) nestled in lush greenery",
+    description: "The western palace, used by kings when they had to leave the main one. It stands next to the Seoul Museum of History.",
+    keyHighlight: "Sungjeongjeon, the throne hall",
     image: img("gyeonghuigung"),
     location: "Saemunan-ro, Jongno-gu, Seoul",
-    detailedTips: "Admission is completely free. Its quiet, uncrowded courtyard makes it perfect for photography of classic wooden eaves and stone steps."
+    detailedTips: "Entry is free, and there are few visitors. It is a good place to photograph wooden roofs and stone steps."
   }
 ];
 
@@ -64,7 +64,7 @@ export const HERITAGE_ITEMS: HeritageItem[] = [
     id: "moon-jar",
     name: "The Joseon Moon Jar",
     category: "Artifact",
-    description: "A monumental, spherical white porcelain jar crafted during the mid-to-late Joseon Dynasty. Rather than showing flawless geometry, the Moon Jar is formed by joining two separate wheel-thrown halves, resulting in a gentle, organic, and beautifully asymmetrical shape resembling a full moon.",
+    description: "A large, round white porcelain jar. Potters made the top and bottom halves separately and joined them, so each jar is slightly uneven. The shape looks like a full moon.",
     image: img("joseon_moon_jar"),
     period: "Joseon Dynasty (17th - 18th Century)",
     keyHighlight: "Beauty of Imperfection & Minimalist Aesthetics"
@@ -73,7 +73,7 @@ export const HERITAGE_ITEMS: HeritageItem[] = [
     id: "golden-crowns",
     name: "Silla Golden Crown",
     category: "Artifact",
-    description: "Discovered in the massive tumuli tombs of Gyeongju, these breathtaking crowns are made of pure sheet gold, adorned with complex jade comma-shaped beads (gogok) and tiny golden spangles. They symbolize the sacred cosmic tree connecting heaven and earth.",
+    description: "Gold crowns found in the royal tombs of Gyeongju. They are cut from sheet gold and hung with comma-shaped jade beads. The upright parts look like tree branches.",
     image: img("silla_gold_crown"),
     period: "Silla Kingdom (5th - 6th Century)",
     keyHighlight: "Masterful Goldsmithing & Sacred Shamanic Tree Symbolism"
@@ -82,7 +82,7 @@ export const HERITAGE_ITEMS: HeritageItem[] = [
     id: "bulguksa",
     name: "Bulguksa Temple",
     category: "Architecture",
-    description: "A crowning architectural masterpiece of the Golden Age of Buddhist art in the Silla Kingdom. It features stone terraces, staircases of exquisite stone masonry, and twin pagodas, Seokgatap and Dabotap, which stand as towering emblems of classical symmetry and Buddhist cosmological ideals.",
+    description: "A temple in Gyeongju from the Silla period. Look for the stone stairs at the front and the two pagodas in the yard, the plain Seokgatap and the detailed Dabotap.",
     image: img("bulguksa_temple"),
     period: "Unified Silla (Founded 751 AD)",
     keyHighlight: "The stone bridges of Cheongungyo and Baekungyo, and Dabotap Pagoda"
@@ -91,7 +91,7 @@ export const HERITAGE_ITEMS: HeritageItem[] = [
     id: "hangeul-script",
     name: "Hunminjeongeum",
     category: "Living Heritage",
-    description: "The original document describing 'Hangeul'—the native phonetic script of Korea, commissioned by King Sejong the Great in 1443. Designed to be easily learned by the common people, its elegant alphabetic letters mimic the vocal organs during speech, representing one of the most scientific scripts in human history.",
+    description: "The book that explains Hangeul, the Korean alphabet. King Sejong had the letters made in 1443 so that ordinary people could learn to read. The basic consonants show the shape of the mouth and tongue.",
     image: img("hunminjeongeum"),
     period: "Joseon Dynasty (1443 AD)",
     keyHighlight: "The scientific vowel-consonant phonetic structures & democratic literacy"
@@ -100,7 +100,7 @@ export const HERITAGE_ITEMS: HeritageItem[] = [
     id: "dokdo-island",
     name: "Dokdo Island",
     category: "Natural Heritage",
-    description: "A breathtaking volcanic island cluster situated in the East Sea of South Korea, designated as Natural Monument No. 336. Formed millions of years ago by deep-ocean volcanic eruptions, it features dramatic vertical basalt cliffs and pristine, rich marine ecosystems. Recorded historically as Korean territory since the Silla Dynasty (512 AD) when General Isabu integrated the island kingdom of Usan-guk, Dokdo remains a beloved, eternal symbol of Korea's beautiful geography and sovereign pride.",
+    description: "Volcanic islands in the East Sea and Natural Monument No. 336. They have been part of Korean history since 512 AD, when General Isabu of Silla brought Usan-guk under its rule.",
     image: img("dokdo_island"),
     period: "Silla Kingdom (512 AD) – Present",
     keyHighlight: "Volcanic Basalt Cliffs & Sovereign National Natural Monument"
@@ -112,32 +112,32 @@ export const TIMELINE: TimelineItem[] = [
     id: "three-kingdoms",
     title: "Three Kingdoms Period",
     period: "57 BC - 668 AD",
-    summary: "The heroic era of Goguryeo, Baekje, and Silla ruling the peninsula.",
-    details: "This era was defined by powerful military expansion, the introduction of Buddhism, and vibrant artistic exchanges. Goguryeo guarded the north with monumental tombs, Baekje excelled in refined Buddhist crafts, and Silla pioneered gold art.",
+    summary: "Goguryeo, Baekje and Silla fought for control of the peninsula.",
+    details: "Buddhism arrived in this period. Goguryeo in the north left large painted tombs, Baekje made fine Buddhist art, and Silla worked in gold.",
     image: img("baekje_burner")
   },
   {
     id: "unified-silla",
     title: "Unified Silla & Balhae",
     period: "668 - 935 AD",
-    summary: "A golden age of classical Buddhist art, architecture, and philosophical synthesis.",
-    details: "Centering around the capital city of Seorabeol (modern Gyeongju), this era witnessed the construction of Bulguksa Temple and Seokguram Grotto, alongside massive trade links connecting Korea to the Silk Road.",
+    summary: "Silla ruled most of the peninsula, and Balhae ruled the north.",
+    details: "The capital was Seorabeol, now Gyeongju. Bulguksa temple and Seokguram grotto were built in this period, and Silla traded along the Silk Road.",
     image: img("gyeongju_historic")
   },
   {
     id: "goryeo-dynasty",
     title: "Goryeo Dynasty",
     period: "918 - 1392 AD",
-    summary: "The era that gave 'Korea' its global name. Renowned for celadon and metal print.",
-    details: "Goryeo consolidated peninsular power, developed the famous jade-green Goryeo Celadon (Goryeo Cheongja), and created the Tripitaka Koreana—over 81,000 wooden blocks of Buddhist scriptures—and the world's first metal movable type (Jikji).",
+    summary: "The name Korea comes from Goryeo.",
+    details: "Goryeo is known for green celadon. It also left the Tripitaka Koreana, more than 81,000 wooden printing blocks, and Jikji, a book printed with movable metal type.",
     image: img("goryeo_celadon")
   },
   {
     id: "joseon-dynasty",
     title: "Joseon Dynasty",
     period: "1392 - 1910 AD",
-    summary: "A Neo-Confucian empire that shaped modern Korean language, morals, and customs.",
-    details: "Founded by King Taejo, Joseon established Hanyang (Seoul) as capital, commissioned Hangeul under King Sejong, built the Five Grand Palaces, and fostered an elite class of scholar-bureaucrats (Yangban) emphasizing calligraphy, poetry, and ceramics.",
+    summary: "The dynasty that made Seoul the capital.",
+    details: "King Taejo founded Joseon and moved the capital to Hanyang, today's Seoul. Hangeul was made under King Sejong, and all five palaces in Seoul date from the Joseon period.",
     image: img("joseon_desk")
   }
 ];
@@ -145,31 +145,31 @@ export const TIMELINE: TimelineItem[] = [
 export const CULTURE_CATEGORIES: CultureCategory[] = [
   {
     id: "gastronomy",
-    title: "Gastronomy (Hansik)",
+    title: "Food",
     subtitle: "Harmony, Fermentation, and Seasonal Abundance",
     coverImage: img("hansik_feast"),
-    intro: "Korean cuisine, or Hansik, is founded on the philosophy of balance—combining five colors (obangsaek) representing nature's elements, and utilizing patient fermentation techniques to extract deep, gut-healthy umami flavors."
+    intro: "A Korean meal is usually rice, soup and several side dishes shared by the table. Many dishes use fermented sauces and vegetables."
   },
   {
     id: "arts",
-    title: "Traditional Arts & Crafts",
+    title: "Traditional crafts",
     subtitle: "Elegance of Line, Flow, and Living Materials",
     coverImage: img("hanbok_court"),
-    intro: "From the soft folds of Hanbok silk to the delicate earthiness of Onggi earthenware, Korean traditional art celebrates the inherent grace of natural materials left unspoiled."
+    intro: "Clothes and pottery you will see in palaces, museums and shops."
   },
   {
     id: "global",
-    title: "Global K-Wave",
+    title: "Film, music and TV",
     subtitle: "Vibrant Beats, Narrative Cinema, and Global Connection",
     coverImage: img("kpop_concert"),
-    intro: "The rise of Hallyu (Korean Wave) has transformed South Korea into a primary exporter of global pop culture, blending hyper-synchronized performances, cinema, and digital narratives."
+    intro: "Music, films and series, and where to see them being made."
   },
   {
     id: "innovation",
-    title: "Modern Innovation",
+    title: "Modern Korea",
     subtitle: "High-Tech Smart Cities and Robotic Futures",
     coverImage: img("songdo_smart"),
-    intro: "Korea seamlessly pairs ancient heritage with hyper-modernity, leading global networks in semiconductor design, AI-driven public services, and cutting-edge ecological architecture."
+    intro: "New parts of the city, and robots you may see in shops and restaurants."
   }
 ];
 
@@ -180,10 +180,10 @@ export const CULTURE_ITEMS: CultureItem[] = [
     title: "Kimchi & Jang",
     koreanName: "김치와 장",
     summary: "The heart and soul of Korean seasoning through lacto-fermentation.",
-    details: "Kimchi (fermented seasoned cabbage) and traditional condiments like Doenjang (soybean paste) and Gochujang (chili paste) are cured in traditional clay pots (Onggi) to allow microscopic breathing. They provide a nutrient-dense foundation for almost every Korean meal.",
+    details: "Kimchi is vegetables, most often cabbage, fermented with salt and chilli. Jang are fermented sauces such as doenjang (soybean) and gochujang (chilli). Both were kept in clay jars called onggi.",
     image: img("korean_kimchi"),
-    highlights: ["Onggi pottery-cured", "Probiotic fermentation", "The backbone of Korean dining table"],
-    tips: "For the most authentic flavors, try aged kimchi (Mukeunji) cooked slowly into pork belly stews."
+    highlights: ["Kept in clay jars", "Fermented", "Served with almost every meal"],
+    tips: "Try mukeunji, kimchi aged for a long time, in a pork stew."
   },
   {
     id: "bibimbap",
@@ -191,10 +191,10 @@ export const CULTURE_ITEMS: CultureItem[] = [
     title: "Bibimbap",
     koreanName: "비빔밥",
     summary: "A colorful, visual bowl symbolizing cosmic harmony on a plate.",
-    details: "Bibimbap literally translates to 'mixed rice.' A hot stone bowl (Dolsot) is loaded with rice, sesame oil, and colorful sauteed vegetables arranged to symbolize the five primary elements (Obangsaek), topped with a fresh egg yolk and spicy Gochujang sauce.",
+    details: "The name means mixed rice. Rice comes with vegetables, egg and chilli paste, and you mix it all before you eat. Dolsot bibimbap is served in a hot stone bowl.",
     image: img("dolsot_bibimbap"),
-    highlights: ["Stone bowl serving", " Obangsaek (Five elements)", "Custom-mixed heat"],
-    tips: "Let the rice sit untouched in the hot stone bowl for a few minutes at the start to develop a crispy, delicious layer at the bottom called Nurungji."
+    highlights: ["Often in a hot stone bowl", "Vegetables in five colours", "You choose how spicy it is"],
+    tips: "In a stone bowl, leave the rice alone for a few minutes. The bottom turns crisp."
   },
   {
     id: "bulgogi",
@@ -202,10 +202,10 @@ export const CULTURE_ITEMS: CultureItem[] = [
     title: "Bulgogi",
     koreanName: "불고기",
     summary: "Sizzling, tender, sweet-and-savory marinated grilled beef.",
-    details: "Bulgogi, meaning 'fire meat,' is one of Korea's most popular beef dishes. Thin slices of ribeye or sirloin are marinated in a blend of soy sauce, pear juice, sesame oil, garlic, and scallions to tenderize and sweeten, then grilled over open flames or caramelized on hot plates.",
+    details: "Thin slices of beef in soy sauce, pear, sesame oil and garlic, cooked on a grill or a hot plate. It is sweet and not spicy.",
     image: img("bulgogi_dish"),
-    highlights: ["Fire-grilled marinade", "Pear-juice tenderized", "Sweet & savory profile"],
-    tips: "Wrap a hot piece of bulgogi inside a fresh lettuce leaf (sangchu) with a dab of ssamjang paste for a perfect traditional Korean wrap (ssam)."
+    highlights: ["Grilled at the table or in the kitchen", "Pear makes the meat soft", "Not spicy"],
+    tips: "Put a piece on a lettuce leaf, add a little ssamjang sauce and eat it in one bite."
   },
   {
     id: "ganjang-gejang",
@@ -213,10 +213,10 @@ export const CULTURE_ITEMS: CultureItem[] = [
     title: "Ganjang Gejang",
     koreanName: "간장게장",
     summary: "Exquisite raw crabs marinated in cured herb-soy sauce, known as a 'rice thief.'",
-    details: "Ganjang Gejang is a legendary gourmet delicacy. Fresh raw crabs are fermented in a chilled boiled soy sauce infused with ginger, garlic, herbs, and chilies. The deep, rich umami roe and delicate sweet meat make it so delicious that Koreans call it 'Bapdojeok' (rice thief) because the bowl of rice vanishes instantly.",
+    details: "Raw crab kept in soy sauce with ginger and garlic. Koreans call it a rice thief because you finish the rice so fast.",
     image: img("ganjang_gejang_dish"),
-    highlights: ["Umami-rich crab roe", "Patient soy-herb fermentation", "The ultimate 'Rice Thief'"],
-    tips: "Mix your warm white rice directly into the empty main crab shell (Ge-ttakji) with a tiny drop of sesame oil to capture every bit of rich, savory roe."
+    highlights: ["The crab is raw", "Salty, so eat it with rice", "Served cold"],
+    tips: "When the meat is gone, mix warm rice and a drop of sesame oil into what is left in the shell."
   },
   {
     id: "tteokbokki",
@@ -224,10 +224,10 @@ export const CULTURE_ITEMS: CultureItem[] = [
     title: "Tteokbokki",
     koreanName: "떡볶이",
     summary: "Chewy cylinder rice cakes bathed in glossy, sweet and spicy chili sauce.",
-    details: "Tteokbokki is Korea's ultimate street food masterpiece. Soft, cylindrical rice cakes (garae-tteok) and flat fish cakes are simmered in a dense, fiery-red broth made of Gochujang, Gochugaru, and sweet syrup, creating a wonderful chewy texture and highly addictive flavor profile.",
+    details: "Chewy rice cakes and fish cakes in a red chilli sauce, both sweet and spicy. You can buy it at markets and street stalls.",
     image: img("tteokbokki_dish"),
-    highlights: ["Chewy rice cake texture", "Addictive sweet-spicy kick", "Beloved street market food"],
-    tips: "Dunk crisp fried seaweed rolls (gimmari) or flat dumplings directly into the thick, glowing red tteokbokki sauce for an authentic market combo."
+    highlights: ["Chewy rice cakes", "Sweet and spicy", "Sold at street stalls"],
+    tips: "Order fried seaweed rolls (gimmari) or dumplings and dip them in the sauce."
   },
   {
     id: "hanbok",
@@ -235,10 +235,10 @@ export const CULTURE_ITEMS: CultureItem[] = [
     title: "The Hanbok",
     koreanName: "한복",
     summary: "Traditional clothing characterized by vibrant colors and simple, flowing lines.",
-    details: "Hanbok features a elegant structure—a short jacket (Jeogori) and a full, wrap-around high-waisted skirt (Chima) for women. The silhouette is designed to create volume and majestic, sweeping wind movements, rather than cling tightly to the body.",
+    details: "Traditional clothes: a short jacket (jeogori) with a full, high-waisted skirt (chima) or wide trousers. People wear them for weddings and holidays.",
     image: img("hanbok_court"),
-    highlights: ["Symmetry of curved lines", "Obangsaek natural dyes", "Elegant high waistlines"],
-    tips: "Modern Hanbok variations (Saenghwal Hanbok) blend these traditional lines with modern fabrics for casual, daily street wear."
+    highlights: ["Curved sleeves and collar", "Strong, plain colours", "High waist"],
+    tips: "Shops also sell everyday hanbok, a simpler version for normal wear."
   },
   {
     id: "pottery",
@@ -246,10 +246,10 @@ export const CULTURE_ITEMS: CultureItem[] = [
     title: "Buncheong & Celadon",
     koreanName: "분청과 청자",
     summary: "Exquisite clay artistry representing royal luxury and rustic warmth.",
-    details: "While Goryeo Celadon achieved legendary status for its mysterious blue-green glaze resembling mountain streams, Joseon Buncheong ware focused on bold, spontaneous white slip brushstrokes and iron-etched fish motifs, popular among contemporary modern art collectors.",
+    details: "Celadon from the Goryeo period has a blue-green glaze. Buncheong from early Joseon is covered in white clay, then carved or painted with loose patterns, often fish.",
     image: img("goryeo_celadon"),
-    highlights: ["Goryeo jade-green glaze", "Joseon slip brush strokes", "Asymmetric handcrafting"],
-    tips: "Visit the pottery village of Icheon just outside Seoul to watch master potters fire these ancient kilns."
+    highlights: ["Celadon: blue-green glaze", "Buncheong: white clay and brush strokes", "Made by hand"],
+    tips: "Icheon, near Seoul, has a pottery village with workshops and shops."
   },
   {
     id: "kpop-phenomenon",
@@ -257,10 +257,10 @@ export const CULTURE_ITEMS: CultureItem[] = [
     title: "K-Pop & Dance",
     koreanName: "케이팝",
     summary: "A global musical force blending high production values and choreography.",
-    details: "Far beyond simple music, K-Pop combines addictive hooks, intricate storytelling, cinematic music videos, and flawless synchronization of choreography. It is driven by global fanbases that break boundary lines to unite in virtual space.",
+    details: "Groups train for years and perform songs with exact group dances. Fans follow them through videos, shows and fan clubs.",
     image: img("kpop_concert"),
-    highlights: ["Hyper-synchronous dancing", "Cinematic worldview lore", "Global fan-community activism"],
-    tips: "Experience a live recording of music programs or visit a specialized K-Pop dance workshop in Hongdae to learn the latest choreography."
+    highlights: ["Group dances", "Big-budget music videos", "Active fan clubs"],
+    tips: "Dance studios in Hongdae teach short classes for visitors."
   },
   {
     id: "korean-cinema",
@@ -268,10 +268,10 @@ export const CULTURE_ITEMS: CultureItem[] = [
     title: "K-Cinema & Drama",
     koreanName: "K-무비와 드라마",
     summary: "Compelling narratives that tackle profound societal and human themes.",
-    details: "With historic milestones like the Oscar-winning 'Parasite' and global streaming giants like 'Squid Game', Korean cinema has earned praise for its boundary-pushing genre blends, dark humor, and high-stakes social commentaries.",
+    details: "'Parasite' won the Oscar for best picture, and 'Squid Game' was watched around the world. Many Korean stories mix humour with money and class.",
     image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=800&auto=format&fit=crop",
-    highlights: ["Genre-bending plots", "Raw social realism", "Spectacular cinematography"],
-    tips: "Check out the annual Busan International Film Festival (BIFF) in October to catch world premieres."
+    highlights: ["Stories that mix genres", "Often about money and class", "Subtitles in many languages"],
+    tips: "The Busan International Film Festival (BIFF) is held every autumn."
   },
   {
     id: "smart-cities",
@@ -279,10 +279,10 @@ export const CULTURE_ITEMS: CultureItem[] = [
     title: "Hyper-Connected Songdo",
     koreanName: "송도 스마트시티",
     summary: "A sustainable city built from scratch on reclaimed land.",
-    details: "Songdo stands as a global blueprint for futuristic urban planning, where pneumatic garbage chutes suck waste directly from homes to recycling centers, and extensive sensor arrays monitor water, electricity, and traffic flow in real-time.",
+    details: "A new city in Incheon built on land taken from the sea. Pipes under the streets carry household waste to a collection centre.",
     image: img("songdo_smart"),
-    highlights: ["Pneumatic waste tubes", "70% less energy footprint", "Uptrend of green space"],
-    tips: "Rent a water taxi or bike in Songdo Central Park, modeled after New York's park but lined with ultra-futuristic skyscrapers."
+    highlights: ["Waste pipes under the streets", "Built on reclaimed land", "Large central park"],
+    tips: "Songdo Central Park has boats and bicycles for hire."
   },
   {
     id: "k-robotics",
@@ -290,10 +290,10 @@ export const CULTURE_ITEMS: CultureItem[] = [
     title: "Advanced Robotics & AI",
     koreanName: "로보틱스 테크",
     summary: "Pioneering service robots, humanoid design, and autonomous AI.",
-    details: "South Korea boasts the world's highest industrial robot density. Today, AI-powered barista robots, hospitality assistants, and humanoid robots like HUBO walk hospital corridors and coffee shops, demonstrating a harmonious co-existence of humans and machines.",
+    details: "Korea uses more factory robots per worker than almost any other country. In restaurants a robot may bring your food, and some cafes use a robot arm to make coffee.",
     image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=800&auto=format&fit=crop",
-    highlights: ["Humanoid rescue robots", "Automated transit & safety", "Seamless consumer integration"],
-    tips: "Check out AI cafés in Seoul's Gangnam district where robotic arms brew pour-overs with scientific precision."
+    highlights: ["Serving robots in restaurants", "Driverless subway lines", "Order screens in many shops"],
+    tips: "Look for a robot coffee stand in large stations and malls."
   }
 ];
 
@@ -303,24 +303,24 @@ export const DESTINATIONS: Destination[] = [
     name: "Seoul",
     koreanName: "서울",
     tagline: "The Neon-Lit Capital of Ancient Spirit and High Tech",
-    description: "A sprawling metropolis where 600-year-old palaces sit surrounded by towering glass skyscrapers. Seoul is a 24-hour city where tranquil mountain hikes, traditional markets, design centers, and dynamic nightlife districts exist side-by-side.",
+    description: "The capital, with about 9 million people. Palaces, markets, mountains and nightlife are all a subway ride apart.",
     coverImage: img("seoul_gwanghwamun_namsan"),
     locationLabel: "37.5665° N, 126.9780° E",
     highlights: ["Dongdaemun Design Plaza", "Bukchon Hanok Village", "Myeongdong Street Food", "Namsan Seoul Tower"],
     travelTips: {
-      bestTime: "April (Cherry Blossoms) or October (Autumn Foliage)",
-      mustTry: "Chimaek (Fried chicken and draft beer) alongside the Han River at night",
-      hiddenGem: "Iwha Mural Village - A hillside village with artistic stairs and quiet cafes"
+      bestTime: "April for cherry blossom, late October to early November for autumn leaves",
+      mustTry: "Chimaek, fried chicken and beer, by the Han River",
+      hiddenGem: "Iwha Mural Village, a hillside with painted walls and small cafes"
     },
     attractions: [
       {
         name: "Bukchon Hanok Village",
-        desc: "A charming neighborhood home to hundreds of traditional Hanok wooden houses, preserving the authentic historic urban environment of Seoul.",
+        desc: "A hillside of traditional houses between two palaces. People live here, so keep your voice down.",
         image: img("bukchon_village")
       },
       {
         name: "Dongdaemun Design Plaza (DDP)",
-        desc: "Designed by Zaha Hadid, this neofuturistic building with curving silver plates is the absolute epic epicenter of Seoul design, fashion, and technology.",
+        desc: "A curved silver building by Zaha Hadid, with exhibitions, design shops and clothes markets nearby that stay open late.",
       }
     ]
   },
@@ -329,24 +329,24 @@ export const DESTINATIONS: Destination[] = [
     name: "Jeju Island",
     koreanName: "제주도",
     tagline: "Volcanic Wonders, Haenyeo Divers, and Emerald Waters",
-    description: "Korea's island paradise, dominated by Hallasan, an extinct volcano. Renowned for its unique black basalt stones, scenic ocean cliffs, pristine beaches, and the legendary Haenyeo (female breath-hold divers) who harvest fresh seafood from the cold deeps.",
+    description: "A volcanic island south of the mainland, with Hallasan, the highest mountain in South Korea, in the middle. It has black rock, beaches and orange farms.",
     coverImage: img("jeju_cliffs"),
     locationLabel: "33.4996° N, 126.5312° E",
     highlights: ["Seongsan Ilchulbong Tuff Cone", "Hallasan Volcanic National Park", "Manjanggul Lava Tube", "Haenyeo Divers Show"],
     travelTips: {
-      bestTime: "Late Spring (Canola blossoms) or Early Autumn",
-      mustTry: "Jeju Black Pork barbecue and sweet, freshly picked Hallabong citrus oranges",
-      hiddenGem: "Bijarim Forest - A therapeutic walk among 800-year-old nutmeg trees"
+      bestTime: "Spring, when the yellow canola is in bloom, or early autumn for cooler weather",
+      mustTry: "Black pork barbecue and hallabong oranges",
+      hiddenGem: "Bijarim, a forest of old nutmeg trees with an easy path"
     },
     attractions: [
       {
         name: "Seongsan Ilchulbong",
-        desc: "A majestic, crown-like volcanic tuff cone rising directly out of the ocean, offering legendary views of the sunrise.",
+        desc: "A volcanic crater by the sea. The climb takes about 30 minutes, and many people go up for the sunrise.",
         image: img("seongsan_crater")
       },
       {
         name: "The Haenyeo Culture",
-        desc: "UNESCO-recognized female divers who submerge up to 10 meters deep without oxygen masks, harvesting abalone and conch.",
+        desc: "Women who dive for abalone and conch without air tanks. UNESCO lists their work as living heritage.",
         image: img("jeju_haenyeo")
       }
     ]
@@ -356,24 +356,24 @@ export const DESTINATIONS: Destination[] = [
     name: "Gyeongju",
     koreanName: "경주",
     tagline: "The Museum Without Walls and Capital of Golden Kings",
-    description: "The ancient capital of the Silla Kingdom for nearly 1,000 years. Gyeongju is packed with massive grass-covered royal tomb mounds, ancient temples, ruins, and the world's oldest surviving astronomical observatory, Cheomseongdae.",
+    description: "The capital of the Silla kingdom for almost 1,000 years. Grass-covered royal tombs and an old observatory are close to the centre. Bulguksa temple is a bus ride away.",
     coverImage: img("gyeongju_tombs"),
     locationLabel: "35.8562° N, 129.2132° E",
     highlights: ["Anapji (Donggung) Pond at night", "Daereungwon Royal Tomb Park", "Cheomseongdae Observatory", "Seokguram Grotto"],
     travelTips: {
-      bestTime: "Mid-October (Ginkgo trees and pink muhly grass fields)",
-      mustTry: "Gyeongju Hwangnam Bread, a sweet, warm pastry packed with sweet red bean paste",
-      hiddenGem: "Hwangnidang-gil - A street of traditional Hanoks converted into trendy modern cafes and shops"
+      bestTime: "Mid-October, for ginkgo trees and pink muhly grass",
+      mustTry: "Hwangnam bread, a small pastry filled with red bean",
+      hiddenGem: "Hwangnidan-gil, a street of old houses with cafes and shops"
     },
     attractions: [
       {
         name: "Donggung Palace & Wolji Pond",
-        desc: "An ancient royal garden reflecting pool that glows spectacularly at night, reflecting gold-lit traditional pavilions.",
+        desc: "A palace pond with pavilions. Go after dark, when the lights reflect in the water.",
         image: img("gyeongju_historic")
       },
       {
         name: "Cheomseongdae Observatory",
-        desc: "Built in the 7th century under Queen Seondeok, this elegant stone tower represents the oldest astronomical observatory in East Asia.",
+        desc: "A stone tower from the 7th century, used to watch the stars.",
         image: img("cheomseongdae")
       }
     ]
@@ -383,23 +383,23 @@ export const DESTINATIONS: Destination[] = [
     name: "Busan",
     koreanName: "부산",
     tagline: "Dynamic Maritime Hub, Coastal Temples, and Sandy Shores",
-    description: "Korea's largest port city, famous for its energetic coastal atmosphere, sandy beaches, colorful mountainside arts villages, seafood markets, and scenic suspension bridges glowing over the sea.",
+    description: "Korea's second-largest city and its biggest port. It has beaches, fish markets and houses that climb the hills.",
     coverImage: img("busan_gwangan_bridge"),
     locationLabel: "35.1796° N, 129.0756° E",
     highlights: ["Haeundae Beach & Sky Capsule", "Gamcheon Culture Village", "Jagalchi Fish Market", "Haedong Yonggungsa Temple"],
     travelTips: {
-      bestTime: "June to August (Beach season) or October (Busan Film Festival)",
-      mustTry: "Dwaeji Gukbap (Rich pork broth soup with rice) and warm ssiat hotteok pancakes",
-      hiddenGem: "Cheongsapo Daritdol Skywalk - A glass bridge protruding over roaring ocean waves"
+      bestTime: "June to August for the beach, autumn for the film festival",
+      mustTry: "Dwaeji gukbap, pork soup with rice, and ssiat hotteok, a sweet pancake with seeds",
+      hiddenGem: "Cheongsapo Daritdol Skywalk, a glass walkway over the sea"
     },
     attractions: [
       {
         name: "Gamcheon Culture Village",
-        desc: "A colorful, terraced hillside neighborhood nicknamed the 'Machu Picchu of Busan', packed with art installations and alleys."
+        desc: "Painted houses on a steep hillside, with small galleries and narrow steps. People live here, so be quiet in the lanes."
       },
       {
         name: "Haedong Yonggungsa Temple",
-        desc: "One of Korea's rare Buddhist temples built directly onto a rugged, wave-battered rocky coast, offering spiritual ocean views.",
+        desc: "A Buddhist temple on the rocks by the sea. Most Korean temples are in the mountains.",
         image: img("haedong_temple")
       }
     ]
@@ -416,10 +416,10 @@ export const FESTIVALS: Festival[] = [
     category: "Flower & Nature",
     location: "Jinhae-gu, Changwon-si, Gyeongsangnam-do",
     dateRange: "Late March – Early April",
-    description: "Korea's largest spring festival, attracting millions of visitors who walk under tunnels of over 360,000 blooming cherry blossom trees. The Yeojwacheon Stream and Gyeonghwa Station railway are famous photo spots.",
+    description: "Korea's largest cherry blossom festival, held in the port town of Jinhae.",
     image: img("jinhae_cherry_blossoms"),
     highlight: "Walking across the Romance Bridge over the flower-scattered stream",
-    features: ["Yeojwacheon Light Show", "Military Band Parade", "Cherry blossom food stalls"],
+    features: ["Yeojwacheon stream at night", "Military band parade", "Food stalls"],
     month: 4
   },
   {
@@ -431,10 +431,10 @@ export const FESTIVALS: Festival[] = [
     category: "Flower & Nature",
     location: "Yeouido Yunjung-ro, Yeongdeungpo-gu, Seoul",
     dateRange: "Early April",
-    description: "Seoul's signature cherry blossom festival where over 1,800 King Cherry trees line the Han River along Yeouido Island. Features street performances, food trucks, and night-time lighting.",
+    description: "Cherry blossom along the Han River in the middle of Seoul.",
     image: "https://images.unsplash.com/photo-1522383225653-ed111181a951?q=80&w=1200&auto=format&fit=crop",
     highlight: "Strolling under night-lit cherry blossom tunnels along the Han River",
-    features: ["Han River night walks", "Acoustic busking shows", "Seasonal food trucks"],
+    features: ["Evening walk by the river", "Street music", "Food trucks"],
     month: 4
   },
   {
@@ -446,9 +446,9 @@ export const FESTIVALS: Festival[] = [
     category: "Flower & Nature",
     location: "Sandong-myeon, Gurye-gun, Jeollanam-do",
     dateRange: "Mid-to-Late March",
-    description: "Nestled at the foot of Jirisan Mountain, this scenic local festival signals spring with vibrant yellow Cornelian cherry (Sansuyu) blossoms painting ancient stone-wall villages.",
+    description: "Yellow sansuyu blossom in stone-wall villages below Jirisan mountain.",
     highlight: "Golden yellow blossoms against Jirisan's snowy mountain backdrop",
-    features: ["Sansuyu tea tasting", "Village stone wall trail", "Local herbal market"],
+    features: ["Sansuyu tea", "Stone-wall village path", "Local market"],
     month: 3
   },
   {
@@ -460,10 +460,10 @@ export const FESTIVALS: Festival[] = [
     category: "Flower & Nature",
     location: "Kkotji Beach, Taean-gun, Chungcheongnam-do",
     dateRange: "Mid-April – Early May",
-    description: "Ranked among the world's top 5 tulip festivals, Taean displays over 2 million vibrant tulips of 200 species planted in intricate artistic patterns right by the Yellow Sea.",
+    description: "Tulip gardens next to Kkotji Beach on the west coast.",
     image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?q=80&w=1200&auto=format&fit=crop",
     highlight: "Breathtaking tulip flower carpets overlooking the ocean sunset",
-    features: ["Night LED lighting show", "Oceanfront flower maze", "Local seafood market"],
+    features: ["Lights after dark", "Tulip gardens by the sea", "Seafood market nearby"],
     month: 4
   },
   {
@@ -475,10 +475,10 @@ export const FESTIVALS: Festival[] = [
     category: "Food & Gourmet",
     location: "Nonsan Stream Park, Nonsan-si, Chungcheongnam-do",
     dateRange: "Late March",
-    description: "A delicious regional harvest celebration in Korea's premier strawberry farming county. Visitors pick sweet fresh strawberries, bake strawberry desserts, and enjoy family games.",
+    description: "Pick and taste strawberries in Nonsan, where many of Korea's strawberries grow.",
     image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?q=80&w=1200&auto=format&fit=crop",
     highlight: "Unlimited fresh sweet strawberry picking directly in greenhouse farms",
-    features: ["Strawberry cake baking", "Harvesting hands-on program", "Strawberry jam making"],
+    features: ["Strawberry picking", "Strawberry cake making", "Farm market"],
     month: 3
   },
   {
@@ -490,9 +490,9 @@ export const FESTIVALS: Festival[] = [
     category: "Flower & Nature",
     location: "Hampyeong Expo Park, Jeollanam-do",
     dateRange: "Late April – Early May",
-    description: "An eco-friendly spring festival releasing hundreds of thousands of live butterflies over vast fields of rape flowers and milk vetch, providing hands-on nature discovery.",
+    description: "Butterflies, insects and spring flower fields in Hampyeong.",
     highlight: "Releasing thousands of colorful live butterflies into the open spring sky",
-    features: ["Butterfly pavilion", "Caterpillar observation dome", "Eco-craft workshops"],
+    features: ["Butterfly house", "Releasing butterflies", "Craft workshops"],
     month: 5
   },
   {
@@ -504,10 +504,10 @@ export const FESTIVALS: Festival[] = [
     category: "Food & Gourmet",
     location: "Daehan Dawon Tea Plantation, Boseong, Jeollanam-do",
     dateRange: "Early May",
-    description: "Set in the breathtaking, terraced green tea plantations of Boseong, this spring festival allows visitors to fully immerse themselves in green tea culture—from picking fresh leaves to making and tasting premium green tea.",
+    description: "Pick, make and taste green tea in the tea fields of Boseong.",
     image: img("boseong_tea_fields"),
     highlight: "Walking through the emerald terraced green tea hills in morning mist",
-    features: ["Fresh green tea leaf picking", "Traditional tea ceremony workshop", "Green tea food court"],
+    features: ["Tea leaf picking", "Tea ceremony class", "Green tea food"],
     month: 5
   },
   {
@@ -519,9 +519,9 @@ export const FESTIVALS: Festival[] = [
     category: "Traditional & Culture",
     location: "Saebyeol Oreum, Jeju Island",
     dateRange: "Early March",
-    description: "A festival at Saebyeol Oreum that recalls the old custom of burning fields to welcome a healthy, plentiful year. Recent editions use light and media art instead of setting the hill on fire.",
+    description: "A festival at Saebyeol Oreum that recalls the old custom of burning fields after winter. Recent editions use light and media art instead of setting the hill on fire.",
     highlight: "Light and media art on the slopes of a volcanic hill",
-    features: ["Oreum lighting ceremony", "Traditional torch march", "Jeju folklore performances"],
+    features: ["Lights on the hill", "Folk games", "Music"],
     month: 3
   },
   {
@@ -533,10 +533,10 @@ export const FESTIVALS: Festival[] = [
     category: "Music & Arts",
     location: "Daecheon Beach, Boryeong, Chungcheongnam-do",
     dateRange: "Mid-to-Late July",
-    description: "An energetic, wild summer party where locals and tourists slather themselves in mineral-rich mud known for its cosmetic properties. Expect giant mud slides, mud wrestling, beach concerts, and firework shows.",
+    description: "Mud pools, mud slides and concerts on Daecheon Beach.",
     image: img("boryeong_mud_festival"),
     highlight: "Mega mud slides and sunset live electronic concerts on the sand",
-    features: ["Mud obstacle course", "Mud skin therapy", "Ocean firework festival"],
+    features: ["Mud pools and slides", "Beach concerts", "Fireworks over the sea"],
     month: 7
   },
   {
@@ -548,10 +548,10 @@ export const FESTIVALS: Festival[] = [
     category: "Traditional & Culture",
     location: "Namdaecheon Stream, Gangneung-si, Gangwon-do",
     dateRange: "May – June (5th day of 5th lunar month)",
-    description: "Designated as a UNESCO Intangible Cultural Heritage, this ancient Korean festival preserves centuries-old shamanic rituals, Gwanno masked dance dramas, and traditional wrestling (Ssireum).",
+    description: "A holiday on the fifth day of the fifth lunar month, usually in June, with rituals, mask plays and a market. UNESCO lists it as living heritage.",
     image: img("hanbok_court"),
     highlight: "Authentic UNESCO shamanic rituals and Gwanno silent masked drama",
-    features: ["Shamanic music & rituals", "Traditional Ssireum wrestling", "Surisunchae herb tasting"],
+    features: ["Shaman rituals and music", "Korean wrestling (ssireum)", "Surichwi rice cakes"],
     month: 6
   },
   {
@@ -563,10 +563,10 @@ export const FESTIVALS: Festival[] = [
     category: "Food & Gourmet",
     location: "Duryu Park, Daegu",
     dateRange: "Early July",
-    description: "Celebrating Korea's iconic combo of Fried Chicken (Chi) and Ice-cold Beer (Maek). Features hundred brands of crispy chicken, live EDM stages, ice water pools, and summer night concerts.",
+    description: "Fried chicken, cold beer and concerts in Duryu Park.",
     image: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?q=80&w=1200&auto=format&fit=crop",
     highlight: "Savoring piping-hot Korean fried chicken with ice-cold craft beers under summer stars",
-    features: ["Chicken brand tasting zones", "EDM & K-Pop stage", "Ice foot bath lounges"],
+    features: ["Fried chicken stalls", "Concerts", "Foot baths with ice"],
     month: 7
   },
   {
@@ -578,9 +578,9 @@ export const FESTIVALS: Festival[] = [
     category: "Flower & Nature",
     location: "Gungnamji Pond, Buyeo-gun, Chungcheongnam-do",
     dateRange: "Mid-July",
-    description: "Held at Gungnamji, Korea's first artificial royal pond built during the Baekje Kingdom. Over 50 varieties of pink and white lotus flowers bloom over a serene ancient royal garden.",
+    description: "Lotus flowers at Gungnamji, a royal pond from the Baekje kingdom.",
     highlight: "Nightly canoe rides amidst thousands of blooming pink lotus flowers",
-    features: ["Lotus leaf tea tasting", "Baekje night illumination", "Lotus flower boat ride"],
+    features: ["Lotus tea", "Lights after dark", "Canoe rides on the pond"],
     month: 7
   },
   {
@@ -592,9 +592,9 @@ export const FESTIVALS: Festival[] = [
     category: "Flower & Nature",
     location: "Namdaecheon Stream, Muju-gun, Jeollabuk-do",
     dateRange: "Late August – Early September",
-    description: "A serene eco-festival celebrating the pristine environment of Muju where thousands of natural fireflies illuminate the night sky along clean mountain streams.",
+    description: "Night walks to see wild fireflies near clean mountain streams.",
     highlight: "Guided night walks into pristine forests filled with twinkling wild fireflies",
-    features: ["Night firefly safari", "Stargazing observatory", "Traditional log bridge fire festival"],
+    features: ["Firefly walks at night", "Star watching", "Wooden bridge over the stream"],
     month: 8
   },
   {
@@ -606,9 +606,9 @@ export const FESTIVALS: Festival[] = [
     category: "Food & Gourmet",
     location: "Naeseongcheon Stream, Bonghwa-gun, Gyeongsangbuk-do",
     dateRange: "Late July – Early August",
-    description: "A refreshing summer river festival where visitors splash in clear stream waters to catch sweetfish (Eun-eo) with scoop nets or bare hands, then charcoal-grill their fresh catch.",
+    description: "Catch sweetfish in a shallow river and grill them on the spot.",
     highlight: "Catching sweetfish bare-handed in mountain streams and grilling them on site",
-    features: ["Bare-handed fish catching", "Charcoal grilling zone", "Water pistol fights"],
+    features: ["Catching fish by hand or net", "Charcoal grills", "Water games"],
     month: 7
   },
   {
@@ -620,10 +620,10 @@ export const FESTIVALS: Festival[] = [
     category: "Traditional & Culture",
     location: "Hahoe Folk Village, Andong, Gyeongsangbuk-do",
     dateRange: "Late September – Early October",
-    description: "A cultural festival celebrating Korea's traditional masked performance arts (Talchum). Set in a UNESCO folk village, the performances incorporate satirical storylines mocking historic elites.",
+    description: "Mask dances from Korea and other countries, in the town and in Hahoe village.",
     image: img("andong_mask_dance"),
     highlight: "Traditional Hahoe Pyolshin Gut Talchum comedy ritual",
-    features: ["Mask making workshops", "World mask collection", "Traditional fire-bridge lighting"],
+    features: ["Mask making", "Mask dances", "Fire display in Hahoe village"],
     month: 10
   },
   {
@@ -635,10 +635,10 @@ export const FESTIVALS: Festival[] = [
     category: "Night & Lights",
     location: "Nam River & Jinjuseong Fortress, Jinju-si",
     dateRange: "October",
-    description: "One of Korea's most stunning floating lantern festivals. Thousands of beautifully illuminated lanterns float on the Nam River, commemorating the historical defense during the Imjin War (1592).",
+    description: "Lanterns on the Nam River, below the walls of Jinju fortress.",
     image: img("jinju_yudeung_festival"),
     highlight: "Walking across the lantern-lit pontoon bridges of the Nam River",
-    features: ["Custom wishing lantern floating", "World traditional lantern exhibition", "River light shows"],
+    features: ["Floating a wish lantern", "Lantern displays", "Walking across the river on a floating bridge"],
     month: 10
   },
   {
@@ -650,10 +650,10 @@ export const FESTIVALS: Festival[] = [
     category: "Traditional & Culture",
     location: "Byeokgolje, Gimje-si, Jeollabuk-do",
     dateRange: "Late September – Early October",
-    description: "Celebrating Korea's agricultural golden fields, this festival is held at Byeokgolje, the oldest reservoir in Korea. Gimje is the only region in Korea with a clear flat horizon.",
+    description: "A harvest festival on the wide rice plain of Gimje.",
     image: img("gimje_horizon_fields"),
     highlight: "The majestic golden field twin straw dragon performance",
-    features: ["Traditional rice harvesting", "Giant kite-flying competition", "Country food tasting"],
+    features: ["Rice harvesting", "Kite flying", "Rice cooked in an iron pot"],
     month: 10
   },
   {
@@ -665,10 +665,10 @@ export const FESTIVALS: Festival[] = [
     category: "Night & Lights",
     location: "Yeouido Hangang Park, Seoul",
     dateRange: "Early October",
-    description: "One of Asia's largest pyrotechnic spectacles, where world-class fireworks teams illuminate the night sky over the Han River and 63 Building with synchronized music.",
+    description: "Fireworks teams from several countries over the Han River.",
     image: "https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?q=80&w=1200&auto=format&fit=crop",
     highlight: "Dazzling fireworks set to classical and K-Pop music reflected on the Han River",
-    features: ["World pyrotechnic teams", "Daytime laser show", "Han River picnic party"],
+    features: ["Fireworks with music", "Daytime events", "Picnic by the river"],
     month: 10
   },
   {
@@ -680,10 +680,10 @@ export const FESTIVALS: Festival[] = [
     category: "Night & Lights",
     location: "Gwangalli Beach, Busan",
     dateRange: "Early November",
-    description: "A breathtaking fireworks festival framed by the iconic Gwangan Bridge. Millions gather on the sandy beach to watch giant Niagara fall fireworks and laser light shows.",
+    description: "Fireworks over the sea at Gwangalli Beach and Gwangan Bridge.",
     image: img("busan_gwangan_bridge"),
     highlight: "The 1km Niagara fireworks cascade dropping from Gwangan Bridge into the sea",
-    features: ["Gwangan Bridge light show", "Beachfront music concert", "Ocean boat viewing"],
+    features: ["Bridge lights", "Fireworks with music", "Views from the beach and hills"],
     month: 11
   },
   {
@@ -695,10 +695,10 @@ export const FESTIVALS: Festival[] = [
     category: "Traditional & Culture",
     location: "Anseong Matchum Land, Anseong-si, Gyeonggi-do",
     dateRange: "Early October",
-    description: "Honoring Baudogi, the legendary female leader of Namsadang (traveling troupe of folk performers). Features tightrope walking, plate spinning, and traditional mask dancing.",
+    description: "Tightrope walking and folk shows in memory of Baudeogi, a woman who led a performing troupe.",
     image: img("hanbok_court"),
     highlight: "High-wire tightrope acrobatics performed over cheering crowds",
-    features: ["Namsadang tightrope show", "Pungmul drum parade", "Joseon market street"],
+    features: ["Tightrope show", "Parade with drums and gongs", "Old-style market"],
     month: 10
   },
   {
@@ -710,10 +710,10 @@ export const FESTIVALS: Festival[] = [
     category: "Food & Gourmet",
     location: "Yongjeoncheon Stream Park, Cheongsong-gun, Gyeongsangbuk-do",
     dateRange: "Late October – Early November",
-    description: "Held in the clean mountain valleys of Cheongsong, famed for sweet crisp apples. Visitors sample sweet honey apples, bake apple pies, and take home fresh local produce.",
+    description: "Apple harvest festival near Juwangsan mountain.",
     image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?q=80&w=1200&auto=format&fit=crop",
     highlight: "Apple harvesting games and tasting sweet honey-core Cheongsong apples",
-    features: ["Apple pie making", "Local farm produce market", "Night apple lantern walk"],
+    features: ["Apple tasting", "Apple auction", "Farm market"],
     month: 11
   },
   {
@@ -725,9 +725,9 @@ export const FESTIVALS: Festival[] = [
     category: "Flower & Nature",
     location: "Suncheon Bay Wetland Reserve, Jeollanam-do",
     dateRange: "Late October",
-    description: "A serene eco-festival amidst 5.4 square kilometers of golden waving reeds in Korea's premier coastal wetland reserve, frequented by migratory hooded cranes.",
+    description: "Reed fields and winter birds at Suncheon Bay.",
     highlight: "Golden reed boardwalk strolls during crimson coastal sunsets",
-    features: ["Wetland boat tour", "Migratory bird watching", "Eco music concert"],
+    features: ["Reed field walk", "Boat trip in the wetland", "Bird watching"],
     month: 10
   },
   {
@@ -739,10 +739,10 @@ export const FESTIVALS: Festival[] = [
     category: "Night & Lights",
     location: "Cheonggyecheon Stream, Seoul",
     dateRange: "Mid-December – January",
-    description: "Giant hanji paper lanterns and light sculptures line the Cheonggyecheon stream in downtown Seoul. Free, every evening.",
+    description: "Lanterns along Cheonggyecheon stream in the centre of Seoul. Free to visit.",
     image: img("seoul_lantern_festival"),
     highlight: "Cheonggyecheon illuminated pathway strolls in crisp winter air",
-    features: ["Wish lantern launching", "Paper-craft workshops", "Seasonal food stalls"],
+    features: ["Paper lanterns", "LED displays", "Winter food stalls"],
     month: 12
   },
   {
@@ -754,10 +754,10 @@ export const FESTIVALS: Festival[] = [
     category: "Winter & Ice",
     location: "Hwacheon-stream, Hwacheon-gun, Gangwon-do",
     dateRange: "January",
-    description: "Recognized as one of the world's winter wonders, millions gather to catch mountain trout (Sancheoneo) through holes drilled into a 40cm-thick frozen river.",
+    description: "Fish for sancheoneo, a freshwater fish in the salmon family, through the ice in Hwacheon.",
     image: img("hwacheon_ice_festival"),
     highlight: "Catching fresh mountain trout on a frozen river and grilling it on-site",
-    features: ["Bare-handed trout fishing", "Giant ice sleds and slides", "Indoor ice sculpture plaza"],
+    features: ["Ice fishing", "Ice sleds and slides", "Ice sculptures"],
     month: 1
   },
   {
@@ -769,9 +769,9 @@ export const FESTIVALS: Festival[] = [
     category: "Winter & Ice",
     location: "Odaecheon Stream, Pyeongchang-gun, Gangwon-do",
     dateRange: "January – Early February",
-    description: "Held in Odaesan Mountain's cold snowlands (host of 2018 Winter Olympics). Visitors enjoy ice fishing for trout, snow rafting, ATV sledding, and outdoor trout barbecues.",
+    description: "Ice fishing for trout on a frozen stream in Pyeongchang.",
     highlight: "Ice trout fishing and snow rafting against Gangwon's white mountain scenery",
-    features: ["Ice trout fishing", "Snow raft rides", "Fresh trout sashimi & grill"],
+    features: ["Ice fishing for trout", "Snow rafting", "Grilled and raw trout"],
     month: 1
   },
   {
@@ -783,9 +783,9 @@ export const FESTIVALS: Festival[] = [
     category: "Winter & Ice",
     location: "Alps Village, Cheongyang-gun, Chungcheongnam-do",
     dateRange: "January – February",
-    description: "A charming rural winter village featuring massive frozen ice towers, ice castles, tube bobsledding, roasted sweet potatoes, and traditional winter games.",
+    description: "Ice fountains, an ice castle and sledding near Chilgapsan mountain.",
     highlight: "Giant frozen ice fountain towers and ice castle photo zones",
-    features: ["Ice slide bobsledding", "Roasting sweet potatoes over bonfire", "Snow sculpture park"],
+    features: ["Ice sledding", "Roasting sweet potatoes over a fire", "Ice fountains"],
     month: 1
   },
   {
@@ -797,10 +797,10 @@ export const FESTIVALS: Festival[] = [
     category: "Winter & Ice",
     location: "Taebaeksan National Park, Gangwon-do",
     dateRange: "Late January – Early February",
-    description: "High in the snow-capped Taebaek mountains, giant masterwork snow sculptures depict mythical palaces and characters alongside winter hiking trails.",
+    description: "Snow sculptures at Taebaeksan National Park.",
     image: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?q=80&w=1200&auto=format&fit=crop",
     highlight: "Massive scale snow sculpture park set in snowy mountain peaks",
-    features: ["Monumental snow sculptures", "Igloo cafe lounge", "Taebaeksan snow trek"],
+    features: ["Snow sculptures", "Igloo cafe", "Winter hike on Taebaeksan"],
     month: 1
   }
 ];
@@ -809,32 +809,32 @@ export const HANGUL_CONCEPTS: HangulConcept[] = [
   {
     hangul: "정",
     romanization: "Jeong",
-    meaning: "Deep Connection & Affection",
-    poeticDescription: "A uniquely Korean emotional concept transcending simple love. It refers to the deep, silent bonds of affection, loyalty, and mutual understanding built slowly over shared time and vulnerability."
+    meaning: "Warm attachment",
+    poeticDescription: "The closeness that grows between people over time. A neighbour who brings you food is showing jeong."
   },
   {
     hangul: "흥",
     romanization: "Heung",
-    meaning: "Spontaneous Joy & Ecstasy",
-    poeticDescription: "An inner sense of rhythmic excitement, collective high spirits, and deep artistic energy. It represents the Korean spirit of erupting into song, dance, and creative celebrations of life."
+    meaning: "Joy you want to share",
+    poeticDescription: "The good mood that makes people sing, clap and dance together."
   },
   {
     hangul: "멋",
     romanization: "Meot",
-    meaning: "Effortless Cool & Chic Style",
-    poeticDescription: "Refined aesthetic grace and inner coolness. True 'meot' is not about expensive luxury, but an innate, casual elegance in how one carries oneself, styles apparel, or designs art."
+    meaning: "Natural style",
+    poeticDescription: "Style that looks easy. It can be about clothes, manners or the way someone works."
   },
   {
     hangul: "한",
     romanization: "Han",
-    meaning: "Sorrow Transformed to Hope",
-    poeticDescription: "A collective cultural emotion of bittersweet sorrow, longing, and historical resilience. 'Han' represents the strength to bear injustice and sorrow, channeling it into art, music, and progress."
+    meaning: "Deep sorrow",
+    poeticDescription: "A deep sadness that stays for a long time. You can hear it in old Korean songs."
   },
   {
     hangul: "누리",
     romanization: "Nuri",
-    meaning: "The Wide World",
-    poeticDescription: "A pure traditional Korean word for the expansive, beautiful world. It represents a vision of global community, welcoming diverse cultures, and connecting hearts across the peninsula and beyond."
+    meaning: "World",
+    poeticDescription: "An old Korean word for the world we live in."
   }
 ];
 

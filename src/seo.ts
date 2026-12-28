@@ -10,7 +10,7 @@ const PAGES: Record<Page, { title: string; description: string }> = {
   travel: { title: "Arriving in Korea: K-ETA, arrival card, money and transport", description: "What you need to enter Korea, how to pay, and which transport card to get, with links to the official websites." },
   places: { title: "Seoul, Busan, Gyeongju and Jeju: day plans", description: "What to see in Korea's best-known cities, with a day plan for history, city life or food." },
   culture: { title: "Korean food and culture guide", description: "What to eat in Korea and how, plus hanbok, K-pop and Korean words. Make your own Hangul card." },
-  heritage: { title: "Seoul's five royal palaces and Korean heritage", description: "What to see at each Seoul palace, how to get free entry in hanbok, and the stories behind Korea's treasures." },
+  heritage: { title: "Seoul's five royal palaces and Korean heritage", description: "What to see at each palace in Seoul, how to get in free in hanbok, and a short history of Korea." },
   dokdo: { title: "Dokdo: how to visit Korea's easternmost islands", description: "What Dokdo is, how to get there by ferry through Ulleungdo, and where to learn about it for free in Seoul." },
   qna: { title: "Korea travel questions answered", description: "Short answers about K-ETA, the arrival card, cash and cards, Google Maps, hanbok entry and emergency numbers in Korea." },
   about: { title: "About Corea Labs", description: "Who runs Corea Labs, how we check facts and how to contact us." },

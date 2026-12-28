@@ -9,70 +9,70 @@ import { Block, choiceClass, Facts, PageHead } from "./ui";
 const ITINERARIES: Record<string, Record<string, { time: string; activity: string; desc: string }[]>> = {
   seoul: {
     heritage: [
-      { time: "09:00 AM", activity: "Hanbok Walk in Gyeongbokgung", desc: "Rent traditional Korean silks and walk through the royal gates of Gyeongbokgung for free admission." },
-      { time: "01:00 PM", activity: "Traditional Lunch in Insadong", desc: "Sip wild lotus root teas and enjoy traditional vegan temple delicacies at Sanchon." },
-      { time: "05:00 PM", activity: "Sunset over Bukchon Hanok", desc: "Climb the gentle slopes of Bukchon to see rooftops of wooden Hanok houses against modern skylines." },
+      { time: "09:00 AM", activity: "Hanbok Walk in Gyeongbokgung", desc: "Rent hanbok near the palace and enter for free." },
+      { time: "01:00 PM", activity: "Traditional Lunch in Insadong", desc: "Have a temple-style vegetarian lunch and a cup of tea." },
+      { time: "05:00 PM", activity: "Sunset over Bukchon Hanok", desc: "Look over the tiled roofs of the old houses." },
     ],
     modern: [
-      { time: "10:00 AM", activity: "Dongdaemun Design Plaza (DDP)", desc: "Walk through the breathtaking silver curves of the Zaha Hadid spaceship museum." },
+      { time: "10:00 AM", activity: "Dongdaemun Design Plaza (DDP)", desc: "Walk around the curved silver building by Zaha Hadid." },
       { time: "02:00 PM", activity: "Shopping in Gangnam", desc: "Visit the tall open library in COEX Mall, then shop underground." },
-      { time: "07:00 PM", activity: "Han River Park Chimaek Session", desc: "Have crispy Korean fried chicken and local beer delivered directly to your picnic blanket." },
+      { time: "07:00 PM", activity: "Chicken and beer by the Han River", desc: "Have fried chicken delivered to the park and drink beer by the river." },
     ],
     gourmet: [
-      { time: "09:30 AM", activity: "Breakfast at Gwangjang Market", desc: "Eat warm, crispy mung bean pancakes (bindaetteok) and hand-cut noodles (kalguksu)." },
-      { time: "02:00 PM", activity: "Traditional Tea in Bukchon", desc: "Relax inside a quiet courtyard of an ancient Hanok cafe tasting sweet rice cakes." },
-      { time: "06:30 PM", activity: "Myeongdong Night Food Market", desc: "Walk down neon alleys sampling grilled lobster tails, hotteok, and tteokbokki skewered on sticks." },
+      { time: "09:30 AM", activity: "Breakfast at Gwangjang Market", desc: "Try mung bean pancakes (bindaetteok) and hand-cut noodles (kalguksu)." },
+      { time: "02:00 PM", activity: "Traditional Tea in Bukchon", desc: "Rest in a hanok tea house and try sweet rice cakes." },
+      { time: "06:30 PM", activity: "Myeongdong Night Food Market", desc: "Try hotteok, tteokbokki and grilled seafood from the stalls." },
     ],
   },
   jeju: {
     heritage: [
-      { time: "08:30 AM", activity: "UNESCO Sunrise Hike", desc: "Climb the green basalt staircase of Seongsan Ilchulbong before crowds arrive." },
-      { time: "01:00 PM", activity: "Haenyeo Seafood Feast", desc: "Watch historic female divers harvest abalone and eat them fresh off the rocky shores." },
-      { time: "04:30 PM", activity: "Manjanggul Lava Tube Hike", desc: "Escape the heat inside one of the world's longest, dark volcanic lava structures." },
+      { time: "08:30 AM", activity: "Sunrise at Seongsan Ilchulbong", desc: "Climb Seongsan Ilchulbong before the crowds arrive." },
+      { time: "01:00 PM", activity: "Haenyeo Seafood Feast", desc: "Eat seafood caught by the women divers." },
+      { time: "04:30 PM", activity: "Manjanggul Lava Tube Hike", desc: "Walk inside a lava tube. It is cool even in summer, so bring a jacket." },
     ],
     modern: [
-      { time: "09:30 AM", activity: "Jeju Aerospace & Robotics Museum", desc: "Interact with aviation simulations and smart eco-tourism stations." },
-      { time: "01:30 PM", activity: "Arte Museum Immersive Art", desc: "Wander through massive projection chambers displaying digital waterfalls and cosmic gardens." },
-      { time: "06:00 PM", activity: "Sunset Drink at Cliffside Cafe", desc: "Listen to chill house beats overlooking the dynamic waves of Jungmun Beach." },
+      { time: "09:30 AM", activity: "Jeju Aerospace Museum", desc: "See aircraft and try the flight simulators." },
+      { time: "01:30 PM", activity: "Arte Museum Immersive Art", desc: "Walk through dark rooms filled with moving light and sound." },
+      { time: "06:00 PM", activity: "Sunset Drink at Cliffside Cafe", desc: "Watch the sun go down over Jungmun Beach." },
     ],
     gourmet: [
-      { time: "09:00 AM", activity: "Sweet Hallabong Orange Pick", desc: "Sip fresh cold orange juice directly at a local orchard." },
-      { time: "01:00 PM", activity: "Local Hairtail Fish Stew", desc: "Devour an epic 3-foot long silver hairtail fish boiled slowly with chilies and radishes." },
-      { time: "06:00 PM", activity: "Jeju Black Pork Barbecue", desc: "Roast thick, incredibly tender cuts of local black pork over real charcoal pits." },
+      { time: "09:00 AM", activity: "Sweet Hallabong Orange Pick", desc: "Pick hallabong oranges at a local orchard and drink the juice." },
+      { time: "01:00 PM", activity: "Local Hairtail Fish Stew", desc: "Try hairtail fish cooked with radish and chilli." },
+      { time: "06:00 PM", activity: "Jeju Black Pork Barbecue", desc: "Grill thick slices of local black pork at the table." },
     ],
   },
   gyeongju: {
     heritage: [
-      { time: "09:00 AM", activity: "Royal Silla Tombs (Daereungwon)", desc: "Wander around monumental green grass hills housing golden crowns of ancient kings." },
-      { time: "01:00 PM", activity: "Seokguram Grotto Buddhist Sanctuary", desc: "Hike up mountain forests to see the sacred stone Buddha looking out to the East Sea." },
-      { time: "07:30 PM", activity: "Donggung Palace Reflecting Pool", desc: "Watch the spectacular gold lighting outline the pavilion over the reflecting Wolji pond." },
+      { time: "09:00 AM", activity: "Royal Silla Tombs (Daereungwon)", desc: "Walk between the royal tombs. One of them is open inside." },
+      { time: "01:00 PM", activity: "Seokguram Grotto Buddhist Sanctuary", desc: "See the stone Buddha that looks toward the East Sea." },
+      { time: "07:30 PM", activity: "Donggung Palace Reflecting Pool", desc: "See the pavilions reflected in Wolji pond after dark." },
     ],
     modern: [
-      { time: "10:00 AM", activity: "Gyeongju Expo Park & Tower", desc: "Ride the glass elevator of a futuristic tower shaped like a hollow pagoda." },
-      { time: "02:00 PM", activity: "Hwangnidang-gil Cafe Walk", desc: "Explore the trendiest block of classic Hanok buildings turned into design shops." },
-      { time: "06:00 PM", activity: "Bespoke Pottery Ceramic Work", desc: "Mould clay under the guidance of traditional Silla glaze masters." },
+      { time: "10:00 AM", activity: "Gyeongju Expo Park & Tower", desc: "Go up the tower with a pagoda-shaped gap in the middle." },
+      { time: "02:00 PM", activity: "Hwangnidan-gil cafe walk", desc: "Look around the cafes and shops in old hanok houses." },
+      { time: "06:00 PM", activity: "Pottery class", desc: "Make a cup or bowl at a pottery workshop." },
     ],
     gourmet: [
-      { time: "09:30 AM", activity: "Ssambap Traditional Table", desc: "Dine on over 30 different side dishes (banchan) wrapped in organic mountain greens." },
-      { time: "02:00 PM", activity: "Hwangnam Red Bean Pastry", desc: "Eat warm, sweet, local Hwangnam breads fresh from historical bakery ovens." },
-      { time: "06:30 PM", activity: "Royal Han-jeongsik Dinner", desc: "Experience a slow, 12-course banquet modeled after Silla court feasts." },
+      { time: "09:30 AM", activity: "Ssambap lunch", desc: "Wrap rice and side dishes in fresh leaves." },
+      { time: "02:00 PM", activity: "Hwangnam Red Bean Pastry", desc: "Buy Hwangnam bread, a red bean pastry, fresh from the oven." },
+      { time: "06:30 PM", activity: "Hanjeongsik dinner", desc: "Have a set dinner of many small Korean dishes." },
     ],
   },
   busan: {
     heritage: [
-      { time: "09:00 AM", activity: "Haedong Yonggungsa Ocean Temple", desc: "Walk down rocky paths to visit a rare Buddhist temple hanging directly over crushing waves." },
-      { time: "01:00 PM", activity: "Busan Jagalchi Fish Market", desc: "Select live seafood on the first floor and have them steamed immediately upstairs." },
-      { time: "04:30 PM", activity: "Beomeosa Temple Mountain Hike", desc: "Escape to peaceful pine forests guarding ancient colorful Buddhist gates." },
+      { time: "09:00 AM", activity: "Haedong Yonggungsa Ocean Temple", desc: "Walk down the steps to a Buddhist temple on the sea rocks." },
+      { time: "01:00 PM", activity: "Busan Jagalchi Fish Market", desc: "Choose seafood on the ground floor and have it cooked upstairs." },
+      { time: "04:30 PM", activity: "Beomeosa Temple Mountain Hike", desc: "Walk up through the pine trees to an old temple." },
     ],
     modern: [
-      { time: "10:00 AM", activity: "Haeundae Beach Sky Capsule", desc: "Ride a cute, colorful capsule train gliding high on scenic coastal tracks over the sea." },
-      { time: "02:00 PM", activity: "Gamcheon Artistic Village", desc: "Walk through vibrant hillsides packed with murals, sculptures, and quiet cafes." },
-      { time: "07:30 PM", activity: "Gwangan Bridge at night", desc: "Drink wine at beachfront pubs watching the light show on Gwangan Bridge." },
+      { time: "10:00 AM", activity: "Haeundae Beach Sky Capsule", desc: "Ride a small capsule train on a high track along the sea." },
+      { time: "02:00 PM", activity: "Gamcheon Artistic Village", desc: "Walk the lanes between painted houses and small galleries." },
+      { time: "07:30 PM", activity: "Gwangan Bridge at night", desc: "See the lights of the bridge from Gwangalli Beach." },
     ],
     gourmet: [
-      { time: "09:00 AM", activity: "Warm Pork Broth Rice Bowl", desc: "Dine on hearty Dwaeji Gukbap, Busan's ultimate hangover comfort dish." },
-      { time: "01:30 PM", activity: "Ssiat Hotteok in BIFF Square", desc: "Chew on a hot brown sugar pancake stuffed with roasted pumpkin and sunflower seeds." },
-      { time: "06:30 PM", activity: "Grilled Clams on Taejongdae Pebbles", desc: "Roast fresh scallops with butter and hot sauce over roaring open-flame grills." },
+      { time: "09:00 AM", activity: "Warm Pork Broth Rice Bowl", desc: "Have dwaeji gukbap, the pork and rice soup Busan is known for." },
+      { time: "01:30 PM", activity: "Ssiat Hotteok in BIFF Square", desc: "Try a hot pancake filled with brown sugar and seeds." },
+      { time: "06:30 PM", activity: "Grilled Clams on Taejongdae Pebbles", desc: "Grill shellfish with butter and hot sauce by the sea." },
     ],
   },
 };
@@ -159,8 +159,8 @@ export default function PlacesView() {
       <Block title={t("Good to know")}>
         <Facts rows={[
           [t("Best Time to Visit"), currentCity.travelTips.bestTime],
-          [t("Must-Try Gourmet"), currentCity.travelTips.mustTry],
-          [t("Hidden Gem"), currentCity.travelTips.hiddenGem],
+          [t("What to eat"), currentCity.travelTips.mustTry],
+          [t("Less known"), currentCity.travelTips.hiddenGem],
         ]} />
       </Block>
 
