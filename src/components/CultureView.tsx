@@ -2,8 +2,8 @@ import { useState } from "react";
 import { CULTURE_CATEGORIES, CULTURE_ITEMS, HANGUL_CONCEPTS, CARD_STYLES } from "../data";
 import { useTranslatedData, useTranslation } from "../context/LanguageContext";
 import EditorialArticles from "./EditorialArticles";
-import Photo from "./Photo";
-import { imageLabel, realPhoto } from "../lib/images";
+import { PhotoFigure } from "./Photo";
+import { realPhoto } from "../lib/images";
 import { Block, buttonClass, choiceClass, fieldClass, linkClass, PageHead } from "./ui";
 
 export default function CultureView() {
@@ -61,12 +61,7 @@ export default function CultureView() {
                   {language !== "ko" && <p lang="ko" className="text-xl">{item.koreanName}</p>}
                 </div>
                 <div className="max-w-2xl space-y-3 leading-relaxed">
-                  {photo && (
-                    <figure>
-                      <Photo src={photo} alt={item.title} sizes="(min-width: 1024px) 42rem, 100vw" className="aspect-[3/2] w-full object-cover" />
-                      <figcaption className="mt-1 text-sm text-soft">{t(imageLabel(photo))}</figcaption>
-                    </figure>
-                  )}
+                  {photo && <PhotoFigure src={photo} alt={item.title} sizes="(min-width: 1024px) 42rem, 100vw" />}
                   <p className="text-lg">{item.details}</p>
                   <ul className="list-disc pl-5">{item.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
                   {item.tips && <p className="border-l-8 border-signal pl-4">{item.tips}</p>}

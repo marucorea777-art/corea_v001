@@ -763,7 +763,6 @@
  "Send a friend a Korean word": "გაუგზავნეთ მეგობარს კორეული სიტყვა",
  "Pick a word like jeong (정), add a name and make a Hangul card.": "აირჩიეთ სიტყვა, მაგალითად jeong (정), დაამატეთ სახელი და შექმენით ჰანგულის ბარათი.",
  "Make a card": "ბარათის შექმნა",
- "AI image": "AI სურათი",
  "Cheonggyecheon Stream, Seoul": "ჩონგეჩონის ნაკადული, სეული",
  "In Seoul, by subway": "სეულში, მეტროთი",
  "On now": "ახლა მიმდინარეობს",
@@ -992,7 +991,6 @@
  "Korean government website about Dokdo": "კორეის მთავრობის ვებგვერდი დოკდოს შესახებ",
  "Dokdo: how to visit Korea's easternmost islands": "დოკდო: როგორ ვესტუმროთ კორეის უკიდურეს აღმოსავლეთ კუნძულებს",
  "What Dokdo is, how to get there by ferry through Ulleungdo, and where to learn about it for free in Seoul.": "რა არის დოკდო, როგორ მოვხვდეთ იქ ბორნით ულლინგდოს გავლით და სად გავიგოთ მის შესახებ უფასოდ სეულში.",
- "We check festival dates and entry rules against official pages and show when we last checked. Pictures are stock photos of similar scenes and are labelled as such.": "ფესტივალების თარიღებსა და შესვლის წესებს ოფიციალურ გვერდებზე ვამოწმებთ და ვუთითებთ ბოლო შემოწმების დროს. ფოტოები მსგავსი სცენების სტოკ-ფოტოებია და შესაბამისად არის მონიშნული.",
  "Train or subway": "მატარებელი ან მეტრო",
  "Bus": "ავტობუსი",
  "From the station": "სადგურიდან",
@@ -1465,5 +1463,8 @@
  "Food": "საჭმელი",
  "Traditional crafts": "ტრადიციული ხელობა",
  "Film, music and TV": "კინო, მუსიკა და სერიალები",
- "Modern Korea": "თანამედროვე კორეა"
+ "Modern Korea": "თანამედროვე კორეა",
+ "Photo": "ფოტო",
+ "resized": "ზომა შეცვლილია",
+ "We check festival dates and entry rules against official pages and show when we last checked. Photos show the photographer and the licence. Stock photos of similar scenes are labelled as such.": "ფესტივალების თარიღებსა და შესვლის წესებს ოფიციალურ გვერდებზე ვამოწმებთ და ბოლო შემოწმების თარიღს ვუთითებთ. ფოტოებს ახლავს ავტორი და ლიცენზია. მსგავსი სცენების სტოკ ფოტოები შესაბამისად არის მონიშნული."
 }

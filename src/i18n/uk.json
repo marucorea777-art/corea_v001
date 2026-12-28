@@ -778,7 +778,6 @@
  "Send a friend a Korean word": "Надішліть другу корейське слово",
  "Pick a word like jeong (정), add a name and make a Hangul card.": "Оберіть слово, наприклад чон (정), додайте ім'я і створіть листівку на хангилі.",
  "Make a card": "Створити листівку",
- "AI image": "ШІ-ілюстрація",
  "Cheonggyecheon Stream, Seoul": "Струмок Чхонгечхон, Сеул",
  "In Seoul, by subway": "У Сеулі, на метро",
  "On now": "Триває зараз",
@@ -992,7 +991,6 @@
  "Korean government website about Dokdo": "Урядовий сайт Кореї про Токто",
  "Dokdo: how to visit Korea's easternmost islands": "Токто: як відвідати найсхідніші острови Кореї",
  "What Dokdo is, how to get there by ferry through Ulleungdo, and where to learn about it for free in Seoul.": "Що таке Токто, як дістатися туди поромом через Уллиндо й де дізнатися про острови безкоштовно в Сеулі.",
- "We check festival dates and entry rules against official pages and show when we last checked. Pictures are stock photos of similar scenes and are labelled as such.": "Ми звіряємо дати фестивалів і правила входу з офіційними сторінками та вказуємо дату останньої перевірки. Ілюстрації — це стокові фото схожих сцен із відповідними позначками.",
  "Train or subway": "Потяг або метро",
  "Bus": "Автобус",
  "From the station": "Від станції",
@@ -1465,5 +1463,8 @@
  "Food": "Їжа",
  "Traditional crafts": "Традиційні ремесла",
  "Film, music and TV": "Кіно, музика та серіали",
- "Modern Korea": "Сучасна Корея"
+ "Modern Korea": "Сучасна Корея",
+ "Photo": "Фото",
+ "resized": "розмір змінено",
+ "We check festival dates and entry rules against official pages and show when we last checked. Photos show the photographer and the licence. Stock photos of similar scenes are labelled as such.": "Ми звіряємо дати фестивалів і правила входу з офіційними сторінками та вказуємо дату останньої перевірки. Під фотографіями зазначено автора й ліцензію. Стокові фото схожих сцен позначено окремо."
 }

@@ -748,7 +748,6 @@
  "Send a friend a Korean word": "Envoyez un mot coréen à un ami",
  "Pick a word like jeong (정), add a name and make a Hangul card.": "Choisissez un mot comme jeong (정), ajoutez un prénom et créez une carte en hangeul.",
  "Make a card": "Créer une carte",
- "AI image": "Image IA",
  "Cheonggyecheon Stream, Seoul": "Ruisseau Cheonggyecheon, Séoul",
  "In Seoul, by subway": "À Séoul, en métro",
  "On now": "En cours",
@@ -966,7 +965,6 @@
  "Korean government website about Dokdo": "Site du gouvernement coréen sur Dokdo",
  "Dokdo: how to visit Korea's easternmost islands": "Dokdo : comment visiter les îles les plus à l'est de la Corée",
  "What Dokdo is, how to get there by ferry through Ulleungdo, and where to learn about it for free in Seoul.": "Ce qu'est Dokdo, comment s'y rendre en ferry via Ulleungdo et où en savoir plus gratuitement à Séoul.",
- "We check festival dates and entry rules against official pages and show when we last checked. Pictures are stock photos of similar scenes and are labelled as such.": "Nous vérifions les dates des festivals et les conditions d'entrée sur les sites officiels et indiquons la date de dernière vérification. Les images sont des photos d'illustration de scènes similaires et sont indiquées comme telles.",
  "Train or subway": "Train ou métro",
  "Bus": "Bus",
  "From the station": "Depuis la gare",
@@ -1439,5 +1437,8 @@
  "Food": "Cuisine",
  "Traditional crafts": "Artisanat traditionnel",
  "Film, music and TV": "Films, musique et séries",
- "Modern Korea": "La Corée d'aujourd'hui"
+ "Modern Korea": "La Corée d'aujourd'hui",
+ "Photo": "Photo",
+ "resized": "redimensionnée",
+ "We check festival dates and entry rules against official pages and show when we last checked. Photos show the photographer and the licence. Stock photos of similar scenes are labelled as such.": "Nous vérifions les dates des festivals et les règles d'entrée sur les pages officielles et indiquons la date de la dernière vérification. Le nom du photographe et la licence figurent sous les photos. Les photos de banque d'images montrant des scènes similaires sont signalées."
 }

@@ -438,7 +438,6 @@
  "Send a friend a Korean word": "친구에게 한국어 단어 보내기",
  "Pick a word like jeong (정), add a name and make a Hangul card.": "정(情) 같은 단어를 고르고 이름을 넣어 한글 카드를 만들어 보세요.",
  "Make a card": "카드 만들기",
- "AI image": "AI 이미지",
  "Cheonggyecheon Stream, Seoul": "서울 청계천",
  "In Seoul, by subway": "서울, 지하철 이용",
  "On now": "진행 중",
@@ -646,7 +645,6 @@
  "Korean government website about Dokdo": "독도 관련 한국 정부 웹사이트",
  "Dokdo: how to visit Korea's easternmost islands": "독도: 한국 최동단 섬 가는 법",
  "What Dokdo is, how to get there by ferry through Ulleungdo, and where to learn about it for free in Seoul.": "독도가 어떤 곳인지, 울릉도를 거쳐 배로 가는 방법, 서울에서 무료로 알아보는 곳을 정리했어요.",
- "We check festival dates and entry rules against official pages and show when we last checked. Pictures are stock photos of similar scenes and are labelled as such.": "축제 일정과 입장 규정은 공식 페이지와 대조해 확인하고, 마지막 확인 날짜도 함께 표시해요. 사진은 비슷한 장면의 스톡 사진이며, 별도로 표기해 두었어요.",
  "Train or subway": "기차 또는 지하철",
  "Bus": "버스",
  "From the station": "역에서",
@@ -954,5 +952,8 @@
  "Food": "음식",
  "Traditional crafts": "전통 공예",
  "Film, music and TV": "영화·음악·드라마",
- "Modern Korea": "오늘날의 한국"
+ "Modern Korea": "오늘날의 한국",
+ "Photo": "사진",
+ "resized": "크기 조정",
+ "We check festival dates and entry rules against official pages and show when we last checked. Photos show the photographer and the licence. Stock photos of similar scenes are labelled as such.": "축제 일정과 입장 규정은 공식 페이지와 대조해 확인하고, 마지막 확인 날짜도 함께 표시해요. 사진에는 촬영자와 이용 조건을 적었어요. 비슷한 장면의 스톡 사진은 따로 표시했어요."
 }

@@ -370,7 +370,7 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
           </h3>
           <p className="leading-relaxed">
             <Translate>
-              We check festival dates and entry rules against official pages and show when we last checked. Pictures are stock photos of similar scenes and are labelled as such.
+              We check festival dates and entry rules against official pages and show when we last checked. Photos show the photographer and the licence. Stock photos of similar scenes are labelled as such.
             </Translate>
           </p>
         </div>

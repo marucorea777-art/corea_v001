@@ -1,5 +1,5 @@
 import { Palace, HeritageItem, TimelineItem, CultureCategory, CultureItem, Destination, Festival, HangulConcept, CardStyle } from "./types";
-import { img } from "./lib/images";
+import { img, photo } from "./lib/images";
 
 export const PALACES: Palace[] = [
   {
@@ -9,7 +9,7 @@ export const PALACES: Palace[] = [
     founded: "1395",
     description: "The main palace of the Joseon dynasty, built in 1395 in the north of old Seoul. See the throne hall, Geunjeongjeon, and Gyeonghoeru, a pavilion that stands in a pond.",
     keyHighlight: "Guard-changing ceremony and Gyeonghoeru pavilion",
-    image: img("gyeongbokgung"),
+    image: photo("gyeongbok"),
     location: "Sajik-ro, Jongno-gu, Seoul",
     detailedTips: "Entry is free if you wear hanbok, and there are rental shops nearby. The guard-changing ceremony is at 10:00 and 14:00, every day except Tuesday."
   },
@@ -31,7 +31,7 @@ export const PALACES: Palace[] = [
     founded: "1593",
     description: "The palace where wooden halls stand next to Western-style stone buildings. It is a short walk from City Hall station.",
     keyHighlight: "Seokjojeon, the stone hall, and the path along the palace wall",
-    image: img("deoksugung"),
+    image: photo("deoksu"),
     location: "Sejong-daero, Jung-gu, Seoul",
     detailedTips: "Walk the path along the stone wall in autumn, when the ginkgo trees turn yellow. The palace stays open until 21:00."
   },
@@ -42,7 +42,7 @@ export const PALACES: Palace[] = [
     founded: "1483",
     description: "King Seongjong built it as a home for the older queens of the family. Its main hall, Myeongjeongjeon, is the oldest one left in Seoul's palaces.",
     keyHighlight: "Myeongjeongjeon hall and Chundangji pond",
-    image: img("changgyeonggung_palace_traditional"),
+    image: photo("changgyeong"),
     location: "Changgyeonggung-ro, Jongno-gu, Seoul",
     detailedTips: "It is quieter than the other palaces. In the evening the path around Chundangji pond is lit."
   },
@@ -316,11 +316,12 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Bukchon Hanok Village",
         desc: "A hillside of traditional houses between two palaces. People live here, so keep your voice down.",
-        image: img("bukchon_village")
+        image: photo("bukchon")
       },
       {
         name: "Dongdaemun Design Plaza (DDP)",
         desc: "A curved silver building by Zaha Hadid, with exhibitions, design shops and clothes markets nearby that stay open late.",
+        image: photo("ddp")
       }
     ]
   },
@@ -342,7 +343,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Seongsan Ilchulbong",
         desc: "A volcanic crater by the sea. The climb takes about 30 minutes, and many people go up for the sunrise.",
-        image: img("seongsan_crater")
+        image: photo("seongsan")
       },
       {
         name: "The Haenyeo Culture",
@@ -369,12 +370,12 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Donggung Palace & Wolji Pond",
         desc: "A palace pond with pavilions. Go after dark, when the lights reflect in the water.",
-        image: img("gyeongju_historic")
+        image: photo("wolji")
       },
       {
         name: "Cheomseongdae Observatory",
         desc: "A stone tower from the 7th century, used to watch the stars.",
-        image: img("cheomseongdae")
+        image: photo("cheomseong")
       }
     ]
   },
@@ -395,12 +396,13 @@ export const DESTINATIONS: Destination[] = [
     attractions: [
       {
         name: "Gamcheon Culture Village",
-        desc: "Painted houses on a steep hillside, with small galleries and narrow steps. People live here, so be quiet in the lanes."
+        desc: "Painted houses on a steep hillside, with small galleries and narrow steps. People live here, so be quiet in the lanes.",
+        image: photo("gamcheon")
       },
       {
         name: "Haedong Yonggungsa Temple",
         desc: "A Buddhist temple on the rocks by the sea. Most Korean temples are in the mountains.",
-        image: img("haedong_temple")
+        image: photo("yonggung")
       }
     ]
   }
@@ -505,7 +507,7 @@ export const FESTIVALS: Festival[] = [
     location: "Daehan Dawon Tea Plantation, Boseong, Jeollanam-do",
     dateRange: "Early May",
     description: "Pick, make and taste green tea in the tea fields of Boseong.",
-    image: img("boseong_tea_fields"),
+    image: photo("boseong"),
     highlight: "Walking through the emerald terraced green tea hills in morning mist",
     features: ["Tea leaf picking", "Tea ceremony class", "Green tea food"],
     month: 5
@@ -549,7 +551,7 @@ export const FESTIVALS: Festival[] = [
     location: "Namdaecheon Stream, Gangneung-si, Gangwon-do",
     dateRange: "May – June (5th day of 5th lunar month)",
     description: "A holiday on the fifth day of the fifth lunar month, usually in June, with rituals, mask plays and a market. UNESCO lists it as living heritage.",
-    image: img("hanbok_court"),
+    image: photo("danoje"),
     highlight: "Authentic UNESCO shamanic rituals and Gwanno silent masked drama",
     features: ["Shaman rituals and music", "Korean wrestling (ssireum)", "Surichwi rice cakes"],
     month: 6
@@ -621,7 +623,7 @@ export const FESTIVALS: Festival[] = [
     location: "Hahoe Folk Village, Andong, Gyeongsangbuk-do",
     dateRange: "Late September – Early October",
     description: "Mask dances from Korea and other countries, in the town and in Hahoe village.",
-    image: img("andong_mask_dance"),
+    image: photo("andong"),
     highlight: "Traditional Hahoe Pyolshin Gut Talchum comedy ritual",
     features: ["Mask making", "Mask dances", "Fire display in Hahoe village"],
     month: 10
@@ -636,7 +638,7 @@ export const FESTIVALS: Festival[] = [
     location: "Nam River & Jinjuseong Fortress, Jinju-si",
     dateRange: "October",
     description: "Lanterns on the Nam River, below the walls of Jinju fortress.",
-    image: img("jinju_yudeung_festival"),
+    image: photo("jinju"),
     highlight: "Walking across the lantern-lit pontoon bridges of the Nam River",
     features: ["Floating a wish lantern", "Lantern displays", "Walking across the river on a floating bridge"],
     month: 10
@@ -681,7 +683,7 @@ export const FESTIVALS: Festival[] = [
     location: "Gwangalli Beach, Busan",
     dateRange: "Early November",
     description: "Fireworks over the sea at Gwangalli Beach and Gwangan Bridge.",
-    image: img("busan_gwangan_bridge"),
+    image: photo("busanfw"),
     highlight: "The 1km Niagara fireworks cascade dropping from Gwangan Bridge into the sea",
     features: ["Bridge lights", "Fireworks with music", "Views from the beach and hills"],
     month: 11
@@ -740,7 +742,7 @@ export const FESTIVALS: Festival[] = [
     location: "Cheonggyecheon Stream, Seoul",
     dateRange: "Mid-December – January",
     description: "Lanterns along Cheonggyecheon stream in the centre of Seoul. Free to visit.",
-    image: img("seoul_lantern_festival"),
+    image: photo("lantern"),
     highlight: "Cheonggyecheon illuminated pathway strolls in crisp winter air",
     features: ["Paper lanterns", "LED displays", "Winter food stalls"],
     month: 12
@@ -755,7 +757,7 @@ export const FESTIVALS: Festival[] = [
     location: "Hwacheon-stream, Hwacheon-gun, Gangwon-do",
     dateRange: "January",
     description: "Fish for sancheoneo, a freshwater fish in the salmon family, through the ice in Hwacheon.",
-    image: img("hwacheon_ice_festival"),
+    image: photo("hwacheon"),
     highlight: "Catching fresh mountain trout on a frozen river and grilling it on-site",
     features: ["Ice fishing", "Ice sleds and slides", "Ice sculptures"],
     month: 1
@@ -798,7 +800,7 @@ export const FESTIVALS: Festival[] = [
     location: "Taebaeksan National Park, Gangwon-do",
     dateRange: "Late January – Early February",
     description: "Snow sculptures at Taebaeksan National Park.",
-    image: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?q=80&w=1200&auto=format&fit=crop",
+    image: photo("taebaek"),
     highlight: "Massive scale snow sculpture park set in snowy mountain peaks",
     features: ["Snow sculptures", "Igloo cafe", "Winter hike on Taebaeksan"],
     month: 1

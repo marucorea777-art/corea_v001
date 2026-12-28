@@ -779,7 +779,6 @@
  "Send a friend a Korean word": "送朋友一个韩语词",
  "Pick a word like jeong (정), add a name and make a Hangul card.": "选一个像 jeong (정) 这样的词，加上名字，制作一张韩文卡片。",
  "Make a card": "制作卡片",
- "AI image": "AI 图片",
  "Cheonggyecheon Stream, Seoul": "首尔清溪川",
  "In Seoul, by subway": "首尔市内，乘地铁可达",
  "On now": "正在进行",
@@ -996,7 +995,6 @@
  "Korean government website about Dokdo": "韩国政府独岛官网",
  "Dokdo: how to visit Korea's easternmost islands": "独岛：如何前往韩国最东端的岛屿",
  "What Dokdo is, how to get there by ferry through Ulleungdo, and where to learn about it for free in Seoul.": "介绍独岛概况、如何经由郁陵岛乘渡轮前往，以及在首尔免费了解独岛的去处。",
- "We check festival dates and entry rules against official pages and show when we last checked. Pictures are stock photos of similar scenes and are labelled as such.": "我们会对照官方页面核对节庆日期和入场规则，并标注最后核对时间。配图为类似场景的图库照片，均已注明。",
  "Train or subway": "火车或地铁",
  "Bus": "巴士",
  "From the station": "从车站出发",
@@ -1469,5 +1467,8 @@
  "Food": "美食",
  "Traditional crafts": "传统工艺",
  "Film, music and TV": "电影、音乐和电视剧",
- "Modern Korea": "现代韩国"
+ "Modern Korea": "现代韩国",
+ "Photo": "照片",
+ "resized": "已调整尺寸",
+ "We check festival dates and entry rules against official pages and show when we last checked. Photos show the photographer and the licence. Stock photos of similar scenes are labelled as such.": "我们会对照官方页面核实节庆日期和入场规定，并标明最近一次核实的日期。照片均注明摄影者和许可协议。使用类似场景的图库照片时会另行标注。"
 }

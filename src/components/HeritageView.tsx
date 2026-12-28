@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { PALACES, HERITAGE_ITEMS, TIMELINE } from "../data";
-import { imageLabel, realPhoto } from "../lib/images";
+import { realPhoto } from "../lib/images";
 import { useTranslatedData, useTranslation } from "../context/LanguageContext";
 import { PageLink } from "../context/NavContext";
 import EditorialArticles from "./EditorialArticles";
-import Photo from "./Photo";
+import { PhotoFigure } from "./Photo";
 import { Block, choiceClass, linkClass, PageHead } from "./ui";
 
 const CATEGORIES = ["All", "Artifact", "Architecture", "Living Heritage", "Natural Heritage"] as const;
@@ -31,12 +31,7 @@ export default function HeritageView() {
                   <p className="text-soft">{palace.location}</p>
                 </div>
                 <div className="max-w-2xl space-y-3 leading-relaxed">
-                  {photo && (
-                    <figure>
-                      <Photo src={photo} alt={palace.name} sizes="(min-width: 1024px) 42rem, 100vw" className="aspect-[3/2] w-full object-cover" />
-                      <figcaption className="mt-1 text-sm text-soft">{t(imageLabel(photo))}</figcaption>
-                    </figure>
-                  )}
+                  {photo && <PhotoFigure src={photo} alt={palace.name} sizes="(min-width: 1024px) 42rem, 100vw" />}
                   <p className="text-lg">{palace.description}</p>
                   <p><strong>{t("Key Highlights")}:</strong> {palace.keyHighlight}</p>
                   <p className="border-l-8 border-signal pl-4">{palace.detailedTips}</p>

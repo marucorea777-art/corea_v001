@@ -2,8 +2,8 @@ import { useState } from "react";
 import { DESTINATIONS } from "../data";
 import { useTranslatedData, useTranslation } from "../context/LanguageContext";
 import EditorialArticles from "./EditorialArticles";
-import Photo from "./Photo";
-import { imageLabel, realPhoto } from "../lib/images";
+import { PhotoFigure } from "./Photo";
+import { realPhoto } from "../lib/images";
 import { Block, choiceClass, Facts, PageHead } from "./ui";
 
 const ITINERARIES: Record<string, Record<string, { time: string; activity: string; desc: string }[]>> = {
@@ -127,12 +127,7 @@ export default function PlacesView() {
                 <h3 className="text-xl font-bold md:text-2xl">{place.name}</h3>
                 <div className="max-w-2xl">
                   <p className="leading-relaxed">{place.desc}</p>
-                  {photo && (
-                    <figure className="mt-4">
-                      <Photo src={photo} alt={place.name} sizes="(min-width: 768px) 42rem, 100vw" className="aspect-[3/2] w-full object-cover" />
-                      <figcaption className="mt-1 text-sm text-soft">{t(imageLabel(photo))}</figcaption>
-                    </figure>
-                  )}
+                  {photo && <PhotoFigure src={photo} alt={place.name} sizes="(min-width: 768px) 42rem, 100vw" className="mt-4" />}
                 </div>
               </li>
             );

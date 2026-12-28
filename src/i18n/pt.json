@@ -752,7 +752,6 @@
  "Send a friend a Korean word": "Envie uma palavra coreana para um amigo",
  "Pick a word like jeong (정), add a name and make a Hangul card.": "Escolha uma palavra como jeong (정), coloque um nome e crie um cartão em Hangul.",
  "Make a card": "Criar cartão",
- "AI image": "Imagem por IA",
  "Cheonggyecheon Stream, Seoul": "Riacho Cheonggyecheon, Seul",
  "In Seoul, by subway": "Em Seul, de metrô",
  "On now": "Acontecendo agora",
@@ -969,7 +968,6 @@
  "Korean government website about Dokdo": "Site do governo coreano sobre Dokdo",
  "Dokdo: how to visit Korea's easternmost islands": "Dokdo: como visitar as ilhas mais a leste da Coreia",
  "What Dokdo is, how to get there by ferry through Ulleungdo, and where to learn about it for free in Seoul.": "O que é Dokdo, como chegar de balsa passando por Ulleungdo e onde conhecer mais sobre o local de graça em Seul.",
- "We check festival dates and entry rules against official pages and show when we last checked. Pictures are stock photos of similar scenes and are labelled as such.": "Conferimos datas de festivais e regras de entrada em páginas oficiais e indicamos quando foi a última verificação. As fotos são de bancos de imagens, mostram cenas parecidas e estão identificadas como tal.",
  "Train or subway": "Trem ou metrô",
  "Bus": "Ônibus",
  "From the station": "Da estação",
@@ -1442,5 +1440,8 @@
  "Food": "Comida",
  "Traditional crafts": "Artesanato tradicional",
  "Film, music and TV": "Filmes, música e séries",
- "Modern Korea": "A Coreia de hoje"
+ "Modern Korea": "A Coreia de hoje",
+ "Photo": "Foto",
+ "resized": "redimensionada",
+ "We check festival dates and entry rules against official pages and show when we last checked. Photos show the photographer and the licence. Stock photos of similar scenes are labelled as such.": "Conferimos as datas dos festivais e as regras de entrada nas páginas oficiais e mostramos quando foi a última verificação. As fotos trazem o nome do fotógrafo e a licença. As fotos de banco com cenas parecidas são identificadas."
 }

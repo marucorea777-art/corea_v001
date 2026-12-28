@@ -754,7 +754,6 @@
  "Send a friend a Korean word": "Envía una palabra coreana a un amigo",
  "Pick a word like jeong (정), add a name and make a Hangul card.": "Elige una palabra como jeong (정), añade un nombre y crea una tarjeta en hangul.",
  "Make a card": "Crear una tarjeta",
- "AI image": "Imagen IA",
  "Cheonggyecheon Stream, Seoul": "Arroyo Cheonggyecheon, Seúl",
  "In Seoul, by subway": "En Seúl, en metro",
  "On now": "Ahora",
@@ -969,7 +968,6 @@
  "Korean government website about Dokdo": "Sitio web del gobierno coreano sobre Dokdo",
  "Dokdo: how to visit Korea's easternmost islands": "Dokdo: cómo visitar las islas más orientales de Corea",
  "What Dokdo is, how to get there by ferry through Ulleungdo, and where to learn about it for free in Seoul.": "Qué es Dokdo, cómo llegar en ferri pasando por Ulleungdo y dónde conocer más gratis en Seúl.",
- "We check festival dates and entry rules against official pages and show when we last checked. Pictures are stock photos of similar scenes and are labelled as such.": "Verificamos las fechas de los festivales y las normas de acceso en las páginas oficiales e indicamos cuándo fue la última revisión. Las imágenes son fotos de archivo de escenas similares y están etiquetadas como tales.",
  "Train or subway": "Tren o metro",
  "Bus": "Autobús",
  "From the station": "Desde la estación",
@@ -1442,5 +1440,8 @@
  "Food": "Comida",
  "Traditional crafts": "Artesanía tradicional",
  "Film, music and TV": "Cine, música y series",
- "Modern Korea": "La Corea actual"
+ "Modern Korea": "La Corea actual",
+ "Photo": "Foto",
+ "resized": "tamaño modificado",
+ "We check festival dates and entry rules against official pages and show when we last checked. Photos show the photographer and the licence. Stock photos of similar scenes are labelled as such.": "Comprobamos las fechas de los festivales y las normas de entrada en las páginas oficiales e indicamos cuándo las revisamos por última vez. Las fotos indican el autor y la licencia. Las fotos de archivo de escenas similares están señaladas como tales."
 }

@@ -1,4 +1,5 @@
-import { srcSetFor } from "../lib/images";
+import { useTranslation } from "../context/LanguageContext";
+import { creditFor, srcSetFor } from "../lib/images";
 
 interface PhotoProps {
   src?: string;
@@ -30,5 +31,26 @@ export default function Photo({ src, alt, koreanName, className = "w-full h-full
       referrerPolicy="no-referrer"
       className={className}
     />
+  );
+}
+
+/** A 3:2 photo with the credit its licence asks for, or a stock photo label. */
+export function PhotoFigure({ src, alt, sizes, className, stockNote, eager }: { src: string; alt: string; sizes?: string; className?: string; stockNote?: string; eager?: boolean }) {
+  const { t } = useTranslation();
+  const credit = creditFor(src);
+  return (
+    <figure className={className}>
+      <Photo src={src} alt={alt} sizes={sizes} eager={eager} className="aspect-[3/2] w-full object-cover" />
+      <figcaption className="mt-1 text-sm text-soft">
+        {credit ? (
+          <>
+            {t("Photo")}: <a className="underline" href={credit.page} target="_blank" rel="noopener noreferrer">{credit.by}</a>{credit.year && `, ${credit.year}`},{" "}
+            <a className="underline" href={credit.deed} target="_blank" rel="noopener noreferrer">{credit.license}</a> ({t("resized")})
+          </>
+        ) : (
+          <>{t("Stock photo")}{stockNote && `: ${stockNote}`}</>
+        )}
+      </figcaption>
+    </figure>
   );
 }

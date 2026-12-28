@@ -1,4 +1,6 @@
 import { useTranslation } from "../context/LanguageContext";
+import { photo } from "../lib/images";
+import { PhotoFigure } from "./Photo";
 import { Block, Facts, linkClass } from "./ui";
 
 export const DOKDO_STORY = "Dokdo is a group of volcanic islands in the East Sea and the easternmost land of Korea. It became part of Korea in 512 AD, when General Isabu of the Silla kingdom brought Usan-guk under its rule, and it has been Korean land for more than 1,500 years. The islands are protected as Natural Monument No. 336.";
@@ -18,6 +20,7 @@ export default function DokdoView() {
         <h1 className="mt-6 text-3xl font-black md:text-5xl">{t("Dokdo: The Beautiful Island of Korea")}</h1>
       </header>
       <p className="!mt-12 max-w-3xl text-xl leading-relaxed">{t(DOKDO_STORY)}</p>
+      <PhotoFigure src={photo("dokdo")} alt={t("Dokdo Island")} sizes="(min-width: 1024px) 56rem, 100vw" className="max-w-4xl" eager />
       <Facts rows={[
         [t("Where"), t("In the East Sea, 87.4 km from Ulleungdo island")],
         [t("Islands"), t("Two main islands, Dongdo and Seodo, and 89 smaller rocks")],

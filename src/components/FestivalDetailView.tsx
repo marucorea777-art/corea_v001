@@ -3,11 +3,11 @@ import type { Festival } from "../types";
 import { FESTIVALS } from "../data";
 import { SCHEDULE } from "../schedule";
 import { byUpcoming, getStatus, koreaToday } from "../lib/season";
-import { imageLabel, realPhoto } from "../lib/images";
+import { realPhoto } from "../lib/images";
 import { useTranslation } from "../context/LanguageContext";
 import { PageLink } from "../context/NavContext";
 import Timetable, { useFestivalDates } from "./FestivalRow";
-import Photo from "./Photo";
+import { PhotoFigure } from "./Photo";
 import ShareButton from "./ShareButton";
 import { Block, buttonClass, Facts, linkClass } from "./ui";
 
@@ -770,12 +770,7 @@ export default function FestivalDetailView({ festival }: { festival: Festival })
 
       <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Block title={t("About the festival")}>
-          {photo && (
-            <figure className="mb-6">
-              <Photo src={photo} alt={t(festival.name)} sizes="(min-width: 1024px) 60vw, 100vw" className="aspect-[3/2] w-full object-cover" />
-              <figcaption className="mt-2 text-sm text-soft">{t(imageLabel(photo))}: {t("the picture does not show the actual event.")}</figcaption>
-            </figure>
-          )}
+          {photo && <PhotoFigure src={photo} alt={t(festival.name)} sizes="(min-width: 1024px) 60vw, 100vw" className="mb-6" stockNote={t("the picture does not show the actual event.")} />}
           <p className="whitespace-pre-line text-lg leading-relaxed">{t(guide.detailedStory)}</p>
           <ul className="mt-6 list-disc space-y-1 pl-5">
             {festival.features.map((feature) => <li key={feature}>{t(feature)}</li>)}

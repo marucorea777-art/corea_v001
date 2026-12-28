@@ -788,7 +788,6 @@
  "Send a friend a Korean word": "ส่งคำภาษาเกาหลีให้เพื่อน",
  "Pick a word like jeong (정), add a name and make a Hangul card.": "เลือกคำอย่าง jeong (정) ใส่ชื่อ แล้วทำเป็นการ์ดฮันกึลได้เลย",
  "Make a card": "ทำการ์ด",
- "AI image": "ภาพ AI",
  "Cheonggyecheon Stream, Seoul": "คลองชองกเยชอน โซล",
  "In Seoul, by subway": "ในโซล เดินทางด้วยรถไฟใต้ดิน",
  "On now": "กำลังจัดอยู่",
@@ -997,7 +996,6 @@
  "Korean government website about Dokdo": "เว็บไซต์รัฐบาลเกาหลีเกี่ยวกับเกาะด็อกโด",
  "Dokdo: how to visit Korea's easternmost islands": "เกาะด็อกโด: วิธีเดินทางไปหมู่เกาะที่อยู่ทางตะวันออกสุดของเกาหลี",
  "What Dokdo is, how to get there by ferry through Ulleungdo, and where to learn about it for free in Seoul.": "รู้จักเกาะด็อกโด วิธีนั่งเรือเฟอร์รีผ่านเกาะอุลลึงโด และสถานที่เรียนรู้เรื่องเกาะนี้ได้ฟรีในโซล",
- "We check festival dates and entry rules against official pages and show when we last checked. Pictures are stock photos of similar scenes and are labelled as such.": "เราตรวจสอบวันจัดงานและเงื่อนไขการเข้าชมจากเว็บไซต์ทางการ พร้อมแสดงวันที่ตรวจสอบล่าสุด รูปภาพเป็นภาพสต็อกของบรรยากาศใกล้เคียงและมีป้ายกำกับระบุไว้",
  "Train or subway": "รถไฟหรือรถไฟใต้ดิน",
  "Bus": "รถบัส",
  "From the station": "จากสถานี",
@@ -1470,5 +1468,8 @@
  "Food": "อาหาร",
  "Traditional crafts": "งานหัตถกรรมดั้งเดิม",
  "Film, music and TV": "ภาพยนตร์ เพลง และละคร",
- "Modern Korea": "เกาหลียุคใหม่"
+ "Modern Korea": "เกาหลียุคใหม่",
+ "Photo": "ภาพถ่าย",
+ "resized": "ปรับขนาดแล้ว",
+ "We check festival dates and entry rules against official pages and show when we last checked. Photos show the photographer and the licence. Stock photos of similar scenes are labelled as such.": "เราตรวจสอบวันจัดเทศกาลและกฎการเข้าชมกับหน้าเว็บทางการ และแสดงวันที่ตรวจสอบล่าสุด ภาพถ่ายระบุชื่อผู้ถ่ายและสัญญาอนุญาต ส่วนภาพสต็อกของฉากที่คล้ายกันจะมีป้ายกำกับไว้"
 }
