@@ -50,11 +50,6 @@ export default function App({ initialRoute, initialDictionary, onMissing }: AppP
   }, [show]);
 
   const setLanguage = useCallback((lang: LanguageCode) => {
-    try {
-      localStorage.setItem("corea_labs_lang", lang);
-    } catch {
-      // Private mode: the choice still lives in the URL.
-    }
     navigate({ ...route, lang });
   }, [navigate, route]);
 
