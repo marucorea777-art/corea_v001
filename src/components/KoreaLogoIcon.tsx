@@ -3,7 +3,7 @@ export default function KoreaLogoIcon({ className = "w-8 h-8" }: { className?: s
     <div className={`relative flex items-center justify-center shrink-0 ${className}`}>
       <svg
         viewBox="0 0 100 100"
-        className="w-full h-full group-hover:scale-105 transition-transform duration-300 ease-out drop-shadow-xs"
+        className="w-full h-full"
         xmlns="http://www.w3.org/2000/svg"
         aria-label="대한민국 태극 문양 (Taegeuk)"
       >

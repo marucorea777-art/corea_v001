@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { Landmark, Utensils, Wand2 } from "lucide-react";
 import { CULTURE_CATEGORIES, CULTURE_ITEMS, HANGUL_CONCEPTS, CARD_STYLES } from "../data";
-import { useTranslatedData, useTranslation, Translate } from "../context/LanguageContext";
+import { useTranslatedData, useTranslation } from "../context/LanguageContext";
 import EditorialArticles from "./EditorialArticles";
 import Photo from "./Photo";
+import { imageLabel, realPhoto } from "../lib/images";
+import { Block, buttonClass, choiceClass, fieldClass, linkClass, PageHead } from "./ui";
 
 export default function CultureView() {
   const { language, t } = useTranslation();
@@ -36,312 +36,89 @@ export default function CultureView() {
   };
 
   return (
-    <div className="space-y-12">
-      {/* Page Header */}
-      <section className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 bg-rose-100 text-rose-950 border border-rose-200/50 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider">
-          <Utensils className="w-3 h-3 text-rose-700" />
-          <Translate>The Pulse of Korea: Living Culture</Translate>
-        </div>
-        <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-stone-900">
-          <Translate>Where Ancient Soul Meets Future Vision</Translate>
-        </h1>
-        <p className="text-sm md:text-base text-stone-500 font-sans leading-relaxed">
-          <Translate>From the deep wisdom of slow fermented cuisine to hyper-synchronized performances and smart-city robotic futures.</Translate>
-        </p>
-      </section>
+    <div className="space-y-16 md:space-y-24">
+      <PageHead title={t("Korean food and culture")}><p>{t("What to eat, what to look at and what the words mean.")}</p></PageHead>
 
-      {/* Culture Category Navigator */}
-      <section className="space-y-6">
-        <div className="flex flex-wrap gap-2 justify-center">
+      <section className="!mt-8">
+        <div className="flex flex-wrap gap-2">
           {translatedCategories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`px-5 py-3 rounded-2xl text-xs font-medium transition-all flex items-center gap-2 cursor-pointer border ${
-                activeCategory === cat.id
-                  ? "bg-stone-900 text-white border-stone-950 shadow-md scale-102"
-                  : "bg-white text-stone-600 hover:text-stone-950 border-stone-200/60"
-              }`}
-            >
-              <span>{cat.title}</span>
-            </button>
+            <button key={cat.id} type="button" aria-pressed={activeCategory === cat.id} onClick={() => setActiveCategory(cat.id)} className={choiceClass(activeCategory === cat.id)}>{cat.title}</button>
           ))}
         </div>
-
-        {/* Selected Category Intro Banner */}
         {activeCategoryData && (
-          <motion.div
-            layout
-            key={activeCategoryData.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="relative rounded-3xl overflow-hidden bg-stone-950 text-white p-6 md:p-10 flex flex-col justify-end min-h-[220px] md:min-h-[260px] border border-stone-800"
-          >
-            <div className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity" style={{ backgroundImage: `url(${activeCategoryData.coverImage})` }} />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-            
-            <div className="relative z-10 max-w-xl space-y-2">
-              <span className="text-xs font-mono tracking-widest text-amber-400 uppercase"><Translate>Interactive Capsule</Translate></span>
-              <h2 className="text-xl md:text-2xl font-display font-bold leading-tight">{t(activeCategoryData.title)}</h2>
-              <p className="text-sm font-sans text-stone-300 leading-relaxed">
-                {t(activeCategoryData.intro)}
-              </p>
-            </div>
-          </motion.div>
+          <>
+            <h2 className="mt-10 text-2xl font-black md:text-4xl">{activeCategoryData.title}</h2>
+            <p className="mt-3 max-w-3xl text-lg leading-relaxed">{activeCategoryData.intro}</p>
+          </>
         )}
+        <ul className="mt-6 border-t-2 border-ink">
+          {filteredItems.map((item) => {
+            const photo = realPhoto(item.image);
+            return (
+              <li key={item.id} className="grid gap-x-12 gap-y-3 border-b border-line py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                <div>
+                  <h3 className="text-2xl font-black md:text-3xl">{item.title}</h3>
+                  {language !== "ko" && <p lang="ko" className="text-xl">{item.koreanName}</p>}
+                </div>
+                <div className="max-w-2xl space-y-3 leading-relaxed">
+                  {photo && (
+                    <figure>
+                      <Photo src={photo} alt={item.title} sizes="(min-width: 1024px) 42rem, 100vw" className="aspect-[3/2] w-full object-cover" />
+                      <figcaption className="mt-1 text-sm text-soft">{t(imageLabel(photo))}</figcaption>
+                    </figure>
+                  )}
+                  <p className="text-lg">{item.details}</p>
+                  <ul className="list-disc pl-5">{item.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+                  {item.tips && <p className="border-l-8 border-signal pl-4">{item.tips}</p>}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
-      {/* Category Sub Items Grid */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {filteredItems.map((item) => (
-          <motion.div
-            key={item.id}
-            className="bg-white rounded-3xl border border-stone-200/60 overflow-hidden shadow-2xs flex flex-col justify-between"
-          >
+      <Block title={t("Make a Hangul card")} intro={t("Choose a word, add a name and a short message.")}>
+        <div className="grid gap-10 lg:grid-cols-2">
+          <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); setCardGenerated(true); }}>
             <div>
-              <div className="relative h-44 overflow-hidden">
-                <Photo src={item.image} alt={item.title} sizes="(min-width: 768px) 50vw, 100vw" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                <div className="absolute bottom-3 left-4 text-white">
-                  <h3 className="font-display font-bold text-base flex items-baseline gap-2">
-                    {t(item.title)}
-                    <span className="text-xs font-sans text-stone-300 font-normal">({item.koreanName})</span>
-                  </h3>
-                </div>
-              </div>
-              
-              <div className="p-5 space-y-4">
-                <p className="text-sm text-stone-600 leading-relaxed font-sans">
-                  {t(item.details)}
-                </p>
-
-                {/* Bullets */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {item.highlights.map((bullet, idx) => (
-                    <span key={idx} className="text-xs font-mono bg-stone-50 text-stone-700 px-2.5 py-1 rounded-md border border-stone-100">
-                      • {t(bullet)}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {item.tips && (
-              <div className="mx-5 mb-5 p-3 rounded-xl bg-amber-50/50 border border-amber-100 text-xs text-stone-600 font-sans flex gap-2">
-                <span className="font-semibold text-amber-800 uppercase shrink-0 font-mono"><Translate>INSIDER TIP</Translate>:</span>
-                <p>{t(item.tips)}</p>
-              </div>
-            )}
-          </motion.div>
-        ))}
-      </section>
-
-      {/* Interactive Concept Calligraphy & Card Generator */}
-      <section className="bg-stone-900 text-white rounded-3xl p-6 md:p-8 border border-stone-800 shadow-xl space-y-8 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl" />
-
-        <div className="space-y-1 relative z-10">
-          <span className="text-xs font-mono tracking-widest text-amber-400 uppercase"><Translate>Living Art Laboratory</Translate></span>
-          <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight text-white flex items-center gap-2">
-            <Wand2 className="w-5 h-5 text-amber-400" />
-            <Translate>Traditional Calligraphy & Card Creator</Translate>
-          </h2>
-          <p className="text-sm text-stone-400"><Translate>Craft a beautifully styled visual greeting postcard featuring an ancient Korean philosophical concept.</Translate></p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10">
-          {/* Card Configurator Controls */}
-          <div className="lg:col-span-5 space-y-5">
-            {/* Step 1: Concept Selector */}
-            <div className="space-y-2">
-              <label className="text-xs font-mono tracking-wider text-stone-400 uppercase block"><Translate>1. Select Core Philosophy</Translate></label>
-              <div className="grid grid-cols-5 gap-1.5">
-                {translatedConcepts.map((concept, index) => (
-                  <button
-                    key={concept.hangul}
-                    onClick={() => {
-                      setSelectedConceptIndex(index);
-                      setCardGenerated(false);
-                    }}
-                    className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
-                      selectedConcept.hangul === concept.hangul
-                        ? "bg-amber-400 text-stone-950 border-amber-400 font-bold"
-                        : "bg-stone-800 text-stone-300 border-stone-700/60 hover:bg-stone-700"
-                    }`}
-                  >
-                    <span className="text-lg block font-display">{concept.hangul}</span>
-                    <span className="text-xs block opacity-80 mt-0.5">{concept.romanization}</span>
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                {translatedConcepts.map((concept, i) => (
+                  <button key={concept.hangul} type="button" aria-pressed={selectedConceptIndex === i} onClick={() => { setSelectedConceptIndex(i); setCardGenerated(false); }} className={`${choiceClass(selectedConceptIndex === i)} py-2`}>
+                    <span lang="ko" className="block text-2xl font-black">{concept.hangul}</span>
+                    <span className="block text-sm font-normal">{concept.romanization}</span>
                   </button>
                 ))}
               </div>
-              <p className="text-sm text-stone-400 leading-relaxed mt-1 italic">
-                "{t(selectedConcept.meaning)}": {t(selectedConcept.poeticDescription)}
-              </p>
+              <p className="mt-3 leading-relaxed"><strong>{selectedConcept.meaning}.</strong> {selectedConcept.poeticDescription}</p>
             </div>
-
-            {/* Step 2: Styling selector */}
-            <div className="space-y-2">
-              <label className="text-xs font-mono tracking-wider text-stone-400 uppercase block"><Translate>2. Select Traditional Palette</Translate></label>
-              <div className="grid grid-cols-2 gap-2">
-                {translatedStyles.map((style, index) => (
-                  <button
-                    key={style.id}
-                    onClick={() => {
-                      setSelectedStyleIndex(index);
-                      setCardGenerated(false);
-                    }}
-                    className={`px-3 py-2 rounded-xl text-left border text-xs transition-all flex items-center justify-between cursor-pointer ${
-                      selectedStyle.id === style.id
-                        ? "bg-stone-100 text-stone-950 border-stone-100 font-semibold"
-                        : "bg-stone-800 text-stone-300 border-stone-700/60 hover:bg-stone-700"
-                    }`}
-                  >
-                    <span>{t(style.name)}</span>
-                    <span className="w-2 h-2 rounded-full bg-amber-400" />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Step 3: Personalized Inputs */}
-            <div className="space-y-3 pt-1">
-              <div className="space-y-1.5">
-                <label className="text-xs font-mono tracking-wider text-stone-400 uppercase block"><Translate>3. Sender / Recipient Name</Translate></label>
-                <input
-                  type="text"
-                  maxLength={20}
-                  value={recipientName}
-                  onChange={(e) => {
-                    setRecipientName(e.target.value);
-                    setCardGenerated(false);
-                  }}
-                  placeholder={t("e.g., Dear Sophie") || "e.g., Dear Sophie"}
-                  className="w-full bg-stone-800/80 border border-stone-700 rounded-xl px-4 py-2.5 text-xs text-stone-100 placeholder-stone-500 focus:outline-none focus:border-stone-500 transition-colors"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-mono tracking-wider text-stone-400 uppercase block font-sans"><Translate>4. Heartfelt Greeting Note</Translate></label>
-                <textarea
-                  maxLength={70}
-                  value={customMessage}
-                  onChange={(e) => {
-                    setCustomMessage(e.target.value);
-                    setCardGenerated(false);
-                  }}
-                  placeholder={t("e.g., Wishing you a peaceful season full of warmth.") || "e.g., Wishing you a peaceful season full of warmth."}
-                  className="w-full bg-stone-800/80 border border-stone-700 rounded-xl px-4 py-2.5 text-xs text-stone-100 placeholder-stone-500 focus:outline-none focus:border-stone-500 transition-colors h-16 resize-none"
-                />
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setCardGenerated(true)}
-              disabled={!recipientName.trim()}
-              className="min-h-11 w-full rounded-xl bg-amber-400 font-semibold text-stone-950 hover:bg-amber-300 disabled:cursor-not-allowed disabled:bg-stone-800 disabled:text-stone-400 cursor-pointer"
-            >
-              {t("Make a card")}
-            </button>
-          </div>
-
-          {/* Interactive Card Canvas Preview */}
-          <div className="lg:col-span-7 flex items-center justify-center bg-stone-950 rounded-2xl p-4 min-h-[300px] border border-stone-800/60 relative">
-            <AnimatePresence mode="wait">
-              {!cardGenerated ? (
-                <motion.div
-                  key="empty-state"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="text-center p-6 space-y-2 text-stone-400 font-sans"
-                >
-                  <Landmark className="w-10 h-10 text-stone-700 mx-auto" />
-                  <h4 className="font-display font-semibold text-stone-300 text-sm"><Translate>Interactive Art Stage</Translate></h4>
-                  <p className="text-sm max-w-xs leading-relaxed mx-auto text-stone-500">
-                    <Translate>Input a name in the configurator, then click generate to craft your customized Hanji postcard on screen.</Translate>
-                  </p>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="card-preview"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.4, type: "spring" }}
-                  className="w-full max-w-sm"
-                >
-                  {/* The Postcard Card itself */}
-                  <div className={`rounded-2xl p-6 bg-gradient-to-b ${selectedStyle.bgGradient} ${selectedStyle.textColor} shadow-2xl relative aspect-[3/4] flex flex-col justify-between border border-white/10`}>
-                    
-                    {/* Top Row: Brand & Red Seal */}
-                    <div className="flex justify-between items-start">
-                      <div className="space-y-0.5">
-                        <span className="text-xs font-mono tracking-widest uppercase opacity-75">Corea Labs</span>
-                      </div>
-                      
-                      {/* Traditional Red Stamp (Do-jang) */}
-                      <div className="w-7 h-7 bg-red-600 rounded-sm border border-red-700 flex items-center justify-center text-white text-xs font-display font-extrabold tracking-tighter leading-none shadow-xs rotate-[-6deg]">
-                        <span className="rotate-[6deg]">한국<br/>국가</span>
-                      </div>
-                    </div>
-
-                    {/* Middle Row: Massive Calligraphy Display */}
-                    <div className="text-center py-4 space-y-2">
-                      <motion.h1 
-                        initial={{ scale: 0.8 }}
-                        animate={{ scale: 1 }}
-                        className={`text-6xl md:text-7xl font-bold tracking-normal ${selectedStyle.fontStyle}`}
-                      >
-                        {selectedConcept.hangul}
-                      </motion.h1>
-                      <div className="space-y-1">
-                        <div className="text-sm font-mono tracking-widest font-semibold uppercase opacity-90">
-                          {selectedConcept.romanization}
-                        </div>
-                        <div className="text-xs font-sans opacity-75 max-w-[200px] mx-auto leading-normal">
-                          {t(selectedConcept.meaning)}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Bottom Row: Personalized Note */}
-                    <div className="space-y-3 pt-4 border-t border-current/10 font-sans">
-                      <div className="text-xs font-semibold tracking-tight">
-                        {recipientName || <Translate>To You</Translate>}
-                      </div>
-                      
-                      <p className="text-sm leading-relaxed italic opacity-85 font-light line-clamp-2">
-                        {customMessage || (
-                          <span>
-                            <Translate>Wishing you a life filled with</Translate> '{selectedConcept.romanization}'—<Translate>the deep connections that make our shared human experience beautiful.</Translate>
-                          </span>
-                        )}
-                      </p>
-
-                      <div className="text-xs font-mono opacity-60 text-right">
-                        <Translate>Crafted under the Seoul Sky</Translate>
-                      </div>
-                    </div>
+            <select aria-label={t("2. Select Traditional Palette")} value={selectedStyleIndex} onChange={(e) => { setSelectedStyleIndex(Number(e.target.value)); setCardGenerated(false); }} className={`${fieldClass} w-full`}>
+              {translatedStyles.map((style, i) => <option key={style.id} value={i}>{style.name}</option>)}
+            </select>
+            <label className="block font-bold">{t("Name")}
+              <input type="text" required maxLength={20} value={recipientName} onChange={(e) => { setRecipientName(e.target.value); setCardGenerated(false); }} placeholder={t("e.g., Dear Sophie")} className={`${fieldClass} mt-1 w-full font-normal`} />
+            </label>
+            <label className="block font-bold">{t("Message")}
+              <textarea maxLength={70} rows={2} value={customMessage} onChange={(e) => { setCustomMessage(e.target.value); setCardGenerated(false); }} placeholder={t("e.g., Wishing you a peaceful season full of warmth.")} className={`${fieldClass} mt-1 w-full py-2 font-normal`} />
+            </label>
+            <button type="submit" disabled={!recipientName.trim()} className={buttonClass}>{t("Make a card")}</button>
+          </form>
+          <div aria-live="polite" className="flex min-h-80 items-center justify-center bg-mist p-6">
+            {cardGenerated ? (
+              <div className="w-full max-w-sm">
+                <div className={`flex aspect-[3/4] flex-col justify-between bg-gradient-to-b p-6 ${selectedStyle.bgGradient} ${selectedStyle.textColor}`}>
+                  <p className="font-bold">{recipientName}</p>
+                  <div className="text-center">
+                    <p lang="ko" className={`text-8xl font-bold ${selectedStyle.fontStyle}`}>{selectedConcept.hangul}</p>
+                    <p className="mt-3">{selectedConcept.romanization}: {selectedConcept.meaning}</p>
                   </div>
-
-                  {/* Actions under card */}
-                  <div className="flex gap-2.5 mt-4 justify-center">
-                    <button
-                      onClick={handleResetCard}
-                      className="px-4 py-2 bg-stone-800 text-stone-300 text-xs font-medium rounded-lg hover:bg-stone-700 transition-colors cursor-pointer"
-                    >
-                      <Translate>새로 만들기</Translate>
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  <p className="min-h-12 leading-relaxed">{customMessage}</p>
+                </div>
+                <button type="button" onClick={handleResetCard} className={`${linkClass} mt-3 cursor-pointer`}>{t("새로 만들기")}</button>
+              </div>
+            ) : <p lang="ko" className="text-9xl font-black">{selectedConcept.hangul}</p>}
           </div>
         </div>
-      </section>
+      </Block>
 
       <EditorialArticles category="culture" />
     </div>

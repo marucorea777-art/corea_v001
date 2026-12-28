@@ -1,5 +1,5 @@
-import { ExternalLink } from "lucide-react";
 import { useTranslation } from "../context/LanguageContext";
+import { linkClass, PageHead } from "./ui";
 
 interface Faq {
   q: string;
@@ -48,22 +48,19 @@ export const FAQS: Faq[] = [
 export default function FaqView() {
   const { t } = useTranslation();
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
-      <header className="space-y-3">
-        <h1 className="font-display text-3xl font-bold text-stone-900 md:text-5xl">{t("Questions travellers ask")}</h1>
-        <p className="text-lg text-stone-600">{t("Short answers to what visitors ask most. Rules change, so follow the official link before you travel.")}</p>
-        <p className="text-sm text-stone-500">{t("Checked on 27 December 2026")}</p>
-      </header>
-      <div className="space-y-4">
+    <div className="space-y-10">
+      <PageHead title={t("Questions travellers ask")}>
+        <p>{t("Short answers to what visitors ask most. Rules change, so follow the official link before you travel.")}</p>
+        <p className="text-base">{t("Checked on 27 December 2026")}</p>
+      </PageHead>
+      <div>
         {FAQS.map((faq) => (
-          <section key={faq.q} className="rounded-2xl border border-stone-200 bg-white p-6">
-            <h2 className="font-display text-xl font-bold text-stone-900">{t(faq.q)}</h2>
-            <p className="mt-2 leading-relaxed text-stone-700">{t(faq.a)}</p>
-            {faq.link && (
-              <a href={faq.link.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-1 font-semibold text-teal-800 underline underline-offset-4">
-                {t(faq.link.label)}<ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
-            )}
+          <section key={faq.q} className="grid gap-x-12 gap-y-2 border-b border-line py-7 first:pt-0 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <h2 className="text-xl font-bold md:text-2xl">{t(faq.q)}</h2>
+            <div className="max-w-2xl">
+              <p className="text-lg leading-relaxed">{t(faq.a)}</p>
+              {faq.link && <a href={faq.link.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-2`}>{t(faq.link.label)}</a>}
+            </div>
           </section>
         ))}
       </div>

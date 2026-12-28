@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
 import { FESTIVALS } from "../data";
 import { SCHEDULE } from "../schedule";
 import { byUpcoming, koreaToday } from "../lib/season";
 import { useTranslation } from "../context/LanguageContext";
-import FestivalCard from "./FestivalCard";
+import Timetable from "./FestivalRow";
+import { fieldClass as field, PageHead } from "./ui";
 
 const SEASONS = ["All", "Spring", "Summer", "Autumn", "Winter"];
 const REGIONS = ["All", "Seoul/Capital", "Gangwon", "Chungcheong", "Jeolla", "Gyeongsang", "Jeju"];
@@ -26,21 +26,11 @@ export default function FestivalsView() {
     ).sort((a, b) => byUpcoming(today)(SCHEDULE[a.id], SCHEDULE[b.id]));
   }, [query, season, region, t, today]);
 
-  const field = "min-h-11 rounded-xl border border-stone-300 bg-white px-3 text-base text-stone-900";
-
   return (
-    <div className="space-y-8">
-      <header className="max-w-3xl space-y-3">
-        <h1 className="font-display text-3xl font-bold text-stone-900 md:text-5xl">{t("Festivals in Korea")}</h1>
-        <p className="text-lg text-stone-600">{t("27 festivals through the year, with dates, prices and the way there by public transport.")}</p>
-      </header>
-
+    <div className="space-y-10">
+      <PageHead title={t("Festivals in Korea")}><p>{t("27 festivals through the year, with dates, prices and the way there by public transport.")}</p></PageHead>
       <form role="search" onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-3 md:flex-row">
-        <label className="relative flex-1">
-          <span className="sr-only">{t("Search festivals")}</span>
-          <Search className="pointer-events-none absolute left-3 top-3 h-5 w-5 text-stone-400" aria-hidden="true" />
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("Search festivals")} className={`${field} w-full pl-10`} />
-        </label>
+        <input type="search" aria-label={t("Search festivals")} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("Search festivals")} className={`${field} w-full md:flex-1`} />
         <select aria-label={t("Season")} value={season} onChange={(e) => setSeason(e.target.value)} className={field}>
           {SEASONS.map((s) => <option key={s} value={s}>{s === "All" ? t("All seasons") : t(s)}</option>)}
         </select>
@@ -48,13 +38,8 @@ export default function FestivalsView() {
           {REGIONS.map((r) => <option key={r} value={r}>{r === "All" ? t("All regions") : t(r)}</option>)}
         </select>
       </form>
-
-      {festivals.length ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {festivals.map((f) => <FestivalCard key={f.id} festival={f} today={today} />)}
-        </div>
-      ) : (
-        <p role="status" className="rounded-2xl bg-white p-8 text-stone-600">{t("No festivals match. Try another word, season or region.")}</p>
+      {festivals.length ? <Timetable festivals={festivals} today={today} /> : (
+        <p role="status" className="border-t-2 border-ink py-6 text-lg">{t("No festivals match. Try another word, season or region.")}</p>
       )}
     </div>
   );

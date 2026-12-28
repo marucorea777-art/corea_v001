@@ -52,7 +52,7 @@ export interface CultureItem {
 export interface Attraction {
   name: string;
   desc: string;
-  image: string;
+  image?: string;
 }
 
 export interface Destination {

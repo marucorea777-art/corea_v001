@@ -1,53 +1,22 @@
-import { Shield, FileText, Compass, ArrowLeft, Globe, CheckCircle2, ExternalLink, Lock, Cookie, Scale, Mail } from "lucide-react";
-import { Translate } from "../context/LanguageContext";
-import KoreaLogoIcon from "./KoreaLogoIcon";
+import { Translate, useTranslation } from "../context/LanguageContext";
+import { PageLink } from "../context/NavContext";
 
 interface LegalAndAboutViewProps {
   activePage: "privacy" | "terms" | "about";
   setActiveTab: (tab: string) => void;
 }
 
+const TABS = [["about", "About"], ["privacy", "Privacy"], ["terms", "Terms"]] as const;
+
 export default function LegalAndAboutViews({ activePage, setActiveTab }: LegalAndAboutViewProps) {
-  const navTabs = [
-    { id: "about" as const, label: "사이트 소개 (About)", icon: Compass },
-    { id: "privacy" as const, label: "개인정보처리방침 (Privacy Policy)", icon: Shield },
-    { id: "terms" as const, label: "이용약관 (Terms of Service)", icon: FileText },
-  ];
-
+  const { t } = useTranslation();
   return (
-    <div className="max-w-5xl mx-auto space-y-8 pb-16">
-      {/* Top Navigation & Back Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
-        <button
-          onClick={() => setActiveTab("home")}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-stone-600 hover:text-stone-900 transition-colors cursor-pointer self-start sm:self-auto"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span><Translate>홈으로 돌아가기</Translate></span>
-        </button>
-
-        <div className="flex flex-wrap items-center gap-1.5 bg-stone-100 p-1 rounded-xl border border-stone-200/60">
-          {navTabs.map((item) => {
-            const Icon = item.icon;
-            const isCurrent = activePage === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  isCurrent
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "text-stone-600 hover:text-stone-900 hover:bg-white/60"
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span><Translate>{item.label}</Translate></span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
+    <div className="max-w-3xl">
+      <nav aria-label={t("Site information")} className="mb-10 flex flex-wrap gap-x-6">
+        {TABS.map(([page, label]) => (
+          <PageLink key={page} page={page} aria-current={activePage === page ? "page" : undefined} className={`flex min-h-11 items-center border-b-4 font-bold ${activePage === page ? "border-ink" : "border-transparent hover:border-signal"}`}>{t(label)}</PageLink>
+        ))}
+      </nav>
       {activePage === "privacy" && <PrivacyPolicyContent setActiveTab={setActiveTab} />}
       {activePage === "terms" && <TermsOfServiceContent setActiveTab={setActiveTab} />}
       {activePage === "about" && <AboutSiteContent setActiveTab={setActiveTab} />}
@@ -57,34 +26,27 @@ export default function LegalAndAboutViews({ activePage, setActiveTab }: LegalAn
 
 function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) => void }) {
   return (
-    <article className="bg-white rounded-3xl border border-stone-200/80 shadow-xs overflow-hidden">
+    <article className="space-y-10 leading-relaxed">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900 text-white p-8 md:p-10 border-b border-stone-800">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-mono mb-4">
-          <Shield className="w-3.5 h-3.5" />
-          <span>PRIVACY POLICY · GDPR &amp; ADSENSE COMPLIANT</span>
-        </div>
-        <h1 className="font-display text-2xl md:text-4xl font-bold tracking-tight text-white">
+      <div >
+        <h1 className="text-4xl font-black leading-tight md:text-6xl">
           <Translate>개인정보처리방침 (Privacy Policy)</Translate>
         </h1>
-        <p className="text-stone-300 text-sm md:text-base mt-3 max-w-3xl leading-relaxed">
+        <p className="mt-3 leading-relaxed">
           <Translate>Corea Labs needs no account. This page explains what data the site and its advertising partner handle, and how to say no.</Translate>
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-stone-400 font-mono">
+        <div className="mt-4 flex-wrap">
           <span><Translate>시행일자: 2025년 1월 1일</Translate></span>
-          <span>•</span>
           <span><Translate>Last updated: 27 December 2026</Translate></span>
-          <span>•</span>
           <span><Translate>적용 도메인: https://corea-labs.com</Translate></span>
         </div>
       </div>
 
       {/* Policy Body */}
-      <div className="p-6 md:p-10 space-y-8 text-stone-700 text-sm leading-relaxed">
+      <div className="space-y-8 leading-relaxed">
         {/* Section 1 */}
         <section className="space-y-3">
-          <h2 className="text-lg font-display font-bold text-stone-900 flex items-center gap-2">
-            <Lock className="w-5 h-5 text-amber-600 shrink-0" />
+          <h2 className="text-2xl font-black">
             <span><Translate>제1조 (개인정보의 처리 목적 및 수집 항목)</Translate></span>
           </h2>
           <p>
@@ -92,7 +54,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
               본 사이트는 별도의 회원가입이나 로그인 절차 없이 전 세계 누구나 11개 언어로 대한민국의 문화유산, 전통문화, 추천 명소, 전국 축제, 입국·환전 가이드를 무료로 열람할 수 있는 개방형 정보 서비스입니다. 서비스 품질 향상 및 다국어 트래픽 통계를 위해 다음과 같은 비식별 기술 정보만이 자동으로 생성·수집될 수 있습니다.
             </Translate>
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 text-stone-600">
+          <ul className="list-disc pl-5 space-y-1.5">
             <li>
               <strong><Translate>자동 수집 항목:</Translate></strong>{" "}
               <Translate>Browser language, pages viewed and advertising cookies. Hangul cards you make stay on your screen and are not sent or saved.</Translate>
@@ -109,9 +71,8 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
         </section>
 
         {/* Section 2: Google AdSense & Cookies (Crucial for AdSense Review) */}
-        <section className="p-5 md:p-6 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-3">
-          <h2 className="text-lg font-display font-bold text-stone-900 flex items-center gap-2">
-            <Cookie className="w-5 h-5 text-amber-600 shrink-0" />
+        <section className="space-y-3">
+          <h2 className="text-2xl font-black">
             <span><Translate>제2조 (Google AdSense 및 제3자 광고 쿠키에 관한 고지)</Translate></span>
           </h2>
           <p>
@@ -119,7 +80,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
               본 사이트(https://corea-labs.com)는 무료 다국어 한국 문화·여행 가이드 아카이브의 지속적인 운영과 서버 유지를 위해 Google LLC가 제공하는 웹 광고 서비스인 Google AdSense(구글 애드센스)를 게재합니다. 이와 관련하여 다음 사항을 명확히 고지합니다.
             </Translate>
           </p>
-          <ul className="list-disc pl-5 space-y-2 text-stone-700">
+          <ul className="list-disc pl-5 space-y-2">
             <li>
               <strong><Translate>제3자 쿠키 사용:</Translate></strong>{" "}
               <Translate>Google을 포함한 제3자 광고 사업자(Third-party vendors)는 쿠키(Advertising Cookies)를 사용하여 이용자가 본 웹사이트 또는 다른 웹사이트에 과거 방문한 기록을 바탕으로 맞춤형 광고를 게재합니다.</Translate>
@@ -133,40 +94,37 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
               <Translate>이용자는 언제든지 Google 광고 설정 페이지에서 맞춤형 광고를 해제할 수 있으며, 또는 미국 디지털 광고 연합(aboutads.info) 페이지에서 제3자 광고 사업자의 맞춤형 광고용 쿠키 사용을 일괄 차단할 수 있습니다.</Translate>
             </li>
           </ul>
-          <div className="pt-2 flex flex-wrap gap-3">
+          <div className="pt-2 flex-wrap">
             <a
               href="https://adssettings.google.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-stone-900 text-xs font-bold hover:bg-amber-100 transition-colors"
+              className="inline-flex px-3.5 py-2"
             >
               <span><Translate>Google 광고 설정 (맞춤 광고 관리)</Translate></span>
-              <ExternalLink className="w-3.5 h-3.5 text-amber-700" />
             </a>
             <a
               href="https://policies.google.com/technologies/ads"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 text-xs font-semibold hover:bg-stone-50 transition-colors"
+              className="inline-flex px-3.5 py-2 font-semibold"
             >
               <span><Translate>Google 광고 및 쿠키 정책 자세히 보기</Translate></span>
-              <ExternalLink className="w-3.5 h-3.5 text-stone-500" />
             </a>
             <a
               href="https://www.aboutads.info/choices/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 text-xs font-semibold hover:bg-stone-50 transition-colors"
+              className="inline-flex px-3.5 py-2 font-semibold"
             >
               <span><Translate>AboutAds.info (제3자 쿠키 차단)</Translate></span>
-              <ExternalLink className="w-3.5 h-3.5 text-stone-500" />
             </a>
           </div>
         </section>
 
         {/* Section 3 */}
         <section className="space-y-3">
-          <h2 className="text-lg font-display font-bold text-stone-900">
+          <h2 className="text-2xl font-black">
             <Translate>제3조 (쿠키 및 로컬 스토리지의 운용과 거부 방법)</Translate>
           </h2>
           <p>
@@ -178,7 +136,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
 
         {/* Section 4 */}
         <section className="space-y-3">
-          <h2 className="text-lg font-display font-bold text-stone-900">
+          <h2 className="text-2xl font-black">
             <Translate>제4조 (개인정보의 보유 및 제3자 제공)</Translate>
           </h2>
           <p>
@@ -190,7 +148,7 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
 
         {/* Section 5 */}
         <section className="space-y-3">
-          <h2 className="text-lg font-display font-bold text-stone-900">
+          <h2 className="text-2xl font-black">
             <Translate>제5조 (글로벌 이용자의 권리 보장 — GDPR 및 CCPA)</Translate>
           </h2>
           <p>
@@ -201,39 +159,38 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
         </section>
 
         {/* Section 6 */}
-        <section className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
-          <h2 className="text-base font-display font-bold text-stone-900 flex items-center gap-2">
-            <Mail className="w-4 h-4 text-stone-700" />
+        <section className="space-y-2">
+          <h2 className="text-2xl font-black">
             <span><Translate>제6조 (개인정보 보호책임자 및 문의처)</Translate></span>
           </h2>
-          <p className="text-xs text-stone-600">
+          <p >
             <Translate>
               개인정보처리방침 및 저작권, 광고 게재와 관련한 문의사항은 아래 공식 연락처로 문의해 주시기 바랍니다.
             </Translate>
           </p>
-          <div className="text-xs font-mono text-stone-800 space-y-1 pt-1">
-            <div>• <Translate>운영기관: 대한민국 연구소 | Corea Labs (Heritage &amp; Culture Digital Studio)</Translate></div>
-            <div>• <Translate>공식 웹사이트: https://corea-labs.com</Translate></div>
-            <div>• <Translate>이메일 문의: contact@corea-labs.com</Translate></div>
+          <div className="space-y-1 pt-1">
+            <div><Translate>운영기관: 대한민국 연구소 | Corea Labs (Heritage &amp; Culture Digital Studio)</Translate></div>
+            <div><Translate>공식 웹사이트: https://corea-labs.com</Translate></div>
+            <div><Translate>이메일 문의: contact@corea-labs.com</Translate></div>
           </div>
         </section>
 
-        <div className="pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-4">
-          <span className="text-xs text-stone-500">
+        <div className="pt-4 flex-wrap justify-between">
+          <span >
             <Translate>Last updated: 27 December 2026</Translate>
           </span>
-          <div className="flex items-center gap-2">
+          <div >
             <button
               onClick={() => setActiveTab("terms")}
-              className="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-colors cursor-pointer"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
             >
-              <Translate>이용약관 보기 →</Translate>
+              <Translate>Terms</Translate>
             </button>
             <button
               onClick={() => setActiveTab("about")}
-              className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
             >
-              <Translate>사이트 소개 보기 →</Translate>
+              <Translate>About</Translate>
             </button>
           </div>
         </div>
@@ -244,17 +201,13 @@ function PrivacyPolicyContent({ setActiveTab }: { setActiveTab: (tab: string) =>
 
 function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) => void }) {
   return (
-    <article className="bg-white rounded-3xl border border-stone-200/80 shadow-xs overflow-hidden">
+    <article className="space-y-10 leading-relaxed">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900 text-white p-8 md:p-10 border-b border-stone-800">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-mono mb-4">
-          <Scale className="w-3.5 h-3.5" />
-          <span>TERMS OF SERVICE · COREA LABS</span>
-        </div>
-        <h1 className="font-display text-2xl md:text-4xl font-bold tracking-tight text-white">
+      <div >
+        <h1 className="text-4xl font-black leading-tight md:text-6xl">
           <Translate>이용약관 (Terms of Service)</Translate>
         </h1>
-        <p className="text-stone-300 text-sm md:text-base mt-3 max-w-3xl leading-relaxed">
+        <p className="mt-3 leading-relaxed">
           <Translate>
             대한민국 연구소 | Corea Labs (https://corea-labs.com)가 제공하는 다국어 한국 문화·유산·명소·축제·여행 가이드 서비스의 이용 조건과 권리, 책임 사항을 안내합니다.
           </Translate>
@@ -262,9 +215,9 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
       </div>
 
       {/* Terms Body */}
-      <div className="p-6 md:p-10 space-y-8 text-stone-700 text-sm leading-relaxed">
+      <div className="space-y-8 leading-relaxed">
         <section className="space-y-3">
-          <h2 className="text-lg font-display font-bold text-stone-900">
+          <h2 className="text-2xl font-black">
             <Translate>제1조 (목적 및 약관의 효력)</Translate>
           </h2>
           <p>
@@ -273,7 +226,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-display font-bold text-stone-900">
+          <h2 className="text-2xl font-black">
             <Translate>제2조 (제공 서비스의 내용)</Translate>
           </h2>
           <p>
@@ -281,7 +234,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
               사이트는 전 세계 방문객과 한국 문화 연구자를 위해 다음과 같은 큐레이션 정보를 11개 국어로 무료 제공합니다.
             </Translate>
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 text-stone-600">
+          <ul className="list-disc pl-5 space-y-1.5">
             <li><Translate>조선 5대 궁궐 및 유네스코 세계유산 역사·관람 가이드 (Heritage)</Translate></li>
             <li><Translate>한국 전통 의식주(한복, 한식, 한옥) 및 현대 K-컬처 해설 (Culture)</Translate></li>
             <li><Translate>서울, 부산, 경주, 제주, 전주, 강릉 등 전국 핵심 관광 명소 큐레이션 (Places)</Translate></li>
@@ -291,7 +244,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-display font-bold text-stone-900">
+          <h2 className="text-2xl font-black">
             <Translate>제3조 (지식재산권 및 콘텐츠 이용 범위)</Translate>
           </h2>
           <p>
@@ -301,8 +254,8 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
           </p>
         </section>
 
-        <section className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2.5">
-          <h2 className="text-lg font-display font-bold text-stone-900">
+        <section className="space-y-2.5">
+          <h2 className="text-2xl font-black">
             <Translate>제4조 (여행·축제·출입국 정보의 면책조항)</Translate>
           </h2>
           <p>
@@ -313,7 +266,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-display font-bold text-stone-900">
+          <h2 className="text-2xl font-black">
             <Translate>제5조 (광고 게재 및 외부 사이트 연결)</Translate>
           </h2>
           <p>
@@ -324,7 +277,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-display font-bold text-stone-900">
+          <h2 className="text-2xl font-black">
             <Translate>Using the site fairly</Translate>
           </h2>
           <p>
@@ -333,7 +286,7 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-display font-bold text-stone-900">
+          <h2 className="text-2xl font-black">
             <Translate>제7조 (준거법 및 개정)</Translate>
           </h2>
           <p>
@@ -343,22 +296,22 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
           </p>
         </section>
 
-        <div className="pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-4">
-          <span className="text-xs text-stone-500">
+        <div className="pt-4 flex-wrap justify-between">
+          <span >
             <Translate>부칙: 본 약관은 2025년 1월 1일부터 시행됩니다.</Translate>
           </span>
-          <div className="flex items-center gap-2">
+          <div >
             <button
               onClick={() => setActiveTab("privacy")}
-              className="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-colors cursor-pointer"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
             >
-              <Translate>개인정보처리방침 보기 →</Translate>
+              <Translate>Privacy</Translate>
             </button>
             <button
               onClick={() => setActiveTab("about")}
-              className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
             >
-              <Translate>사이트 소개 보기 →</Translate>
+              <Translate>About</Translate>
             </button>
           </div>
         </div>
@@ -369,32 +322,28 @@ function TermsOfServiceContent({ setActiveTab }: { setActiveTab: (tab: string) =
 
 function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => void }) {
   return (
-    <div className="space-y-8">
+    <div className="space-y-10 leading-relaxed">
       {/* Hero Card */}
-      <div className="bg-gradient-to-br from-stone-900 via-stone-850 to-stone-900 text-white rounded-3xl p-8 md:p-12 border border-stone-800 shadow-lg relative overflow-hidden">
-        <div className="max-w-3xl space-y-5 relative z-10">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-mono">
-            <KoreaLogoIcon className="w-4 h-4" />
-            <span>ABOUT COREA LABS · ANCIENT SPIRIT, FUTURE VISION</span>
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-bold tracking-tight leading-tight text-white">
+      <div >
+        <div className="space-y-5">
+          <h1 className="text-4xl font-black leading-tight md:text-6xl">
             <Translate>대한민국 연구소 | Corea Labs 소개</Translate>
           </h1>
-          <p className="text-stone-300 text-sm md:text-base leading-relaxed">
+          <p className="leading-relaxed">
             <Translate>
               대한민국 연구소(Corea Labs, https://corea-labs.com)는 반만년 역사를 간직한 대한민국의 찬란한 문화유산과 역동적인 사계절 축제, 그리고 외국인 여행자를 위한 실전 가이드를 전 세계 11개 언어로 연결하는 글로벌 디지털 아카이브 스튜디오입니다.
             </Translate>
           </p>
-          <div className="pt-2 flex flex-wrap gap-3">
+          <div className="pt-2 flex-wrap">
             <button
               onClick={() => setActiveTab("heritage")}
-              className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold transition-all cursor-pointer shadow-sm"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
             >
               <Translate>문화유산 아카이브 탐험하기</Translate>
             </button>
             <button
               onClick={() => setActiveTab("festivals")}
-              className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold transition-all cursor-pointer"
+              className="mr-6 inline-flex min-h-11 cursor-pointer items-center font-bold underline decoration-2 underline-offset-4 hover:bg-signal"
             >
               <Translate>전국 4계절 축제 보기</Translate>
             </button>
@@ -403,43 +352,34 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
       </div>
 
       {/* Mission & Multilingual Reach */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs space-y-2">
-          <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
-            <Globe className="w-5 h-5" />
-          </div>
-          <h3 className="font-display font-bold text-base text-stone-900">
+      <div className="space-y-8">
+        <div className="space-y-2">
+          <h3 className="text-xl font-bold">
             <Translate>Available in 11 languages</Translate>
           </h3>
-          <p className="text-sm text-stone-600 leading-relaxed">
+          <p className="leading-relaxed">
             <Translate>
               한국어, 영어, 일본어, 중국어, 태국어, 프랑스어, 스페인어, 포르투갈어, 조지아어, 러시아어, 우크라이나어 등 11개 언어를 지원하여 언어 장벽 없는 한국 여행 준비를 돕습니다.
             </Translate>
           </p>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs space-y-2">
-          <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
-            <CheckCircle2 className="w-5 h-5" />
-          </div>
-          <h3 className="font-display font-bold text-base text-stone-900">
+        <div className="space-y-2">
+          <h3 className="text-xl font-bold">
             <Translate>How we handle facts and pictures</Translate>
           </h3>
-          <p className="text-sm text-stone-600 leading-relaxed">
+          <p className="leading-relaxed">
             <Translate>
-              We check festival dates and entry rules against official pages and show when we last checked. Many pictures are AI-generated illustrations and are labelled as such. They do not show the actual place or event.
+              We check festival dates and entry rules against official pages and show when we last checked. Pictures are stock photos of similar scenes and are labelled as such.
             </Translate>
           </p>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs space-y-2">
-          <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center">
-            <Compass className="w-5 h-5" />
-          </div>
-          <h3 className="font-display font-bold text-base text-stone-900">
+        <div className="space-y-2">
+          <h3 className="text-xl font-bold">
             <Translate>문화유산부터 입국 실무까지 원스톱</Translate>
           </h3>
-          <p className="text-sm text-stone-600 leading-relaxed">
+          <p className="leading-relaxed">
             <Translate>
               한국의 역사와 미학을 이해하는 인문학적 깊이부터, 당장 공항에서 필요한 K-ETA·환전·교통카드·eSIM 안내까지 한곳에서 해결할 수 있도록 설계되었습니다.
             </Translate>
@@ -448,20 +388,20 @@ function AboutSiteContent({ setActiveTab }: { setActiveTab: (tab: string) => voi
       </div>
 
       {/* Editorial Standards & Contact Info */}
-      <div className="bg-white rounded-3xl border border-stone-200/80 p-6 md:p-10 space-y-4 shadow-2xs">
-        <h2 className="font-display text-lg md:text-xl font-bold text-stone-900">
+      <div className="space-y-4">
+        <h2 className="text-2xl font-black">
           <Translate>콘텐츠 편집 원칙 및 문의 안내 (Editorial Policy &amp; Contact)</Translate>
         </h2>
-        <p className="text-sm md:text-base text-stone-600 leading-relaxed">
+        <p className="leading-relaxed">
           <Translate>
             대한민국 연구소(Corea Labs)는 외국인 여행자와 한국 문화 애호가들에게 정확하고 신뢰할 수 있는 정보를 전달하기 위해 국가유산청(구 문화재청), 한국관광공사(VisitKorea), 각 지방자치단체의 공식 축제 공고 데이터를 정기적으로 대조·검수합니다. 정보 수정 제안, 지자체 축제 홍보 협력, 또는 광고·제휴 문의는 언제든 환영합니다.
           </Translate>
         </p>
-        <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 text-xs font-mono text-stone-700 space-y-1">
-          <div>• <Translate>플랫폼 명칭: 대한민국 연구소 | Corea Labs (Heritage Studio)</Translate></div>
-          <div>• <Translate>공식 도메인: https://corea-labs.com</Translate></div>
-          <div>• <Translate>지원 언어: 11개 국어 (KO, EN, JA, ZH, TH, FR, ES, PT, KA, RU, UK)</Translate></div>
-          <div>• <Translate>공식 문의 이메일: contact@corea-labs.com</Translate></div>
+        <div className="space-y-1">
+          <div><Translate>플랫폼 명칭: 대한민국 연구소 | Corea Labs (Heritage Studio)</Translate></div>
+          <div><Translate>공식 도메인: https://corea-labs.com</Translate></div>
+          <div><Translate>지원 언어: 11개 국어 (KO, EN, JA, ZH, TH, FR, ES, PT, KA, RU, UK)</Translate></div>
+          <div><Translate>공식 문의 이메일: contact@corea-labs.com</Translate></div>
         </div>
       </div>
     </div>

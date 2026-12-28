@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { ChevronRight, Landmark, MapPin, Star } from "lucide-react";
 import { DESTINATIONS } from "../data";
-import { useTranslatedData, useTranslation, Translate } from "../context/LanguageContext";
+import { useTranslatedData, useTranslation } from "../context/LanguageContext";
 import EditorialArticles from "./EditorialArticles";
 import Photo from "./Photo";
+import { imageLabel, realPhoto } from "../lib/images";
+import { Block, choiceClass, Facts, PageHead } from "./ui";
 
 const ITINERARIES: Record<string, Record<string, { time: string; activity: string; desc: string }[]>> = {
   seoul: {
@@ -15,7 +15,7 @@ const ITINERARIES: Record<string, Record<string, { time: string; activity: strin
     ],
     modern: [
       { time: "10:00 AM", activity: "Dongdaemun Design Plaza (DDP)", desc: "Walk through the breathtaking silver curves of the Zaha Hadid spaceship museum." },
-      { time: "02:00 PM", activity: "Shopping & Tech in Gangnam", desc: "Explore the giant multi-story libraries, underground malls, and advanced AI hubs." },
+      { time: "02:00 PM", activity: "Shopping in Gangnam", desc: "Visit the tall open library in COEX Mall, then shop underground." },
       { time: "07:00 PM", activity: "Han River Park Chimaek Session", desc: "Have crispy Korean fried chicken and local beer delivered directly to your picnic blanket." },
     ],
     gourmet: [
@@ -36,7 +36,7 @@ const ITINERARIES: Record<string, Record<string, { time: string; activity: strin
       { time: "06:00 PM", activity: "Sunset Drink at Cliffside Cafe", desc: "Listen to chill house beats overlooking the dynamic waves of Jungmun Beach." },
     ],
     gourmet: [
-      { time: "09:00 AM", activity: "Sweet Hallabong Orange Pick", desc: "Sip fresh cold orange juice directly inside a scenic local orchid farm." },
+      { time: "09:00 AM", activity: "Sweet Hallabong Orange Pick", desc: "Sip fresh cold orange juice directly at a local orchard." },
       { time: "01:00 PM", activity: "Local Hairtail Fish Stew", desc: "Devour an epic 3-foot long silver hairtail fish boiled slowly with chilies and radishes." },
       { time: "06:00 PM", activity: "Jeju Black Pork Barbecue", desc: "Roast thick, incredibly tender cuts of local black pork over real charcoal pits." },
     ],
@@ -98,250 +98,71 @@ export default function PlacesView() {
 
   const { translatedData: activeItinerary } = useTranslatedData(ITINERARIES[currentCity.id][itineraryStyle], ["activity", "desc"]);
 
+  const nameOf = (city: (typeof translatedDestinations)[number]) => (language === "ko" ? city.koreanName : city.name);
+
   return (
-    <div className="space-y-12">
-      {/* Page Header */}
-      <section className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 bg-teal-100 text-teal-950 border border-teal-200/50 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider">
-          <MapPin className="w-3.5 h-3.5 text-teal-700" />
-          <Translate>Beyond the Ordinary</Translate>
-        </div>
-        <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-stone-900">
-          <Translate>Curated Destinations of South Korea</Translate>
-        </h1>
-        <p className="text-sm md:text-base text-stone-500 font-sans leading-relaxed">
-          <Translate>Traverse legendary cultural capitals—from neon sky-high metropolises to volcanic wonders and historical king tombs.</Translate>
-        </p>
+    <div className="space-y-16 md:space-y-20">
+      <PageHead title={t("Where to go in Korea")}><p>{t("What to see in four cities, with a day plan for each.")}</p></PageHead>
 
+      <div className="!mt-8 grid grid-cols-2 gap-2 md:grid-cols-4">
+        {translatedDestinations.map((city) => (
+          <button key={city.id} type="button" aria-pressed={selectedCityId === city.id} onClick={() => setSelectedCityId(city.id)} className={`${choiceClass(selectedCityId === city.id)} py-3`}>
+            <span className="block text-xl font-black md:text-2xl">{nameOf(city)}</span>
+            {language !== "ko" && <span lang="ko" className="block font-normal">{city.koreanName}</span>}
+          </button>
+        ))}
+      </div>
+
+      <section className="!mt-10">
+        <h2 className="text-4xl font-black md:text-6xl">{nameOf(currentCity)}</h2>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed">{currentCity.description}</p>
       </section>
 
-      {/* City Navigator Tabs */}
-      <section className="flex flex-col md:flex-row gap-6">
-        {/* Left Side: City Buttons */}
-        <div className="md:w-1/4 flex flex-col gap-2">
-          {translatedDestinations.map((city) => (
-            <div key={city.id} className="relative group">
-              <button
-                onClick={() => setSelectedCityId(city.id)}
-                className={`w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between cursor-pointer ${
-                  selectedCityId === city.id
-                    ? "bg-stone-900 text-white border-stone-950 shadow-md"
-                    : "bg-white text-stone-600 border-stone-200/60 hover:bg-stone-50"
-                }`}
-              >
-                <div>
-                  <span className="text-xs font-mono block uppercase tracking-wider opacity-60">
-                    {language === "ko" ? city.name : city.koreanName}
-                  </span>
-                  <h3 className="font-display font-bold text-sm md:text-base mt-0.5">
-                    {language === "ko" ? (city.koreanName || city.name) : <Translate>{city.name}</Translate>}
-                  </h3>
+      <Block title={t("What to see")}>
+        <ul className="border-t-2 border-ink">
+          {currentCity.attractions.map((place) => {
+            const photo = realPhoto(place.image);
+            return (
+              <li key={place.name} className="grid gap-x-8 gap-y-3 border-b border-line py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                <h3 className="text-xl font-bold md:text-2xl">{place.name}</h3>
+                <div className="max-w-2xl">
+                  <p className="leading-relaxed">{place.desc}</p>
+                  {photo && (
+                    <figure className="mt-4">
+                      <Photo src={photo} alt={place.name} sizes="(min-width: 768px) 42rem, 100vw" className="aspect-[3/2] w-full object-cover" />
+                      <figcaption className="mt-1 text-sm text-soft">{t(imageLabel(photo))}</figcaption>
+                    </figure>
+                  )}
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <ChevronRight
-                    className={`w-4 h-4 transition-transform ${
-                      selectedCityId === city.id ? "translate-x-1 text-white" : "text-stone-400 group-hover:translate-x-1"
-                    }`}
-                  />
-                </div>
-              </button>
-            </div>
-          ))}
+              </li>
+            );
+          })}
+        </ul>
+      </Block>
 
-        </div>
-
-        {/* Right Side: Selected City Highlights Banner */}
-        <div className="md:w-3/4">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentCity.id}
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -10 }}
-              transition={{ duration: 0.2 }}
-              className="bg-white rounded-3xl border border-stone-200/60 overflow-hidden shadow-xs"
-            >
-              <div className="relative h-56 md:h-72 overflow-hidden">
-                <Photo src={currentCity.coverImage} alt={currentCity.name} sizes="(min-width: 768px) 75vw, 100vw" />
-                <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-transparent" />
-                <span className="absolute top-4 left-4 text-xs font-mono bg-white/10 backdrop-blur-md border border-white/20 text-white px-3 py-1 rounded-full uppercase">
-                  <Translate>{currentCity.locationLabel}</Translate>
-                </span>
-
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <h2 className="text-xl md:text-2xl font-display font-bold flex items-baseline gap-2">
-                    {language === "ko" ? (
-                      <>
-                        <span>{currentCity.koreanName || currentCity.name}</span>
-                        {currentCity.name && currentCity.name !== currentCity.koreanName && (
-                          <span className="text-xs font-sans text-stone-300 font-normal">({currentCity.name})</span>
-                        )}
-                      </>
-                    ) : (
-                      <>
-                        <span><Translate>{currentCity.name}</Translate></span>
-                        {currentCity.koreanName && (
-                          <span className="text-xs font-sans text-stone-300 font-normal">({currentCity.koreanName})</span>
-                        )}
-                      </>
-                    )}
-                  </h2>
-                  <p className="text-sm text-stone-200 italic mt-1">
-                    "<Translate>{currentCity.tagline}</Translate>"
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-6 space-y-6">
-                <div className="space-y-2">
-                  <h4 className="text-xs font-mono text-stone-400 uppercase tracking-widest"><Translate>Introduction</Translate></h4>
-                  <p className="text-sm text-stone-600 leading-relaxed font-sans">
-                    <Translate>{currentCity.description}</Translate>
-                  </p>
-                </div>
-
-                {/* Key Highlights Grid */}
-                <div className="grid grid-cols-2 gap-3 pt-2">
-                  {currentCity.highlights.map((highlight, index) => (
-                    <div key={index} className="flex items-center gap-2 bg-stone-50 border border-stone-200/30 p-2.5 rounded-xl">
-                      <Star className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                      <span className="text-xs font-sans font-medium text-stone-700">
-                        <Translate>{highlight}</Translate>
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
-
-      {/* Selected City Attractions Detail Grid */}
-      <section className="space-y-6">
-        <div className="space-y-1">
-          <h2 className="text-xl md:text-2xl font-display font-bold text-stone-900 tracking-tight flex items-center gap-2">
-            <Landmark className="w-5 h-5 text-stone-800" />
-            <Translate>Top Curated Sights & Landmarks</Translate>
-          </h2>
-          <p className="text-sm text-stone-500">
-            <Translate>Must-see architectural, artistic, and natural locations in</Translate>{" "}
-            {language === "ko" ? (currentCity.koreanName || currentCity.name) : <Translate>{currentCity.name}</Translate>}.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {currentCity.attractions.map((attraction, i) => (
-            <div key={i} className="bg-white rounded-3xl border border-stone-200/60 overflow-hidden shadow-2xs flex flex-col justify-between">
-              <div>
-                <div className="relative h-44 overflow-hidden">
-                  <Photo src={attraction.image} alt={attraction.name} sizes="(min-width: 768px) 50vw, 100vw" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950/40 to-transparent" />
-                </div>
-                <div className="p-5 space-y-1.5">
-                  <h3 className="font-display font-bold text-stone-900 text-sm">
-                    <Translate>{attraction.name}</Translate>
-                  </h3>
-                  <p className="text-sm text-stone-500 leading-relaxed font-sans">
-                    <Translate>{attraction.desc}</Translate>
-                  </p>
-                </div>
-              </div>
-            </div>
+      <Block title={t("Plan a day")} intro={t("Choose what you like most.")}>
+        <div className="flex flex-wrap gap-2">
+          {(["heritage", "modern", "gourmet"] as const).map((style) => (
+            <button key={style} type="button" aria-pressed={itineraryStyle === style} onClick={() => setItineraryStyle(style)} className={choiceClass(itineraryStyle === style)}>{t(style)}</button>
           ))}
         </div>
-      </section>
-
-      {/* Travel Tips Dashboard */}
-      <section className="bg-white rounded-3xl p-6 border border-stone-200/60 shadow-xs space-y-6">
-        <div className="space-y-1">
-          <h3 className="font-display font-bold text-stone-900 text-base"><Translate>Travel Intelligence Dashboard</Translate></h3>
-          <p className="text-sm text-stone-500">
-            <Translate>Important local travel data tailored specifically for</Translate>{" "}
-            {language === "ko" ? (currentCity.koreanName || currentCity.name) : <Translate>{currentCity.name}</Translate>}.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div className="p-4 rounded-2xl bg-amber-50/50 border border-amber-100/60 space-y-2">
-            <span className="text-xs text-amber-800 font-mono font-semibold uppercase tracking-wider block"><Translate>Best Time to Visit</Translate></span>
-            <p className="text-stone-700 leading-relaxed font-sans">
-              <Translate>{currentCity.travelTips?.bestTime || "Spring & Autumn"}</Translate>
-            </p>
-          </div>
-          <div className="p-4 rounded-2xl bg-rose-50/50 border border-rose-100/60 space-y-2">
-            <span className="text-xs text-rose-800 font-mono font-semibold uppercase tracking-wider block"><Translate>Must-Try Gourmet</Translate></span>
-            <p className="text-stone-700 leading-relaxed font-sans">
-              <Translate>{currentCity.travelTips?.mustTry || "Local cuisine specialties"}</Translate>
-            </p>
-          </div>
-          <div className="p-4 rounded-2xl bg-teal-50/50 border border-teal-100/60 space-y-2">
-            <span className="text-xs text-teal-800 font-mono font-semibold uppercase tracking-wider block"><Translate>Hidden Gem</Translate></span>
-            <p className="text-stone-700 leading-relaxed font-sans">
-              <Translate>{currentCity.travelTips?.hiddenGem || "Secret scenic trail"}</Translate>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive 24-Hour Day Designer */}
-      <section className="bg-stone-950 text-white rounded-3xl p-6 md:p-8 border border-stone-850 space-y-8 relative overflow-hidden">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-800 pb-6">
-          <div className="space-y-1">
-            <span className="text-xs font-mono tracking-widest text-teal-400 uppercase"><Translate>Smart Travel Planner</Translate></span>
-            <h3 className="text-lg md:text-xl font-display font-bold">
-              <Translate>24-Hour Curated Itinerary</Translate>: {language === "ko" ? (currentCity.koreanName || currentCity.name) : <Translate>{currentCity.name}</Translate>}
-            </h3>
-            <p className="text-sm text-stone-400 font-sans"><Translate>Pick your personal exploration style to reconfigure the day.</Translate></p>
-          </div>
-
-          {/* Style Selector Tabs */}
-          <div className="flex bg-stone-900 p-1 rounded-xl border border-stone-800">
-            {(["heritage", "modern", "gourmet"] as const).map((style) => (
-              <button
-                key={style}
-                onClick={() => setItineraryStyle(style)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium capitalize transition-all cursor-pointer ${
-                  itineraryStyle === style
-                    ? "bg-teal-500 text-stone-950 font-semibold shadow-xs"
-                    : "text-stone-400 hover:text-white"
-                }`}
-              >
-                <Translate>{style}</Translate>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Timeline Itinerary steps */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
-          {activeItinerary.map((step, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
-              className="bg-stone-900/60 p-5 rounded-2xl border border-stone-800/80 hover:border-stone-700/80 transition-all flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono bg-teal-500/10 text-teal-400 border border-teal-500/20 px-2.5 py-0.5 rounded-full font-semibold">
-                    {step.time}
-                  </span>
-                  <span className="text-xs font-mono text-stone-500"><Translate>Step</Translate> {idx + 1}</span>
-                </div>
-                <h4 className="font-display font-bold text-sm md:text-base text-white">{step.activity}</h4>
-                <p className="text-sm text-stone-400 leading-relaxed font-sans">{step.desc}</p>
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-stone-850 flex items-center justify-between text-xs font-mono text-stone-500">
-                <span><Translate>Travel Style</Translate></span>
-                <span className="text-teal-400 capitalize"><Translate>{itineraryStyle}</Translate></span>
-              </div>
-            </motion.div>
+        <ol className="mt-6 border-t-2 border-ink">
+          {activeItinerary.map((step) => (
+            <li key={step.time} className="grid gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[10rem_minmax(0,1fr)]">
+              <span className="text-2xl font-black">{step.time}</span>
+              <div className="max-w-2xl"><h3 className="text-xl font-bold">{step.activity}</h3><p className="mt-1 leading-relaxed">{step.desc}</p></div>
+            </li>
           ))}
-        </div>
-      </section>
+        </ol>
+      </Block>
+
+      <Block title={t("Good to know")}>
+        <Facts rows={[
+          [t("Best Time to Visit"), currentCity.travelTips.bestTime],
+          [t("Must-Try Gourmet"), currentCity.travelTips.mustTry],
+          [t("Hidden Gem"), currentCity.travelTips.hiddenGem],
+        ]} />
+      </Block>
 
       <EditorialArticles category="places" />
     </div>

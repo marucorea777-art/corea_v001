@@ -24,3 +24,6 @@ export const srcSetFor = (url: string) => {
  * (the originals carry that C2PA mark); the rest are stock photos of a similar scene.
  */
 export const imageLabel = (url: string) => (smallByLarge.has(url) ? "AI image" : "Stock photo");
+
+/** Generated pictures are not shown: only real photos reach the page. Drop a real file in and reference it by URL to fill the slot. */
+export const realPhoto = (url?: string) => (url && !smallByLarge.has(url) ? url : undefined);

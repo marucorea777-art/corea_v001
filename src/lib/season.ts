@@ -42,5 +42,5 @@ export function byUpcoming(today: string) {
 export function formatDates(s: Schedule, lang: string): string {
   if (!s.start || !s.end) return "";
   const opts: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" };
-  return new Intl.DateTimeFormat(lang === "zh" ? "zh-CN" : lang, opts).formatRange(new Date(s.start), new Date(s.end));
+  return new Intl.DateTimeFormat([lang === "zh" ? "zh-CN" : lang, "en"], opts).formatRange(new Date(s.start), new Date(s.end));
 }

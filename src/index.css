@@ -1,32 +1,36 @@
+/* Look: Korean station signs. Exit-sign yellow, black type, one route line. Sea blue belongs to Dokdo only. */
 @import "tailwindcss";
 
+/* Overpass draws the middle dot with zero width, which glues Korean lists together. */
+@font-face { font-family: "Middle Dot"; src: local("Arial"), local("Roboto"), local("Noto Sans"), local("DejaVu Sans"); unicode-range: U+B7; }
+
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Middle Dot", "Overpass", "Gothic A1", "Apple SD Gothic Neo", "Hiragino Sans", "Yu Gothic", "PingFang SC", "Microsoft YaHei", "Noto Sans Thai", "Leelawadee UI", "Noto Sans Georgian", "Sylfaen", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+
+  --color-signal: #ffcd00;
+  --color-ink: #000000;
+  --color-soft: #4a4d52;
+  --color-line: #c9ccd0;
+  --color-mist: #f1f2f4;
+  --color-sea: #004c97;
 }
 
-/* Base custom styles if needed, e.g., smooth scroll and styling for a premium dark-accented light-theme */
-body {
-  font-family: var(--font-sans);
-  background-color: #faf9f6; /* Soft Korean mulberry paper (Hanji) off-white color */
-  color: #1a1a1a;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+html, body { overflow-x: clip; }
+body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); }
+p, li, a { overflow-wrap: break-word; }
+h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+/* Gothic A1 has kana but not every kanji: keep Japanese and Chinese in one face. */
+html:lang(ja) body { font-family: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif; }
+html:lang(zh) body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+:focus-visible { outline: 3px solid var(--color-sea); outline-offset: 2px; }
+.bg-sea :focus-visible, .bg-ink :focus-visible { outline-color: var(--color-signal); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
+/* Colour field to the window edge, content still on the page grid. */
+.full-bleed { margin-inline: calc(50% - 50vw); padding-inline: max(1rem, calc(50vw - 36.5rem)); }
+@media (min-width: 40rem) { .full-bleed { padding-inline: max(1.5rem, calc(50vw - 36.5rem)); } }

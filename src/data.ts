@@ -28,7 +28,7 @@ export const PALACES: Palace[] = [
     id: "deoksugung",
     name: "Deoksugung",
     koreanName: "덕수궁",
-    founded: "15th Century",
+    founded: "1593",
     description: "Unique among Seoul's palaces, Deoksugung is famous for its eclectic architectural elements, incorporating neoclassical Western-style stone buildings alongside traditional Korean wooden structures.",
     keyHighlight: "Seokjojeon (Western Stone Hall) & beautiful stonewall walkways",
     image: img("deoksugung"),
@@ -321,7 +321,6 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Dongdaemun Design Plaza (DDP)",
         desc: "Designed by Zaha Hadid, this neofuturistic building with curving silver plates is the absolute epic epicenter of Seoul design, fashion, and technology.",
-        image: "https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=800&auto=format&fit=crop"
       }
     ]
   },
@@ -396,8 +395,7 @@ export const DESTINATIONS: Destination[] = [
     attractions: [
       {
         name: "Gamcheon Culture Village",
-        desc: "A colorful, terraced hillside neighborhood nicknamed the 'Machu Picchu of Busan', packed with art installations and alleys.",
-        image: "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=800&auto=format&fit=crop"
+        desc: "A colorful, terraced hillside neighborhood nicknamed the 'Machu Picchu of Busan', packed with art installations and alleys."
       },
       {
         name: "Haedong Yonggungsa Temple",

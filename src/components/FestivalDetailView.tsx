@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { ArrowLeft, Bus, Calendar, Check, CheckCircle2, Clock, Compass, Copy, ExternalLink, Info, MapPin, Navigation, Sparkles, Ticket, Train, Utensils } from "lucide-react";
 import type { Festival } from "../types";
 import { FESTIVALS } from "../data";
 import { SCHEDULE } from "../schedule";
 import { byUpcoming, getStatus, koreaToday } from "../lib/season";
-import { imageLabel } from "../lib/images";
-import { Translate, useTranslation } from "../context/LanguageContext";
+import { imageLabel, realPhoto } from "../lib/images";
+import { useTranslation } from "../context/LanguageContext";
 import { PageLink } from "../context/NavContext";
-import FestivalCard, { StatusBadge, useFestivalDates } from "./FestivalCard";
+import Timetable, { useFestivalDates } from "./FestivalRow";
 import Photo from "./Photo";
 import ShareButton from "./ShareButton";
+import { Block, buttonClass, Facts, linkClass } from "./ui";
 
 export interface FestivalTransitAndDetailInfo {
   admissionFee: string;
@@ -683,7 +683,9 @@ export const FESTIVAL_DETAILED_GUIDES: Record<string, FestivalTransitAndDetailIn
 };
 
 export default function FestivalDetailView({ festival }: { festival: Festival }) {
-  const { language, t } = useTranslation();
+  const { language, t: translate } = useTranslation();
+  // The guide text marks station names with square brackets; readers should not see them.
+  const t = (text: string) => translate(text).replace(/[[\]]/g, "");
   const [copiedAddress, setCopiedAddress] = useState(false);
   const today = koreaToday();
   const dates = useFestivalDates()(festival, today);
@@ -713,327 +715,83 @@ export default function FestivalDetailView({ festival }: { festival: Festival })
     festival.koreanName || festival.name
   )}`;
 
+  const photo = realPhoto(festival.image);
+  const mapLink = `${buttonClass} flex-1`;
+
   return (
-    <div className="space-y-8 pb-16">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <PageLink page="festivals" className="inline-flex min-h-11 items-center gap-2 font-semibold text-stone-800 hover:underline">
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          {t("All festivals")}
-        </PageLink>
-        <ShareButton title={language === "ko" ? festival.koreanName : t(festival.name)} />
+    <article className="space-y-16 md:space-y-20">
+      <header>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <PageLink page="festivals" className={linkClass}>{t("All festivals")}</PageLink>
+          <ShareButton title={language === "ko" ? festival.koreanName : t(festival.name)} />
+        </div>
+        <div className="full-bleed mt-4 bg-signal py-10 md:py-14">
+          <h1 className="max-w-5xl text-4xl font-black leading-tight md:text-6xl">{language === "ko" ? festival.koreanName : t(festival.name)}</h1>
+          {language !== "ko" && <p lang="ko" className="mt-2 text-2xl font-bold md:text-3xl">{festival.koreanName}</p>}
+          <p className="mt-8 text-2xl font-black md:text-4xl">{dates}</p>
+          <p className="mt-2 max-w-2xl">
+            {isAnnounced ? t("Dates checked on 27 December 2026.") : t("Next dates are not announced yet. This is the usual season.")}{" "}
+            {isAnnounced && plan.source && <a href={plan.source} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">{t("Organiser's page")}</a>}
+          </p>
+        </div>
+      </header>
+
+      <div className="!mt-10">
+        <Facts rows={[
+          [t("Where"), t(festival.location)],
+          [t("From Seoul"), t(plan.fromSeoul)],
+          [t("입장료 및 이용 요금"), t(guide.admissionFee)],
+          [t("추천 방문 시간대"), t(guide.bestTimeOfDay)],
+          [t("꼭 맛봐야 할 지역 별미"), t(guide.localFood)],
+        ]} />
       </div>
 
-      {/* Hero */}
-      <div className="relative rounded-3xl overflow-hidden bg-stone-900 border border-stone-200/80 shadow-lg min-h-[340px] md:min-h-[420px] flex items-end">
-        <Photo src={festival.image} alt={t(festival.name)} sizes="100vw" eager className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/55 to-stone-950/15" />
-
-        <div className="relative z-10 p-6 sm:p-8 md:p-10 w-full space-y-4 text-white">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-amber-400 text-stone-950 text-xs font-mono font-bold uppercase tracking-wider">
-              <Translate>{festival.season}</Translate>
-            </span>
-            {festival.region && (
-              <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-mono font-semibold border border-white/20">
-                <Translate>{festival.region}</Translate>
-              </span>
-            )}
-            {festival.category && (
-              <span className="px-3 py-1 rounded-full bg-stone-900/80 backdrop-blur-md text-amber-300 text-xs font-mono border border-amber-400/30">
-                <Translate>{festival.category}</Translate>
-              </span>
-            )}
+      <Block title={t("대중교통을 이용한 방문 방법")}>
+        <Facts rows={[
+          [t("Train or subway"), t(guide.transit.trainOrSubway)],
+          [t("Bus"), t(guide.transit.expressBus)],
+          [t("From the station"), t(guide.transit.localConnection)],
+          [t("Good to know"), t(guide.transit.transitTip)],
+        ]} />
+        <div className="mt-8 grid gap-4 bg-mist p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:p-6">
+          <div>
+            <p className="text-soft">{t("Paste this into a map app")}</p>
+            <p className="mt-1 break-words text-lg font-bold">{guide.mapSearchKeyword}</p>
+            <button type="button" onClick={handleCopyKeyword} className={`${linkClass} cursor-pointer`}>
+              <span aria-live="polite">{copiedAddress ? t("복사됨") : t("주소 복사")}</span>
+            </button>
           </div>
-
-          <div className="space-y-1.5">
-            <h1 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight text-white">
-              {language === "ko" ? (
-                <>
-                  {festival.koreanName || festival.name}
-                  {festival.name && festival.name !== festival.koreanName && (
-                    <span className="block sm:inline sm:ml-3 text-base sm:text-xl font-sans font-normal text-stone-300">
-                      ({festival.name})
-                    </span>
-                  )}
-                </>
-              ) : (
-                <>
-                  <Translate>{festival.name}</Translate>
-                  {festival.koreanName && (
-                    <span className="block sm:inline sm:ml-3 text-base sm:text-xl font-sans font-normal text-stone-300">
-                      ({festival.koreanName})
-                    </span>
-                  )}
-                </>
-              )}
-            </h1>
-            <p className="text-amber-300 text-sm sm:text-base font-medium flex items-center gap-2">
-              <Sparkles className="w-4 h-4 shrink-0" />
-              <span><Translate>{festival.highlight}</Translate></span>
-            </p>
-          </div>
-
-          <div className="pt-2 flex flex-wrap items-center gap-4 text-sm text-stone-200 font-sans">
-            <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-white/10">
-              <Calendar className="w-4 h-4 text-amber-400 shrink-0" />
-              <span><Translate>개최 시기:</Translate> <strong>{dates}</strong></span>
-            </div>
-            <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-white/10">
-              <MapPin className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span><Translate>개최 장소:</Translate> <strong><Translate>{festival.location}</Translate></strong></span>
-            </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={naverMapsUrl} target="_blank" rel="noopener noreferrer" className={mapLink}>{t("네이버 지도 길찾기")}</a>
+            <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className={mapLink}>Google Maps</a>
           </div>
         </div>
+      </Block>
+
+      <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <Block title={t("About the festival")}>
+          {photo && (
+            <figure className="mb-6">
+              <Photo src={photo} alt={t(festival.name)} sizes="(min-width: 1024px) 60vw, 100vw" className="aspect-[3/2] w-full object-cover" />
+              <figcaption className="mt-2 text-sm text-soft">{t(imageLabel(photo))}: {t("the picture does not show the actual event.")}</figcaption>
+            </figure>
+          )}
+          <p className="whitespace-pre-line text-lg leading-relaxed">{t(guide.detailedStory)}</p>
+          <ul className="mt-6 list-disc space-y-1 pl-5">
+            {festival.features.map((feature) => <li key={feature}>{t(feature)}</li>)}
+          </ul>
+        </Block>
+        <Block title={t("Plan a day")}>
+          <ol className="border-t-2 border-ink">
+            {[guide.itinerary.step1, guide.itinerary.step2, guide.itinerary.step3].map((step) => (
+              <li key={step} className="border-b border-line py-4 leading-relaxed">{t(step)}</li>
+            ))}
+          </ol>
+          <p className="mt-6 border-l-8 border-signal pl-4 leading-relaxed">{t(guide.visitorTip)}</p>
+        </Block>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-stone-600">
-        <StatusBadge festivalId={festival.id} today={today} />
-        <span>{isAnnounced ? t("Dates checked on 27 December 2026.") : t("Next dates are not announced yet. This is the usual season.")}</span>
-        {isAnnounced && plan.source && (
-          <a href={plan.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-teal-800 underline underline-offset-4">
-            {t("Organiser's page")}<ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
-        )}
-        {festival.image && <span>{t(imageLabel(festival.image))}: {t("the picture does not show the actual event.")}</span>}
-      </div>
-
-      {/* Quick Info Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-            <Ticket className="w-5 h-5" />
-          </div>
-          <div className="space-y-1">
-            <span className="text-xs font-mono uppercase tracking-wider text-stone-400 font-bold">
-              <Translate>입장료 및 이용 요금</Translate>
-            </span>
-            <p className="text-sm font-semibold text-stone-900 leading-snug">
-              <Translate>{guide.admissionFee}</Translate>
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-            <Clock className="w-5 h-5" />
-          </div>
-          <div className="space-y-1">
-            <span className="text-xs font-mono uppercase tracking-wider text-stone-400 font-bold">
-              <Translate>추천 방문 시간대</Translate>
-            </span>
-            <p className="text-sm font-semibold text-stone-900 leading-snug">
-              <Translate>{guide.bestTimeOfDay}</Translate>
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center shrink-0">
-            <Utensils className="w-5 h-5" />
-          </div>
-          <div className="space-y-1">
-            <span className="text-xs font-mono uppercase tracking-wider text-stone-400 font-bold">
-              <Translate>꼭 맛봐야 할 지역 별미</Translate>
-            </span>
-            <p className="text-sm font-semibold text-stone-900 leading-snug">
-              <Translate>{guide.localFood}</Translate>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content Grid: Left (Detailed Story & Programs) + Right (Public Transit Guide) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Column: Detailed Story, Programs, and Itinerary (7 cols) */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* 1. In-depth Story */}
-          <section className="bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-2xs space-y-4">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-6 rounded-full bg-amber-500" />
-              <h2 className="font-display text-lg sm:text-xl font-bold text-stone-900">
-                <Translate>축제 상세 소개 및 문화적 배경</Translate>
-              </h2>
-            </div>
-            <p className="text-sm text-stone-700 leading-relaxed whitespace-pre-line">
-              <Translate>{guide.detailedStory}</Translate>
-            </p>
-
-            {/* Key Features Tags */}
-            <div className="pt-3 border-t border-stone-100 space-y-2.5">
-              <span className="text-xs font-mono font-bold text-stone-500 uppercase tracking-wider block">
-                <Translate>핵심 체험 및 즐길거리 (Key Programs)</Translate>
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {festival.features.map((feat, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-950 text-xs font-semibold"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                    <Translate>{feat}</Translate>
-                  </span>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* 2. Recommended Half-Day / Full-Day Course */}
-          <section className="bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-2xs space-y-5">
-            <div className="flex items-center gap-2">
-              <Compass className="w-5 h-5 text-amber-600" />
-              <h2 className="font-display text-lg sm:text-xl font-bold text-stone-900">
-                <Translate>시간대별 추천 관람 코스 (Recommended Itinerary)</Translate>
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {[guide.itinerary.step1, guide.itinerary.step2, guide.itinerary.step3].map((stepText, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-3.5 p-4 rounded-2xl bg-stone-50 border border-stone-200/60"
-                >
-                  <div className="w-7 h-7 rounded-full bg-stone-900 text-amber-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    0{idx + 1}
-                  </div>
-                  <p className="text-sm text-stone-800 font-medium leading-relaxed">
-                    <Translate>{stepText}</Translate>
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Visitor Pro Tip */}
-            <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex items-start gap-3">
-              <Info className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-              <div className="space-y-1 text-xs leading-relaxed text-stone-700">
-                <strong className="text-amber-950 font-bold block">
-                  <Translate>방문객 현장 관람 꿀팁 (Visitor Pro Tip)</Translate>
-                </strong>
-                <p><Translate>{guide.visitorTip}</Translate></p>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        {/* Right Column: Public Transit Guide (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
-          <section className="bg-stone-900 text-white p-6 sm:p-8 rounded-3xl border border-stone-800 shadow-xl space-y-6">
-            <div className="space-y-1.5 border-b border-stone-800 pb-4">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold border border-emerald-500/30">
-                <Train className="w-3 h-3" />
-                <span>KTX · BUS · METRO</span>
-              </div>
-              <h2 className="font-display text-xl font-bold text-white">
-                <Translate>대중교통을 이용한 방문 방법</Translate>
-              </h2>
-              <p className="text-sm text-stone-400">
-                <Translate>렌터카 없이 기차(KTX)·지하철·고속버스·시내버스로 축제장까지 찾아가는 상세 경로입니다.</Translate>
-              </p>
-            </div>
-
-            {/* Step 1: KTX / Train / Subway */}
-            <div className="space-y-2 bg-stone-800/70 p-4 rounded-2xl border border-stone-700/70">
-              <div className="flex items-center gap-2 text-amber-300 font-bold text-sm">
-                <Train className="w-4 h-4 shrink-0" />
-                <span><Translate>1. 기차(KTX·새마을호) / 지하철 이용 시</Translate></span>
-              </div>
-              <p className="text-sm text-stone-200 leading-relaxed">
-                <Translate>{guide.transit.trainOrSubway}</Translate>
-              </p>
-            </div>
-
-            {/* Step 2: Express / Intercity Bus */}
-            <div className="space-y-2 bg-stone-800/70 p-4 rounded-2xl border border-stone-700/70">
-              <div className="flex items-center gap-2 text-emerald-300 font-bold text-sm">
-                <Bus className="w-4 h-4 shrink-0" />
-                <span><Translate>2. 고속·시외버스 이용 시</Translate></span>
-              </div>
-              <p className="text-sm text-stone-200 leading-relaxed">
-                <Translate>{guide.transit.expressBus}</Translate>
-              </p>
-            </div>
-
-            {/* Step 3: Local Bus / Shuttle */}
-            <div className="space-y-2 bg-stone-800/70 p-4 rounded-2xl border border-stone-700/70">
-              <div className="flex items-center gap-2 text-sky-300 font-bold text-sm">
-                <Navigation className="w-4 h-4 shrink-0" />
-                <span><Translate>3. 역·터미널 → 축제장 시내버스 &amp; 셔틀버스</Translate></span>
-              </div>
-              <p className="text-sm text-stone-200 leading-relaxed">
-                <Translate>{guide.transit.localConnection}</Translate>
-              </p>
-            </div>
-
-            {/* Step 4: Transit Tip */}
-            <div className="p-4 rounded-2xl bg-amber-400/10 border border-amber-400/30 space-y-1.5">
-              <span className="text-xs font-mono font-bold text-amber-300 uppercase tracking-wider block">
-                💡 <Translate>대중교통 이용 핵심 팁</Translate>
-              </span>
-              <p className="text-sm text-stone-200 leading-relaxed">
-                <Translate>{guide.transit.transitTip}</Translate>
-              </p>
-            </div>
-
-            {/* Map Search Keyword & Direct Navigation Buttons */}
-            <div className="pt-2 border-t border-stone-800 space-y-3">
-              <div className="flex items-center justify-between gap-2 bg-stone-950 p-3 rounded-xl border border-stone-800">
-                <div className="min-w-0">
-                  <span className="text-xs font-mono text-stone-400 block">
-                    <Translate>지도 앱 목적지 검색어 (클릭하여 복사)</Translate>
-                  </span>
-                  <p className="text-sm font-mono text-amber-300 truncate mt-0.5">
-                    {guide.mapSearchKeyword}
-                  </p>
-                </div>
-                <button
-                  onClick={handleCopyKeyword}
-                  className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-white text-xs font-semibold flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
-                >
-                  {copiedAddress ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      <span><Translate>복사됨</Translate></span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5 text-stone-300" />
-                      <span><Translate>주소 복사</Translate></span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                <a
-                  href={naverMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
-                >
-                  <span><Translate>네이버 지도 길찾기</Translate></span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold transition-colors"
-                >
-                  <span><Translate>Google Maps</Translate></span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
-
-      <section className="space-y-4 pt-4">
-        <h2 className="font-display text-2xl font-bold text-stone-900">{t("You may also like")}</h2>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {relatedFestivals.map((f) => <FestivalCard key={f.id} festival={f} today={today} />)}
-        </div>
-      </section>
-    </div>
+      <Block title={t("You may also like")}><Timetable festivals={relatedFestivals} today={today} /></Block>
+    </article>
   );
 }
