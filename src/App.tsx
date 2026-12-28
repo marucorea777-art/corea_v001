@@ -16,7 +16,7 @@ import FestivalDetailView from "./components/FestivalDetailView";
 import TravelView from "./components/TravelView";
 import FaqView from "./components/FaqView";
 import LegalAndAboutViews from "./components/LegalAndAboutViews";
-import AdSenseGuard from "./components/AdSenseGuard";
+import AdSenseGuard, { mustReloadForAds } from "./components/AdSenseGuard";
 import DokdoView from "./components/DokdoView";
 
 interface AppProps {
@@ -34,6 +34,10 @@ export default function App({ initialRoute, initialDictionary, onMissing }: AppP
   }, []);
 
   const navigate = useCallback(async (next: Route) => {
+    if (mustReloadForAds(next.lang)) {
+      window.location.assign(buildPath(next));
+      return;
+    }
     try {
       await show(next);
     } catch {
@@ -56,7 +60,12 @@ export default function App({ initialRoute, initialDictionary, onMissing }: AppP
 
   useEffect(() => {
     const onPopState = () => {
-      show(parseUrl(window.location.pathname, window.location.search)).catch(() => window.location.reload());
+      const next = parseUrl(window.location.pathname, window.location.search);
+      if (mustReloadForAds(next.lang)) {
+        window.location.reload();
+        return;
+      }
+      show(next).catch(() => window.location.reload());
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -127,7 +136,7 @@ function Layout({ route, navigate }: { route: Route; navigate: (route: Route) =>
           </nav>
         </div>
       </footer>
-      <AdSenseGuard activeTab={page} />
+      <AdSenseGuard activeTab={page} language={lang} />
     </div>
   );
 }

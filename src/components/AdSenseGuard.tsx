@@ -1,8 +1,16 @@
 import { useEffect } from "react";
+import type { LanguageCode } from "../lib/route";
 
 interface AdSenseGuardProps {
   activeTab: string;
+  language: LanguageCode;
 }
+
+/** Google does not allow ads on Georgian pages: https://support.google.com/adsense/answer/9727 */
+export const allowsAds = (language: LanguageCode) => language !== "ka";
+
+/** The ad script cannot be unloaded, so entering a page language without ads needs a full page load. */
+export const mustReloadForAds = (language: LanguageCode) => !allowsAds(language) && document.documentElement.lang !== language;
 
 const CONTENT_RICH_TABS = new Set([
   "home",
@@ -22,7 +30,7 @@ const CONTENT_RICH_TABS = new Set([
  * 2. Loading/activating adsbygoogle ONLY after substantive publisher <article> content (>1,500 chars)
  *    is verified to be mounted and visible in the DOM.
  */
-export default function AdSenseGuard({ activeTab }: AdSenseGuardProps) {
+export default function AdSenseGuard({ activeTab, language }: AdSenseGuardProps) {
   useEffect(() => {
     if (typeof document === "undefined" || typeof window === "undefined") return;
 
@@ -48,6 +56,11 @@ export default function AdSenseGuard({ activeTab }: AdSenseGuardProps) {
     // Restore indexable robots directive on substantive content views
     if (robotsMeta) {
       robotsMeta.content = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
+    }
+
+    if (!allowsAds(language)) {
+      document.body.setAttribute("data-adsense-state", "disabled-language");
+      return;
     }
 
     // Wait until substantive publisher text is confirmed in <main> before enabling AdSense
@@ -82,7 +95,7 @@ export default function AdSenseGuard({ activeTab }: AdSenseGuardProps) {
     return () => {
       window.clearTimeout(timer);
     };
-  }, [activeTab]);
+  }, [activeTab, language]);
 
   return null;
 }
