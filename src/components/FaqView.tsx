@@ -1,4 +1,5 @@
 import { useTranslation } from "../context/LanguageContext";
+import { PageLink } from "../context/NavContext";
 import { linkClass, PageHead } from "./ui";
 
 interface Faq {
@@ -46,7 +47,7 @@ export const FAQS: Faq[] = [
 ];
 
 export default function FaqView() {
-  const { t } = useTranslation();
+  const { language, t } = useTranslation();
   return (
     <div className="space-y-10">
       <PageHead title={t("Questions travellers ask")}>
@@ -60,6 +61,7 @@ export default function FaqView() {
             <div className="max-w-2xl">
               <p className="text-lg leading-relaxed">{t(faq.a)}</p>
               {faq.link && <a href={faq.link.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-2`}>{t(faq.link.label)}</a>}
+              {language === "en" && faq.link?.href.includes("e-arrivalcard") && <PageLink page="arrival-card" className={`${linkClass} ml-6 mt-2`}>Step-by-step guide</PageLink>}
             </div>
           </section>
         ))}

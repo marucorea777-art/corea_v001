@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "../context/LanguageContext";
+import { PageLink } from "../context/NavContext";
 import EditorialArticles from "./EditorialArticles";
 import { Block as Section, fieldClass as field, linkClass, PageHead } from "./ui";
 
@@ -79,7 +80,7 @@ function OfficialLink({ href, children }: { href: string; children: string }) {
 }
 
 export default function TravelView() {
-  const { t } = useTranslation();
+  const { language, t } = useTranslation();
   const card = "border-t border-line pt-4 pb-2 space-y-2";
   const sections = [["entry", "Can I enter?"], ["arrival", "At the airport"], ["money", "Money and cards"], ["transport", "Getting around"], ["help", "If you need help"]];
 
@@ -132,6 +133,7 @@ export default function TravelView() {
             <li key={step.title} className={card}>
               <h3 className="text-xl font-bold">{i + 1}. {t(step.title)}</h3>
               <p>{t(step.text)}</p>
+              {i === 0 && language === "en" && <PageLink page="arrival-card" className={linkClass}>How to fill in the arrival card</PageLink>}
             </li>
           ))}
         </ol>

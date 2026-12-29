@@ -1,8 +1,12 @@
 export const LANG_CODES = ["en", "ko", "ja", "zh", "th", "fr", "es", "pt", "ka", "ru", "uk"] as const;
 export type LanguageCode = (typeof LANG_CODES)[number];
 
-export const PAGES = ["home", "festivals", "travel", "places", "culture", "heritage", "dokdo", "qna", "about", "privacy", "terms"] as const;
+export const PAGES = ["home", "festivals", "travel", "places", "culture", "heritage", "dokdo", "arrival-card", "qna", "about", "privacy", "terms"] as const;
 export type Page = (typeof PAGES)[number];
+
+/** Pages that exist in English only. */
+const ENGLISH_ONLY: readonly Page[] = ["arrival-card"];
+export const hasPage = (lang: LanguageCode, page: Page) => lang === "en" || !ENGLISH_ONLY.includes(page);
 
 export interface Route {
   lang: LanguageCode;
@@ -30,5 +34,6 @@ export function parseUrl(pathname: string, search = ""): Route {
   if (parts[0] && isLang(parts[0])) lang = parts.shift() as LanguageCode;
 
   const page: Page = parts[0] && isPage(parts[0]) ? parts[0] : isPage(queryPage) ? queryPage : "home";
+  if (!hasPage(lang, page)) lang = "en";
   return page === "festivals" && parts[1] ? { lang, page, festivalId: parts[1] } : { lang, page };
 }

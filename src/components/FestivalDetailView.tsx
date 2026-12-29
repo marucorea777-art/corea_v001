@@ -8,6 +8,7 @@ import { useTranslation } from "../context/LanguageContext";
 import { PageLink } from "../context/NavContext";
 import FestivalGallery, { useFestivalDates } from "./FestivalRow";
 import { PhotoFigure } from "./Photo";
+import HwacheonGuide from "./HwacheonGuide";
 import ShareButton from "./ShareButton";
 import { Block, buttonClass, Facts, linkClass } from "./ui";
 
@@ -594,13 +595,13 @@ export const FESTIVAL_DETAILED_GUIDES: Record<string, FestivalTransitAndDetailIn
     mapSearchKeyword: "강원특별자치도 화천군 화천읍 산천어길 137 화천천 일원",
     transit: {
       trainOrSubway:
-        "용산역 또는 청량리역에서 경춘선 [ITX-청춘] 열차 탑승 후 [춘천역] 하차 (약 1시간 15분 소요). 춘천역 1번 출구 앞에서 화천행 시외버스 또는 축제 셔틀버스 환승.",
+        "Take the ITX-Cheongchun train from Yongsan or Cheongnyangni Station to Namchuncheon Station, one stop before Chuncheon. From Chuncheon Intercity Bus Terminal nearby, take a bus to Hwacheon. During the festival it can be hard to get a seat if you board at Chuncheon Station.",
       expressBus:
         "동서울종합터미널에서 화천공영버스터미널행 시외버스를 타세요. 약 3시간 걸려요. 춘천시외버스터미널에서는 화천행 버스로 약 40분 걸려요.",
       localConnection:
         "화천공영버스터미널에서 화천천 산천어축제장까지는 도보 약 5~7분 거리입니다. 춘천역에서는 [화천행 시외버스] 또는 시내 직통버스가 수시로 운행됩니다.",
       transitTip:
-        "외국인 관광객은 여권을 지참하시면 '외국인 전용 낚시터(Foreigner Exclusive Fishing Zone)'에서 낚싯대 대여와 통역 스태프의 안내를 받으며 훨씬 여유롭게 산천어 낚시를 즐길 수 있습니다.",
+        "Bring your passport. With a foreign passport, ice fishing costs 20,000 won instead of 25,000. In 2027 the separate foreigners' fishing area is for tour groups, so if you travel on your own, use the normal fishing areas.",
     },
     itinerary: {
       step1: "오전: 화천천에서 산천어 얼음낚시와 맨손잡기 체험하기",
@@ -716,6 +717,7 @@ export default function FestivalDetailView({ festival }: { festival: Festival })
   )}`;
 
   const photo = realPhoto(festival.image);
+  const hasLongGuide = language === "en" && festival.id === "hwacheon-ice";
   const mapLink = `${buttonClass} flex-1`;
 
   return (
@@ -769,6 +771,8 @@ export default function FestivalDetailView({ festival }: { festival: Festival })
         </div>
       </Block>
 
+      {hasLongGuide && <HwacheonGuide />}
+
       <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Block title={t("About the festival")}>
           <p className="whitespace-pre-line text-lg leading-relaxed">{t(guide.detailedStory)}</p>
@@ -776,14 +780,14 @@ export default function FestivalDetailView({ festival }: { festival: Festival })
             {festival.features.map((feature) => <li key={feature}>{t(feature)}</li>)}
           </ul>
         </Block>
-        <Block title={t("Plan a day")}>
+        {!hasLongGuide && <Block title={t("Plan a day")}>
           <ol className="border-t border-line">
             {[guide.itinerary.step1, guide.itinerary.step2, guide.itinerary.step3].map((step) => (
               <li key={step} className="border-b border-line py-4 leading-relaxed">{t(step)}</li>
             ))}
           </ol>
           <p className="mt-6 bg-mist p-4 leading-relaxed">{t(guide.visitorTip)}</p>
-        </Block>
+        </Block>}
       </div>
 
       <Block title={t("You may also like")}><FestivalGallery festivals={relatedFestivals} today={today} /></Block>

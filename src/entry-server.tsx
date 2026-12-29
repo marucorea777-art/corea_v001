@@ -2,10 +2,10 @@ import { renderToString } from "react-dom/server";
 import App from "./App";
 import { loadDictionary } from "./context/LanguageContext";
 import { FESTIVALS } from "./data";
-import { buildPath, LANG_CODES, PAGES, type Route } from "./lib/route";
+import { buildPath, hasPage, LANG_CODES, PAGES, type Route } from "./lib/route";
 import { getSeo, SITE } from "./seo";
 
-export { buildPath, LANG_CODES, SITE };
+export { buildPath, hasPage, LANG_CODES, SITE };
 
 export const ROUTES: Omit<Route, "lang">[] = [
   ...PAGES.map((page) => ({ page })),

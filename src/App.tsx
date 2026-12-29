@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { LanguageProvider, loadDictionary, useTranslation, type Dictionary, type LanguageCode } from "./context/LanguageContext";
 import { NavContext, PageLink } from "./context/NavContext";
-import { buildPath, parseUrl, type Page, type Route } from "./lib/route";
+import { buildPath, hasPage, parseUrl, type Page, type Route } from "./lib/route";
 import { getSeo } from "./seo";
 import { FESTIVALS } from "./data";
 import { initGA4, trackGA4PageView } from "./services/ga4";
@@ -18,6 +18,7 @@ import FaqView from "./components/FaqView";
 import LegalAndAboutViews from "./components/LegalAndAboutViews";
 import AdSenseGuard, { mustReloadForAds } from "./components/AdSenseGuard";
 import DokdoView from "./components/DokdoView";
+import ArrivalCardView from "./components/ArrivalCardView";
 
 interface AppProps {
   initialRoute: Route;
@@ -50,7 +51,7 @@ export default function App({ initialRoute, initialDictionary, onMissing }: AppP
   }, [show]);
 
   const setLanguage = useCallback((lang: LanguageCode) => {
-    navigate({ ...route, lang });
+    navigate({ ...route, lang, page: hasPage(lang, route.page) ? route.page : "travel" });
   }, [navigate, route]);
 
   useEffect(() => {
@@ -106,6 +107,7 @@ function Layout({ route, navigate }: { route: Route; navigate: (route: Route) =>
       case "places": return <PlacesView />;
       case "travel": return <TravelView />;
       case "dokdo": return <DokdoView />;
+      case "arrival-card": return <ArrivalCardView />;
       case "qna": return <FaqView />;
       case "about":
       case "privacy":

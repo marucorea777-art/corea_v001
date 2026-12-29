@@ -25,6 +25,22 @@ export function Block({ id, title, intro, children }: { id?: string; title: stri
   );
 }
 
+export function Table({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <table className="w-full max-w-4xl border-collapse text-left text-sm sm:text-base">
+      <thead><tr className="border-b border-soft align-bottom">{head.map((h) => <th key={h} scope="col" className="py-3 pr-3 font-bold sm:pr-6">{h}</th>)}</tr></thead>
+      <tbody>
+        {rows.map(([first, ...rest]) => (
+          <tr key={first} className="border-b border-line align-top">
+            <th scope="row" className="py-3 pr-3 font-semibold sm:pr-6">{first}</th>
+            {rest.map((cell, i) => <td key={i} className="py-3 pr-3 sm:pr-6">{cell}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 /** Label on the left, facts on the right, one rule per row. */
 export function Facts({ rows }: { rows: [label: string, value: ReactNode][] }) {
   return (

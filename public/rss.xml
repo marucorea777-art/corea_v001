@@ -5,8 +5,15 @@
     <link>https://corea-labs.com/</link>
     <description>Festival dates and how to get there from Seoul by public transport.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 GMT</lastBuildDate>
     <atom:link href="https://corea-labs.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to fill in the Korea arrival card</title>
+      <link>https://corea-labs.com/arrival-card/</link>
+      <guid isPermaLink="true">https://corea-labs.com/arrival-card/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Who needs it, when to submit it and what to do while the online system is down until 6 January 2027.</description>
+    </item>
     <item>
       <title>Seoul Lantern Festival: 11 December 2026 to 31 January 2027</title>
       <link>https://corea-labs.com/festivals/seoul-lantern/</link>

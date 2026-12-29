@@ -12,6 +12,7 @@ const PAGES: Record<Page, { title: string; description: string }> = {
   culture: { title: "Korean food and culture guide", description: "What to eat in Korea and how, plus hanbok, K-pop and Korean words. Make your own Hangul card." },
   heritage: { title: "Seoul's five royal palaces and Korean heritage", description: "What to see at each palace in Seoul, how to get in free in hanbok, and a short history of Korea." },
   dokdo: { title: "Dokdo: how to visit Korea's easternmost islands", description: "What Dokdo is, how to get there by ferry through Ulleungdo, and where to learn about it for free in Seoul." },
+  "arrival-card": { title: "Korea arrival card: who needs it and how to fill it in", description: "Who needs the Korea e-Arrival card, when to submit it, what to have ready and what to do while the online system is down until 6 January 2027. It is free." },
   qna: { title: "Korea travel questions answered", description: "Short answers about K-ETA, the arrival card, cash and cards, Google Maps, hanbok entry and emergency numbers in Korea." },
   about: { title: "About Corea Labs", description: "Who runs Corea Labs, how we check facts and how to contact us." },
   privacy: { title: "Privacy policy", description: "How Corea Labs handles data, cookies and advertising." },

@@ -19,6 +19,7 @@ const CONTENT_RICH_TABS = new Set([
   "places",
   "heritage",
   "culture",
+  "arrival-card",
   "qna",
 ]);
 
